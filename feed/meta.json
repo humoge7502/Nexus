@@ -1,16 +1,16 @@
 {
   "version": 2,
-  "generatedAt": "2026-12-01T01:52:31.462Z",
-  "durationMs": 42287,
+  "generatedAt": "2026-12-02T02:08:22.248Z",
+  "durationMs": 27961,
   "counts": {
-    "internships": 25,
-    "hackathons": 73,
-    "verifiedInternships": 30,
-    "verifiedHackathons": 73
+    "internships": 27,
+    "hackathons": 71,
+    "verifiedInternships": 32,
+    "verifiedHackathons": 71
   },
   "verification": {
     "enabled": true,
-    "deadLinksDropped": 3
+    "deadLinksDropped": 2
   },
   "sources": [
     {
@@ -185,7 +185,7 @@
       "name": "Paytm",
       "ok": true,
       "status": 200,
-      "count": 8
+      "count": 9
     },
     {
       "name": "Meesho",
@@ -221,13 +221,13 @@
       "name": "Unstop",
       "ok": true,
       "status": 200,
-      "count": 7
+      "count": 10
     },
     {
       "name": "Devpost",
       "ok": true,
       "status": 200,
-      "count": 54
+      "count": 51
     },
     {
       "name": "Devfolio",
