@@ -1,11 +1,11 @@
 {
   "version": 2,
-  "generatedAt": "2026-12-02T02:08:22.248Z",
-  "durationMs": 27961,
+  "generatedAt": "2026-12-03T07:02:04.285Z",
+  "durationMs": 29821,
   "counts": {
-    "internships": 27,
+    "internships": 29,
     "hackathons": 71,
-    "verifiedInternships": 32,
+    "verifiedInternships": 34,
     "verifiedHackathons": 71
   },
   "verification": {
@@ -191,7 +191,7 @@
       "name": "Meesho",
       "ok": true,
       "status": 200,
-      "count": 0
+      "count": 1
     },
     {
       "name": "CRED",
