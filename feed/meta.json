@@ -1,12 +1,12 @@
 {
   "version": 2,
-  "generatedAt": "2026-12-05T07:35:34.619Z",
-  "durationMs": 37733,
+  "generatedAt": "2026-12-05T20:23:00.942Z",
+  "durationMs": 31041,
   "counts": {
     "internships": 27,
-    "hackathons": 72,
+    "hackathons": 80,
     "verifiedInternships": 32,
-    "verifiedHackathons": 72
+    "verifiedHackathons": 80
   },
   "verification": {
     "enabled": true,
@@ -201,9 +201,9 @@
     },
     {
       "name": "Zeta",
-      "ok": false,
-      "status": 0,
-      "count": 0
+      "ok": true,
+      "status": 200,
+      "count": 1
     },
     {
       "name": "Palantir",
@@ -221,13 +221,13 @@
       "name": "Unstop",
       "ok": true,
       "status": 200,
-      "count": 9
+      "count": 8
     },
     {
       "name": "Devpost",
       "ok": true,
       "status": 200,
-      "count": 52
+      "count": 60
     },
     {
       "name": "Devfolio",
