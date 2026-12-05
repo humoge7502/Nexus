@@ -1,11 +1,11 @@
 {
   "version": 2,
-  "generatedAt": "2026-12-04T20:43:58.016Z",
+  "generatedAt": "2026-12-05T07:35:34.619Z",
   "counts": {
     "internships": 27,
-    "hackathons": 75,
+    "hackathons": 72,
     "verifiedInternships": 32,
-    "verifiedHackathons": 75
+    "verifiedHackathons": 72
   },
   "internships": [
     {
@@ -20,9 +20,9 @@
       "deadline": "2026-12-07",
       "applyUrl": "https://unstop.com/internships/uiux-design-internship-quantumloop-1843275",
       "description": "QuantumLooP is hiring for UI/UX Design Intern About the Company: QuantumLooP works in the software development industry, where thoughtful digital experiences help people interact with products and services. The team is seeking a UI/UX Design Intern to contribute to design work across digital interfaces and learn through practical collaboration with product and development colleagues. Responsibilities: Support the creation and refinement of user interface layouts and user experience flows. Help translate product needs into clear wireframes, mockups, and interactive prototypes. Contribute to design reviews, incorporate feedback, and maintain consistency across screens and components. Work with relevant stakeholders to understand user needs and communicate design decisions. Requirements: Applicants with no prior professional experience are welcome. Interest in UI/UX design and digital…",
-      "postedAt": "2026-12-04T19:54:33.000Z",
+      "postedAt": "2026-12-05T06:29:15.000Z",
       "sourceName": "Unstop",
-      "verifiedAt": "2026-12-04T20:43:41.340Z",
+      "verifiedAt": "2026-12-05T07:35:20.493Z",
       "tags": [
         "Product Design",
         "UI/UX Design",
@@ -49,9 +49,9 @@
       "deadline": "2026-12-11",
       "applyUrl": "https://unstop.com/internships/uiux-designer-decto-healthcare-technology-private-limited-1843827",
       "description": "Decto Healthcare Technology private Limited is hiring for UI/UX Designer as an intern! About the Company: Decto Healthcare Technology private Limited works in the health technology space, where thoughtful digital experiences can make healthcare services easier to understand and use. The team is seeking a remote UI/UX Designer Intern to help shape clear, accessible product experiences while learning through practical design work. Internship duration is three months and the position is unpaid. Based on the quality of the intern&rsquo;s work and dedication, the organization may offer a job opportunity with ESOPs. Responsibilities: Help explore user needs and translate them into clear interface and experience concepts. Create and refine user flows, wireframes, prototypes, and polished interface designs for digital healthcare products. Work with the team to incorporate feedback and improve…",
-      "postedAt": "2026-12-04T19:54:39.000Z",
+      "postedAt": "2026-12-05T07:21:16.000Z",
       "sourceName": "Unstop",
-      "verifiedAt": "2026-12-04T20:43:41.305Z",
+      "verifiedAt": "2026-12-05T07:35:20.272Z",
       "tags": [
         "UI/UX Design",
         "Engineering Students",
@@ -80,7 +80,7 @@
       "description": "Sunfocus Solutions Pvt. Ltd. is hiring for Python AI Intern About the Company: Sunfocus Solutions Pvt. Ltd. is seeking a curious Python AI intern to support practical work in artificial intelligence and software development. The internship offers fresh graduates an opportunity to apply their academic foundation to real project tasks, collaborate with a team, and strengthen their understanding of Python-based AI solutions. Responsibilities: Assist with developing, testing, and maintaining Python code for AI-related projects. Support data preparation, analysis, and experimentation under guidance from experienced team members. Help evaluate model outputs, document findings, and troubleshoot issues in project workflows. Collaborate with colleagues to turn requirements into reliable, clearly documented solutions. Requirements: Applicants should be freshers with a B.Tech or BCA background.…",
       "postedAt": "2026-12-04T13:06:13.000Z",
       "sourceName": "Unstop",
-      "verifiedAt": "2026-12-04T20:43:41.387Z",
+      "verifiedAt": "2026-12-05T07:35:20.504Z",
       "tags": [
         "Software Development",
         "AI Engineering",
@@ -105,9 +105,9 @@
       "deadline": "2026-12-16",
       "applyUrl": "https://unstop.com/internships/quality-assurance-internship-mintoak-innovation-pvt-ltd-1841600",
       "description": "Mintoak Innovation Pvt. Ltd. is hiring for Quality Assurance Intern About the Company Mintoak Innovation Pvt. Ltd. is seeking a Quality Assurance Intern to support the quality assurance work behind reliable digital products. In this role, you will work with the product and engineering teams to understand expected behaviour, verify changes, and help deliver a smooth experience for users. The internship is based in the office in Sector 62, Noida, and involves working five days per week. Responsibilities Review feature requirements and user flows to understand expected outcomes. Perform functional and regression checks on web or mobile product updates. Document test scenarios, record clear reproduction steps, and report defects with relevant evidence. Verify fixes and communicate testing progress, risks, and findings to the team. Collaborate with engineers and product colleagues to help…",
-      "postedAt": "2026-12-04T06:50:31.000Z",
+      "postedAt": "2026-12-04T22:01:37.000Z",
       "sourceName": "Unstop",
-      "verifiedAt": "2026-12-04T20:43:41.505Z",
+      "verifiedAt": "2026-12-05T07:35:20.794Z",
       "tags": [
         "Manual Testing",
         "QA Engineering",
@@ -134,7 +134,7 @@
       "description": "Immverse Innovations Pvt. Ltd. is actively hiring for the role of Mobile App Developer Intern About the Organization: Immverse Innovations Pvt. Ltd. is offering a 6-month internship + PPO opportunity for a Mobile App Developer. Roles and Responsibilities: Contribute to the development of mobile application features in line with assigned project requirements. Assist with implementing and refining app functionality. Work with the relevant project team to coordinate development tasks and share progress. Review application behavior and help identify issues during development. Investigate reported app issues and contribute to resolving them. Explore possible approaches to meet application requirements and improve user flows. Document assigned work, implementation details, and identified issues. Support ongoing improvements to the mobile application as project needs evolve. Skills and…",
       "postedAt": "2026-12-03T14:47:02.000Z",
       "sourceName": "Unstop",
-      "verifiedAt": "2026-12-04T20:43:41.810Z",
+      "verifiedAt": "2026-12-05T07:35:20.897Z",
       "tags": [
         "Mobile App Development",
         "Fresher",
@@ -159,9 +159,9 @@
       "deadline": "2026-12-17",
       "applyUrl": "https://unstop.com/internships/web-development-internship-toplens-ai-solutions-private-limited-1843195",
       "description": "Toplens AI Solutions Private Limited is hiring for Web Development Intern About the Company Top force develops technology solutions that turn video and business data into useful insights. Its work spans artificial intelligence, computer vision, video analytics, intelligent automation, safety, industrial operations, and custom digital products. The team focuses on practical, scalable solutions and offers interns the chance to contribute to production-oriented work. Responsibilities Build and improve responsive websites using React.js and Next.js, developing clean, reusable interface components. Integrate REST APIs, troubleshoot bugs, maintain existing websites, and contribute to performance improvements. Apply SEO-friendly structures and support work related to SEO, GEO, and visibility in AI-powered search. Research keywords, competitors, search intent, and trends; review performance…",
-      "postedAt": "2026-12-04T19:54:21.000Z",
+      "postedAt": "2026-12-05T07:07:33.000Z",
       "sourceName": "Unstop",
-      "verifiedAt": "2026-12-04T20:43:41.351Z",
+      "verifiedAt": "2026-12-05T07:35:20.637Z",
       "tags": [
         "Frontend Development",
         "Web Development",
@@ -179,35 +179,6 @@
       ]
     },
     {
-      "id": "un-1844077",
-      "kind": "INTERNSHIP",
-      "title": "Data Science Internship",
-      "company": "Vortizo AI",
-      "location": "Remote",
-      "isRemote": true,
-      "stipendLabel": "₹25,000/month",
-      "duration": "See official page",
-      "deadline": "2026-12-17",
-      "applyUrl": "https://unstop.com/internships/data-science-internship-vortizo-ai-1844077",
-      "description": "Vortizo AI is hiring for Data Science Intern! About the Company: Vortizo AI works in the Information Technology space, building and applying technology-driven solutions. The team is seeking a curious Data Science Intern who is ready to learn through practical work and contribute to meaningful data projects in a remote environment. Responsibilities: Assist with collecting, organizing, and preparing datasets for analysis. Explore data to identify patterns, trends, and potential quality issues. Support the development and evaluation of analytical models under team guidance. Document methods, findings, and project progress clearly for colleagues. Collaborate remotely with the team and incorporate feedback into ongoing work. Requirements: Open to freshers and college students interested in data science and analytics. No prior professional experience is required; candidates should be eager to…",
-      "postedAt": "2026-12-04T19:00:27.000Z",
-      "sourceName": "Unstop",
-      "verifiedAt": "2026-12-04T20:43:41.393Z",
-      "tags": [
-        "Data Analysis",
-        "Data Science",
-        "Engineering Students",
-        "Postgraduate",
-        "Undergraduate",
-        "Fresher",
-        "Management",
-        "Medical"
-      ],
-      "skills": [
-        "Data Science"
-      ]
-    },
-    {
       "id": "un-1843171",
       "kind": "INTERNSHIP",
       "title": "Platform App Developer Internship",
@@ -219,9 +190,9 @@
       "deadline": "2026-12-17",
       "applyUrl": "https://unstop.com/internships/platform-app-developer-internship-kookfresh-1843171",
       "description": "Kookfresh is hiring for Platform App Developer Intern About the Company Kookfresh is seeking an enthusiastic Full Stack Cross-Platform App Developer Intern to help build mobile experiences for Android and iOS. This internship offers an opportunity to contribute to practical, end-to-end product work, collaborate on application features, and grow through hands-on development in a supportive learning environment. Responsibilities Help develop and improve cross-platform mobile application features using Flutter or React Native. Contribute to backend services and integrations using Node.js, Express.js, Python, or comparable technologies. Connect application interfaces with REST APIs and assist with database-backed functionality using MongoDB, MySQL, Firebase, or similar platforms. Participate in Git-based collaboration, testing, debugging, and cloud deployment activities. Work with the team…",
-      "postedAt": "2026-12-04T18:32:44.000Z",
+      "postedAt": "2026-12-05T06:37:57.000Z",
       "sourceName": "Unstop",
-      "verifiedAt": "2026-12-04T20:43:41.294Z",
+      "verifiedAt": "2026-12-05T07:35:20.461Z",
       "tags": [
         "Mobile App Development",
         "Engineering Students",
@@ -242,6 +213,68 @@
       ]
     },
     {
+      "id": "un-1844073",
+      "kind": "INTERNSHIP",
+      "title": "AI Engineer Internship",
+      "company": "Fortune Analytics",
+      "location": "Remote",
+      "isRemote": true,
+      "stipendLabel": "₹8,000/month",
+      "duration": "See official page",
+      "deadline": "2026-12-17",
+      "applyUrl": "https://unstop.com/internships/ai-engineer-internship-fortune-analytics-1844073",
+      "description": "Responsibilities: Design and develop AI-powered applications such as chatbots, recommendation systems, and automation tools Build, train, and optimize machine learning and deep learning models Work with large datasets including data collection, cleaning, preprocessing, and transformation Implement and integrate AI models using Python and relevant frameworks (e.g., TensorFlow, PyTorch) Work with APIs (OpenAI APIs, REST APIs) and integrate AI features into applications Collaborate with frontend/backend teams to deploy AI models into real-world systems Perform model evaluation, testing, and performance optimization Stay updated with latest trends in Artificial Intelligence and apply them to projects Requirements: Open to students from any branch (B.Tech, BCA, MCA, BSc, etc.) Basic knowledge of Python and programming fundamentals Understanding of Machine Learning concepts…",
+      "postedAt": "2026-12-05T05:36:50.000Z",
+      "sourceName": "Unstop",
+      "verifiedAt": "2026-12-05T07:35:20.696Z",
+      "tags": [
+        "Machine Learning Engineering",
+        "AI Engineering",
+        "Engineering Students",
+        "Postgraduate",
+        "Undergraduate",
+        "AI/ML",
+        "Web",
+        "Design"
+      ],
+      "skills": [
+        "Python",
+        "Machine Learning"
+      ]
+    },
+    {
+      "id": "un-1844700",
+      "kind": "INTERNSHIP",
+      "title": "Software Internship (Unified Platform)",
+      "company": "Tringflow Private Limited",
+      "location": "Remote",
+      "isRemote": true,
+      "stipendLabel": "Unpaid internship",
+      "duration": "See official page",
+      "deadline": "2026-12-19",
+      "applyUrl": "https://unstop.com/internships/software-internship-unified-platform-tringflow-private-limited-1844700",
+      "description": "Tringflow Private Limited is hiring for Software Intern About the Company Tringflow Private Limited is offering a remote, learning-focused Software Intern opportunity for people eager to build practical software development experience. Interns will work on meaningful engineering tasks, learn how software moves from requirements to delivery, and receive guidance from experienced team members. The program is designed to support both aspiring developers and people expanding their technical capabilities. Responsibilities Write, test, and maintain clear, reliable code with guidance from the engineering team. Help investigate bugs, troubleshoot issues, and implement fixes. Collaborate with engineering and product colleagues on software features and improvements. Take part in code reviews and team check-ins, applying feedback and learning development practices. Use the provided development…",
+      "postedAt": "2026-12-05T07:29:10.000Z",
+      "sourceName": "Unstop",
+      "verifiedAt": "2026-12-05T07:35:20.455Z",
+      "tags": [
+        "Software Development",
+        "Engineering Students",
+        "Postgraduate",
+        "Undergraduate",
+        "Fresher",
+        "Arts, Commerce, Sciences & Others",
+        "Web",
+        "Remote"
+      ],
+      "skills": [
+        "Python",
+        "Java",
+        "JavaScript",
+        "C++"
+      ]
+    },
+    {
       "id": "lv-meesho-4699e2bb-8067-46dd-8be7-e8f94e5b476c",
       "kind": "INTERNSHIP",
       "title": "Trainee - Recruitment Coordinator",
@@ -255,7 +288,7 @@
       "description": "About the Team Our Human Resources team operates as a strategic partner to the business, focused on cultivating a high-performance culture where exceptional talent thrives. Our work is fundamentally guided by the DICE (Democratize Internet Commerce for Everyone) mission, which underpins our approach to all people strategies. Our core mandate centers on two critical pillars: driving world-class Talent Density and continuously elevating Employee Experience. We achieve this by relentlessly attracting, developing, and retaining the highest caliber of professionals, ensuring that every individual contributes significantly to our success. Concurrently, we are committed to shaping an unparalleled employee experience—one defined by transparent communication, meaningful development, and a deeply engaging, inclusive culture. As stewards of the company's most valuable asset—its people—we design,…",
       "postedAt": "2026-12-02T06:00:36.255Z",
       "sourceName": "Meesho careers (Lever)",
-      "verifiedAt": "2026-12-04T20:43:40.997Z",
+      "verifiedAt": "2026-12-05T07:35:20.165Z",
       "tags": [
         "Talent Acquisition",
         "Design",
@@ -277,7 +310,7 @@
       "description": "About Us: Paytm is India's leading financial services company that offers full-stack payments &amp; financial solutions to consumers, offline merchants and online platforms. The company is on a mission to bring half a billion Indians into the mainstream economy through payments, commerce, banking, investments, and financial services. One97 Communications Limited that owns the brand Paytm is founded by Vijay Shekhar Sharma. About the role: A Talent Acquisition (TA) Intern supports the recruitment team by sourcing and screening candidates, coordinating interviews, and maintaining recruitment trackers. They assist with job postings, initial candidate communication, and documentation like offer letters and onboarding forms. The role also involves helping with employer branding activities and ensuring smooth coordination between candidates and hiring managers. Skills Required -Strong…",
       "postedAt": "2026-11-26T12:25:25.448Z",
       "sourceName": "Paytm careers (Lever)",
-      "verifiedAt": "2026-12-04T20:43:40.810Z",
+      "verifiedAt": "2026-12-05T07:35:20.032Z",
       "tags": [
         "HR",
         "India"
@@ -298,37 +331,13 @@
       "description": "<div><strong>About Groww:</strong></div> <div>We are a passionate group of people focused on making financial services accessible to every Indian through a multi-product platform. Each day, we help millions of customers take charge of their financial journey. Customer obsession is in our DNA. Every product, every design, every algorithm down to the tiniest detail is executed keeping the customers’ needs and convenience in mind. Our people are our greatest strength. Everyone at Groww is driven by ownership, customer-centricity, integrity and the passion to constantly challenge the status quo.</div> <div>&nbsp;</div> <div>Are you as passionate about defying conventions and creating something extraordinary as we are? Let’s chat.</div> <div>&nbsp;</div> <div><strong>Our Vision</strong></div> <div>Every individual deserves the knowledge, tools, and confidence to make informed financial…",
       "postedAt": "2026-11-26T12:22:28.000Z",
       "sourceName": "Groww careers (Greenhouse)",
-      "verifiedAt": "2026-12-04T20:43:40.787Z",
+      "verifiedAt": "2026-12-05T07:35:20.363Z",
       "tags": [
         "Growth",
         "Design",
         "India"
       ],
       "skills": []
-    },
-    {
-      "id": "lv-zeta-331526ff-cb2d-4b93-a812-ff37ebb7edc2",
-      "kind": "INTERNSHIP",
-      "title": "Intern - People Partner",
-      "company": "Zeta",
-      "location": "Bangalore - DD",
-      "isRemote": false,
-      "stipendLabel": "Stipend not listed",
-      "duration": "Intern",
-      "deadline": null,
-      "applyUrl": "https://jobs.lever.co/zeta/331526ff-cb2d-4b93-a812-ff37ebb7edc2",
-      "description": "About Zeta Zeta is a Next-Gen Banking Tech company that empowers banks and fintechs to launch banking products for the future. It was founded by Bhavin Turakhia and Ramki Gaddipati in 2015. Our flagship processing platform - Zeta Tachyon - is the industry’s first modern, cloud-native, and fully API-enabled stack that brings together issuance, processing, lending, core banking, fraud & risk, and many more capabilities as a single-vendor stack. 20M+ cards have been issued on our platform globally. Zeta is actively working with the largest Banks and Fintechs in multiple global markets transforming customer experience for multi-million card portfolios. Zeta has over 1700+ employees - with over 70% roles in R&D - across locations in the US, EMEA, and Asia. We raised $280 million at a $1.5 billion valuation from Softbank, Mastercard, and other investors in 2021. Learn more…",
-      "postedAt": "2026-11-26T06:40:13.601Z",
-      "sourceName": "Zeta careers (Lever)",
-      "verifiedAt": "2026-12-04T20:43:40.877Z",
-      "tags": [
-        "People Success",
-        "Cloud",
-        "India"
-      ],
-      "skills": [
-        "Cloud Computing"
-      ]
     },
     {
       "id": "lv-paytm-088a2cf3-101d-4ce8-91a7-880551d9cfd1",
@@ -344,7 +353,7 @@
       "description": "About Paytm Paytm is India's leading digital payments and financial services company, serving millions of consumers and merchants across the country. Our Product teams build the experiences that power payments, commerce, and financial services at scale. Hiring great product talent is central to that mission, and this internship puts you right at the center of it. About the Role We are looking for a driven and curious Talent Acquisition Intern to support end-to-end hiring for our Product function. You will work closely with the Talent Acquisition team and hiring managers to source, screen, and engage candidates. This is a hands-on role with real ownership, ideal for someone who wants to build a career in recruitment or HR. Roles and Responsibilities Sourcing candidates: Identify and build pipelines of product talent using LinkedIn, job portals, internal databases, referrals, and social…",
       "postedAt": "2026-11-25T07:07:37.669Z",
       "sourceName": "Paytm careers (Lever)",
-      "verifiedAt": "2026-12-04T20:43:40.892Z",
+      "verifiedAt": "2026-12-05T07:35:20.250Z",
       "tags": [
         "Recruitment",
         "Data",
@@ -366,7 +375,7 @@
       "description": "Role Overview 1. Video Production & Multimedia Content Creation Assist in creating training videos, explainer videos, and basic animated content. Support video editing activities, including trimming, adding transitions, syncing audio, and incorporating visual elements. Assist in preparing storyboards and visual concepts for training videos. Create short videos, teasers, and awareness content for internal communication and learning initiatives. 2. Graphic Design & Visual Communication Create posters, banners, infographics, learning calendars, and other creative communication materials. Design basic illustrations, icons, and visual assets for training presentations and digital learning modules. Convert information into simple and visually appealing designs. Follow existing brand guidelines and maintain consistency in layouts, fonts, and colours. 3. AI-Powered Content Creation Explore and…",
       "postedAt": "2026-11-24T09:57:00.047Z",
       "sourceName": "Paytm careers (Lever)",
-      "verifiedAt": "2026-12-04T20:43:42.537Z",
+      "verifiedAt": "2026-12-05T07:35:21.316Z",
       "tags": [
         "Learning & Development",
         "AI/ML",
@@ -391,7 +400,7 @@
       "description": "The All India Council for Technical Education's official internship portal, listing internships for students across India. Students can search by city, sector, and duration.",
       "postedAt": null,
       "sourceName": "AICTE",
-      "verifiedAt": "2026-12-04T20:43:43.019Z",
+      "verifiedAt": "2026-12-05T07:35:22.003Z",
       "tags": [
         "INTERNSHIP",
         "India",
@@ -414,7 +423,7 @@
       "description": "An Indian open-source mentoring program that places contributors on public-good projects with government and nonprofit partners. Selected contributors work with maintainers on live GovTech products.",
       "postedAt": null,
       "sourceName": "Code for GovTech",
-      "verifiedAt": "2026-12-04T20:43:41.818Z",
+      "verifiedAt": "2026-12-05T07:35:20.836Z",
       "tags": [
         "INTERNSHIP",
         "Open Source",
@@ -438,7 +447,7 @@
       "description": "An open-source contribution program for beginners in India, with mentors, project listings, and rewards for top contributors. Participants make pull requests to real projects over the summer.",
       "postedAt": null,
       "sourceName": "GirlScript Summer of Code",
-      "verifiedAt": "2026-12-04T20:43:42.782Z",
+      "verifiedAt": "2026-12-05T07:35:21.553Z",
       "tags": [
         "PROGRAM",
         "Open Source",
@@ -462,7 +471,7 @@
       "description": "Google's scholarship programs for computer science students, including the Generation Google Scholarship and awards for students with disabilities. Eligibility and award amounts vary by region.",
       "postedAt": null,
       "sourceName": "Google Build Your Future",
-      "verifiedAt": "2026-12-04T20:43:42.584Z",
+      "verifiedAt": "2026-12-05T07:35:21.560Z",
       "tags": [
         "SCHOLARSHIP",
         "Scholarship",
@@ -486,7 +495,7 @@
       "description": "Google's annual program that pairs technical writers with open-source organizations for mentored documentation projects. Writers receive a stipend set by the participating organization.",
       "postedAt": null,
       "sourceName": "Google Season of Docs",
-      "verifiedAt": "2026-12-04T20:43:43.261Z",
+      "verifiedAt": "2026-12-05T07:35:21.879Z",
       "tags": [
         "PROGRAM",
         "Open Source",
@@ -510,7 +519,7 @@
       "description": "Google's annual open-source program that pairs students with mentor organizations for a paid summer project. The organization list is published in February and applications typically open in March.",
       "postedAt": null,
       "sourceName": "Google Summer of Code",
-      "verifiedAt": "2026-12-04T20:43:41.399Z",
+      "verifiedAt": "2026-12-05T07:35:20.564Z",
       "tags": [
         "INTERNSHIP",
         "Open Source",
@@ -534,7 +543,7 @@
       "description": "The Linux Foundation's mentorship program with paid, remote projects across cloud, security, networking, and open-source infrastructure. New terms open several times a year.",
       "postedAt": null,
       "sourceName": "LFX Mentorship",
-      "verifiedAt": "2026-12-04T20:43:41.739Z",
+      "verifiedAt": "2026-12-05T07:35:20.687Z",
       "tags": [
         "INTERNSHIP",
         "Open Source",
@@ -561,7 +570,7 @@
       "description": "A global community program for student leaders who learn and teach Microsoft technologies on campus. Ambassadors get access to learning resources, events, and a global student community.",
       "postedAt": null,
       "sourceName": "Microsoft Learn Student Ambassadors",
-      "verifiedAt": "2026-12-04T20:43:42.762Z",
+      "verifiedAt": "2026-12-05T07:35:21.793Z",
       "tags": [
         "PROGRAM",
         "Community",
@@ -585,7 +594,7 @@
       "description": "A 12-week remote fellowship where students contribute to open-source projects in small pods with mentor support. Tracks include open source, production engineering, and site reliability.",
       "postedAt": null,
       "sourceName": "MLH Fellowship",
-      "verifiedAt": "2026-12-04T20:43:42.397Z",
+      "verifiedAt": "2026-12-05T07:35:21.142Z",
       "tags": [
         "FELLOWSHIP",
         "Open Source",
@@ -609,7 +618,7 @@
       "description": "NVIDIA's PhD fellowship supports graduate research in accelerated computing, AI, graphics, and related fields for one academic year. Fellows are paired with an NVIDIA researcher.",
       "postedAt": null,
       "sourceName": "NVIDIA Research",
-      "verifiedAt": "2026-12-04T20:43:42.726Z",
+      "verifiedAt": "2026-12-05T07:35:21.789Z",
       "tags": [
         "FELLOWSHIP",
         "Research",
@@ -635,7 +644,7 @@
       "description": "Paid, remote open-source internships for people subject to systemic bias and underrepresentation in tech. The program runs twice a year with a mentorship contribution period before the internship.",
       "postedAt": null,
       "sourceName": "Outreachy",
-      "verifiedAt": "2026-12-04T20:43:41.866Z",
+      "verifiedAt": "2026-12-05T07:35:20.839Z",
       "tags": [
         "INTERNSHIP",
         "Open Source",
@@ -659,7 +668,7 @@
       "description": "KDE's annual mentorship program for students and newcomers to contribute to KDE open-source projects with a dedicated mentor. Projects span desktop apps, frameworks, and infrastructure.",
       "postedAt": null,
       "sourceName": "KDE",
-      "verifiedAt": "2026-12-04T20:43:42.257Z",
+      "verifiedAt": "2026-12-05T07:35:21.242Z",
       "tags": [
         "PROGRAM",
         "Open Source",
@@ -683,7 +692,7 @@
       "description": "A global program that pairs students with Bitcoin open-source projects for a paid summer of remote mentorship and contribution. Applicants complete a short online course before project selection.",
       "postedAt": null,
       "sourceName": "Summer of Bitcoin",
-      "verifiedAt": "2026-12-04T20:43:42.379Z",
+      "verifiedAt": "2026-12-05T07:35:21.266Z",
       "tags": [
         "INTERNSHIP",
         "Open Source",
@@ -698,134 +707,10 @@
   ],
   "hackathons": [
     {
-      "id": "dp-32133",
-      "title": "Creators AI Winter Challenge",
-      "organizer": "Creators AI",
-      "description": "Open hackathon on Devpost focused on Enterprise, Fintech, Productivity. Submissions close in about 2 hours left.",
-      "mode": "ONLINE",
-      "location": "Online",
-      "startDate": null,
-      "endDate": "2026-12-04",
-      "registrationDeadline": "2026-12-04",
-      "prizePool": "$ 0",
-      "registrationUrl": "https://creators-ai-winter-challenge.devpost.com/",
-      "isLive": true,
-      "tags": [
-        "Enterprise",
-        "Fintech",
-        "Productivity",
-        "Hackathon",
-        "Online"
-      ],
-      "skills": [],
-      "sourceName": "Devpost",
-      "verifiedAt": "2026-12-04T20:43:54.287Z"
-    },
-    {
-      "id": "dp-32134",
-      "title": "Dev Winter of Creativity",
-      "organizer": "Hackspire AI",
-      "description": "Open hackathon on Devpost focused on Enterprise, Low/No Code, Productivity. Submissions close in about 2 hours left.",
-      "mode": "ONLINE",
-      "location": "Online",
-      "startDate": null,
-      "endDate": "2026-12-04",
-      "registrationDeadline": "2026-12-04",
-      "prizePool": "$ 0",
-      "registrationUrl": "https://devwoc.devpost.com/",
-      "isLive": true,
-      "tags": [
-        "Enterprise",
-        "Low/No Code",
-        "Productivity",
-        "Hackathon",
-        "Online"
-      ],
-      "skills": [],
-      "sourceName": "Devpost",
-      "verifiedAt": "2026-12-04T20:43:55.000Z"
-    },
-    {
-      "id": "dp-31667",
-      "title": "Kiroween 2026",
-      "organizer": "Kiro",
-      "description": "Open hackathon on Devpost focused on Beginner Friendly, Machine Learning/AI, Open Ended. Submissions close in about 1 hour left.",
-      "mode": "ONLINE",
-      "location": "Online",
-      "startDate": null,
-      "endDate": "2026-12-04",
-      "registrationDeadline": "2026-12-04",
-      "prizePool": "$ 100,000",
-      "registrationUrl": "https://kiroween.devpost.com/",
-      "isLive": true,
-      "tags": [
-        "Beginner Friendly",
-        "Machine Learning/AI",
-        "Open Ended",
-        "Hackathon",
-        "Online"
-      ],
-      "skills": [
-        "Machine Learning"
-      ],
-      "sourceName": "Devpost",
-      "verifiedAt": "2026-12-04T20:43:52.443Z"
-    },
-    {
-      "id": "dp-31773",
-      "title": "LaunchPad Hacks (580k In Prizes!)",
-      "organizer": "Hack4TodayOrg",
-      "description": "Open hackathon on Devpost focused on Beginner Friendly, Open Ended. Submissions close in about 1 hour left.",
-      "mode": "ONLINE",
-      "location": "Online",
-      "startDate": null,
-      "endDate": "2026-12-04",
-      "registrationDeadline": "2026-12-04",
-      "prizePool": "$ 300",
-      "registrationUrl": "https://launchpad-hacks.devpost.com/",
-      "isLive": true,
-      "tags": [
-        "Beginner Friendly",
-        "Open Ended",
-        "Hackathon",
-        "Online"
-      ],
-      "skills": [],
-      "sourceName": "Devpost",
-      "verifiedAt": "2026-12-04T20:43:53.428Z"
-    },
-    {
-      "id": "dp-32222",
-      "title": "National Hackathon 2026: AWS Student Builder Group COMSATS Sahiwal × ILC×Devsinc",
-      "organizer": "AWS SBG COMSATS Sahiwal",
-      "description": "Open hackathon on Devpost focused on Machine Learning/AI, Open Ended, Productivity. Submissions close in 38 minutes left.",
-      "mode": "ONLINE",
-      "location": "Online",
-      "startDate": null,
-      "endDate": "2026-12-04",
-      "registrationDeadline": "2026-12-04",
-      "prizePool": "$ 0",
-      "registrationUrl": "https://aws-sbg-cui-sahiwal-hack-2026.devpost.com/",
-      "isLive": true,
-      "tags": [
-        "Machine Learning/AI",
-        "Open Ended",
-        "Productivity",
-        "Hackathon",
-        "Online"
-      ],
-      "skills": [
-        "Machine Learning",
-        "Cloud Computing"
-      ],
-      "sourceName": "Devpost",
-      "verifiedAt": "2026-12-04T20:43:54.541Z"
-    },
-    {
       "id": "dp-32248",
       "title": "Artificiathon 2026",
       "organizer": "Monta Vista",
-      "description": "Open hackathon on Devpost focused on Machine Learning/AI. Submissions close in about 13 hours left.",
+      "description": "Open hackathon on Devpost focused on Machine Learning/AI. Submissions close in 12 minutes left.",
       "mode": "ONLINE",
       "location": "Online",
       "startDate": null,
@@ -843,13 +728,13 @@
         "Machine Learning"
       ],
       "sourceName": "Devpost",
-      "verifiedAt": "2026-12-04T20:43:55.400Z"
+      "verifiedAt": "2026-12-05T07:35:32.309Z"
     },
     {
       "id": "df-0c74c99ebe4d4bc8b1b9972451f350ca",
       "title": "Hack For Tomorrow 2026",
       "organizer": "Devfolio community",
-      "description": "In-person hackathon listed on Devfolio. 1,021 students have registered. Registration closes 2026-12-05.",
+      "description": "In-person hackathon listed on Devfolio. 1,051 students have registered. Registration closes 2026-12-05.",
       "mode": "OFFLINE",
       "location": "India",
       "startDate": "2027-01-02",
@@ -864,87 +749,61 @@
       ],
       "skills": [],
       "sourceName": "Devfolio",
-      "verifiedAt": "2026-12-04T20:43:55.453Z"
+      "verifiedAt": "2026-12-05T07:35:32.272Z"
     },
     {
-      "id": "dp-32227",
-      "title": "PIXL Project Showcase",
-      "organizer": "PIXL",
-      "description": "Open hackathon on Devpost focused on AR/VR, Design, Gaming. Submissions close in about 4 hours left.",
-      "mode": "ONLINE",
-      "location": "Online",
-      "startDate": null,
-      "endDate": "2026-12-05",
-      "registrationDeadline": "2026-12-05",
-      "prizePool": "$ 0",
-      "registrationUrl": "https://pixl-project-showcase.devpost.com/",
-      "isLive": true,
-      "tags": [
-        "AR/VR",
-        "Design",
-        "Gaming",
-        "Hackathon",
-        "Online"
-      ],
-      "skills": [],
-      "sourceName": "Devpost",
-      "verifiedAt": "2026-12-04T20:43:55.497Z"
-    },
-    {
-      "id": "dp-31789",
-      "title": "STEM2Connect AI Hackathon",
-      "organizer": "STEM2Connect",
-      "description": "Open hackathon on Devpost focused on Beginner Friendly, Education, Web. Submissions close in about 8 hours left.",
-      "mode": "ONLINE",
-      "location": "Online",
-      "startDate": null,
-      "endDate": "2026-12-05",
-      "registrationDeadline": "2026-12-05",
-      "prizePool": "$ 0",
-      "registrationUrl": "https://stem2connect-online-hackathon.devpost.com/",
-      "isLive": true,
-      "tags": [
-        "Beginner Friendly",
-        "Education",
-        "Web",
-        "Hackathon",
-        "Online"
-      ],
-      "skills": [],
-      "sourceName": "Devpost",
-      "verifiedAt": "2026-12-04T20:43:53.323Z"
-    },
-    {
-      "id": "dp-32009",
-      "title": "AI for Medicine: A Global Student Hackathon on the Future of Care",
-      "organizer": "Open Health AI Collective",
-      "description": "Open hackathon on Devpost focused on Beginner Friendly, Health, Machine Learning/AI. Submissions close in 2 days left.",
+      "id": "dp-32133",
+      "title": "Creators AI Winter Challenge",
+      "organizer": "Creators AI",
+      "description": "Open hackathon on Devpost focused on Enterprise, Fintech, Productivity. Submissions close in about 17 hours left.",
       "mode": "ONLINE",
       "location": "Online",
       "startDate": null,
       "endDate": "2026-12-06",
       "registrationDeadline": "2026-12-06",
       "prizePool": "$ 0",
-      "registrationUrl": "https://ai-for-medicine.devpost.com/",
+      "registrationUrl": "https://creators-ai-winter-challenge.devpost.com/",
       "isLive": true,
       "tags": [
-        "Beginner Friendly",
-        "Health",
-        "Machine Learning/AI",
+        "Enterprise",
+        "Fintech",
+        "Productivity",
         "Hackathon",
         "Online"
       ],
-      "skills": [
-        "Machine Learning"
-      ],
+      "skills": [],
       "sourceName": "Devpost",
-      "verifiedAt": "2026-12-04T20:43:53.811Z"
+      "verifiedAt": "2026-12-05T07:35:31.841Z"
+    },
+    {
+      "id": "dp-32134",
+      "title": "Dev Winter of Creativity",
+      "organizer": "Hackspire AI",
+      "description": "Open hackathon on Devpost focused on Enterprise, Low/No Code, Productivity. Submissions close in about 17 hours left.",
+      "mode": "ONLINE",
+      "location": "Online",
+      "startDate": null,
+      "endDate": "2026-12-06",
+      "registrationDeadline": "2026-12-06",
+      "prizePool": "$ 0",
+      "registrationUrl": "https://devwoc.devpost.com/",
+      "isLive": true,
+      "tags": [
+        "Enterprise",
+        "Low/No Code",
+        "Productivity",
+        "Hackathon",
+        "Online"
+      ],
+      "skills": [],
+      "sourceName": "Devpost",
+      "verifiedAt": "2026-12-05T07:35:32.114Z"
     },
     {
       "id": "dp-32042",
       "title": "The Dawn of Superintelligence | Kaya AI Grand Challenge",
       "organizer": "Kaya AI",
-      "description": "Open hackathon on Devpost focused on IoT, Machine Learning/AI, Enterprise. Submissions close in 2 days left.",
+      "description": "Open hackathon on Devpost focused on IoT, Machine Learning/AI, Enterprise. Submissions close in 1 day left.",
       "mode": "OFFLINE",
       "location": "Mumbai",
       "startDate": null,
@@ -964,7 +823,33 @@
         "Machine Learning"
       ],
       "sourceName": "Devpost",
-      "verifiedAt": "2026-12-04T20:43:53.422Z"
+      "verifiedAt": "2026-12-05T07:35:31.526Z"
+    },
+    {
+      "id": "dp-32009",
+      "title": "AI for Medicine: A Global Student Hackathon on the Future of Care",
+      "organizer": "Open Health AI Collective",
+      "description": "Open hackathon on Devpost focused on Beginner Friendly, Health, Machine Learning/AI. Submissions close in 2 days left.",
+      "mode": "ONLINE",
+      "location": "Online",
+      "startDate": null,
+      "endDate": "2026-12-07",
+      "registrationDeadline": "2026-12-07",
+      "prizePool": "$ 0",
+      "registrationUrl": "https://ai-for-medicine.devpost.com/",
+      "isLive": true,
+      "tags": [
+        "Beginner Friendly",
+        "Health",
+        "Machine Learning/AI",
+        "Hackathon",
+        "Online"
+      ],
+      "skills": [
+        "Machine Learning"
+      ],
+      "sourceName": "Devpost",
+      "verifiedAt": "2026-12-05T07:35:31.485Z"
     },
     {
       "id": "dp-32220",
@@ -974,8 +859,8 @@
       "mode": "ONLINE",
       "location": "Online",
       "startDate": null,
-      "endDate": "2026-12-06",
-      "registrationDeadline": "2026-12-06",
+      "endDate": "2026-12-07",
+      "registrationDeadline": "2026-12-07",
       "prizePool": "$ 120",
       "registrationUrl": "https://zero-g-hacks.devpost.com/",
       "isLive": true,
@@ -988,7 +873,7 @@
       ],
       "skills": [],
       "sourceName": "Devpost",
-      "verifiedAt": "2026-12-04T20:43:55.037Z"
+      "verifiedAt": "2026-12-05T07:35:31.925Z"
     },
     {
       "id": "dp-32231",
@@ -998,8 +883,8 @@
       "mode": "ONLINE",
       "location": "Online",
       "startDate": null,
-      "endDate": "2026-12-06",
-      "registrationDeadline": "2026-12-06",
+      "endDate": "2026-12-07",
+      "registrationDeadline": "2026-12-07",
       "prizePool": "$ 15,000",
       "registrationUrl": "https://zyrelyx-global-ai-hackathon.devpost.com/",
       "isLive": true,
@@ -1014,7 +899,7 @@
         "Machine Learning"
       ],
       "sourceName": "Devpost",
-      "verifiedAt": "2026-12-04T20:43:53.744Z"
+      "verifiedAt": "2026-12-05T07:35:31.570Z"
     },
     {
       "id": "dp-31973",
@@ -1024,8 +909,8 @@
       "mode": "ONLINE",
       "location": "Online",
       "startDate": null,
-      "endDate": "2026-12-07",
-      "registrationDeadline": "2026-12-07",
+      "endDate": "2026-12-08",
+      "registrationDeadline": "2026-12-08",
       "prizePool": "$ 25,000",
       "registrationUrl": "https://deckthepixels.devpost.com/",
       "isLive": true,
@@ -1040,7 +925,7 @@
         "Machine Learning"
       ],
       "sourceName": "Devpost",
-      "verifiedAt": "2026-12-04T20:43:52.735Z"
+      "verifiedAt": "2026-12-05T07:35:31.233Z"
     },
     {
       "id": "dp-32079",
@@ -1050,8 +935,8 @@
       "mode": "ONLINE",
       "location": "Online",
       "startDate": null,
-      "endDate": "2026-12-07",
-      "registrationDeadline": "2026-12-07",
+      "endDate": "2026-12-08",
+      "registrationDeadline": "2026-12-08",
       "prizePool": "$ 2,500",
       "registrationUrl": "https://learn-specs.devpost.com/",
       "isLive": true,
@@ -1066,13 +951,13 @@
         "Machine Learning"
       ],
       "sourceName": "Devpost",
-      "verifiedAt": "2026-12-04T20:43:52.926Z"
+      "verifiedAt": "2026-12-05T07:35:31.338Z"
     },
     {
       "id": "df-65d42f71b14f4e4b810d3eac1e14ac5a",
       "title": "promptwaves",
       "organizer": "Devfolio community",
-      "description": "Online hackathon listed on Devfolio. 568 students have registered. Registration closes 2026-12-08.",
+      "description": "Online hackathon listed on Devfolio. 591 students have registered. Registration closes 2026-12-08.",
       "mode": "ONLINE",
       "location": "Online",
       "startDate": "2026-12-09",
@@ -1087,62 +972,13 @@
       ],
       "skills": [],
       "sourceName": "Devfolio",
-      "verifiedAt": "2026-12-04T20:43:56.714Z"
-    },
-    {
-      "id": "dp-31644",
-      "title": "Reddit’s Game of the Day Hackathon",
-      "organizer": "reddit",
-      "description": "Open hackathon on Devpost focused on Beginner Friendly, Gaming. Submissions close in 4 days left.",
-      "mode": "ONLINE",
-      "location": "Online",
-      "startDate": null,
-      "endDate": "2026-12-08",
-      "registrationDeadline": "2026-12-08",
-      "prizePool": "$ 35,000",
-      "registrationUrl": "https://redditgameofday2026.devpost.com/",
-      "isLive": true,
-      "tags": [
-        "Beginner Friendly",
-        "Gaming",
-        "Hackathon",
-        "Online"
-      ],
-      "skills": [],
-      "sourceName": "Devpost",
-      "verifiedAt": "2026-12-04T20:43:52.601Z"
-    },
-    {
-      "id": "dp-31907",
-      "title": "Build Your First AI App",
-      "organizer": "Yasir Insights",
-      "description": "Open hackathon on Devpost focused on Education, Machine Learning/AI, Web. Submissions close in 5 days left.",
-      "mode": "ONLINE",
-      "location": "Online",
-      "startDate": null,
-      "endDate": "2026-12-09",
-      "registrationDeadline": "2026-12-09",
-      "prizePool": "$ 0",
-      "registrationUrl": "https://build-your-first-ai-app.devpost.com/",
-      "isLive": true,
-      "tags": [
-        "Education",
-        "Machine Learning/AI",
-        "Web",
-        "Hackathon",
-        "Online"
-      ],
-      "skills": [
-        "Machine Learning"
-      ],
-      "sourceName": "Devpost",
-      "verifiedAt": "2026-12-04T20:43:53.367Z"
+      "verifiedAt": "2026-12-05T07:35:33.184Z"
     },
     {
       "id": "dp-31960",
       "title": "ML Empowerment Build Challenge 4.0 (250K IN PRIZES!)",
       "organizer": "ML Empowerment Foundation",
-      "description": "Open hackathon on Devpost focused on Beginner Friendly, Machine Learning/AI, Social Good. Submissions close in 5 days left.",
+      "description": "Open hackathon on Devpost focused on Beginner Friendly, Machine Learning/AI, Social Good. Submissions close in 4 days left.",
       "mode": "ONLINE",
       "location": "Online",
       "startDate": null,
@@ -1162,49 +998,48 @@
         "Machine Learning"
       ],
       "sourceName": "Devpost",
-      "verifiedAt": "2026-12-04T20:43:54.092Z"
+      "verifiedAt": "2026-12-05T07:35:31.575Z"
     },
     {
-      "id": "dp-31796",
-      "title": "SafeSpace Hacks - Judges Needed",
-      "organizer": "SafeSpace",
-      "description": "Open hackathon on Devpost focused on Beginner Friendly, Cybersecurity, Social Good. Submissions close in 5 days left.",
+      "id": "dp-31644",
+      "title": "Reddit’s Game of the Day Hackathon",
+      "organizer": "reddit",
+      "description": "Open hackathon on Devpost focused on Beginner Friendly, Gaming. Submissions close in 4 days left.",
       "mode": "ONLINE",
       "location": "Online",
       "startDate": null,
       "endDate": "2026-12-09",
       "registrationDeadline": "2026-12-09",
-      "prizePool": "$ 280",
-      "registrationUrl": "https://safespace-hacks.devpost.com/",
+      "prizePool": "$ 35,000",
+      "registrationUrl": "https://redditgameofday2026.devpost.com/",
       "isLive": true,
       "tags": [
         "Beginner Friendly",
-        "Cybersecurity",
-        "Social Good",
+        "Gaming",
         "Hackathon",
         "Online"
       ],
       "skills": [],
       "sourceName": "Devpost",
-      "verifiedAt": "2026-12-04T20:43:53.653Z"
+      "verifiedAt": "2026-12-05T07:35:31.007Z"
     },
     {
-      "id": "dp-31994",
-      "title": "AI OpenBuild",
-      "organizer": "AI OpenBuild",
-      "description": "Open hackathon on Devpost focused on Beginner Friendly, Machine Learning/AI, Open Ended. Submissions close in 6 days left.",
+      "id": "dp-31907",
+      "title": "Build Your First AI App",
+      "organizer": "Yasir Insights",
+      "description": "Open hackathon on Devpost focused on Education, Machine Learning/AI, Web. Submissions close in 5 days left.",
       "mode": "ONLINE",
       "location": "Online",
       "startDate": null,
       "endDate": "2026-12-10",
       "registrationDeadline": "2026-12-10",
-      "prizePool": "$ 150",
-      "registrationUrl": "https://ai-openbuild.devpost.com/",
+      "prizePool": "$ 0",
+      "registrationUrl": "https://build-your-first-ai-app.devpost.com/",
       "isLive": true,
       "tags": [
-        "Beginner Friendly",
+        "Education",
         "Machine Learning/AI",
-        "Open Ended",
+        "Web",
         "Hackathon",
         "Online"
       ],
@@ -1212,13 +1047,13 @@
         "Machine Learning"
       ],
       "sourceName": "Devpost",
-      "verifiedAt": "2026-12-04T20:43:53.834Z"
+      "verifiedAt": "2026-12-05T07:35:31.548Z"
     },
     {
       "id": "df-f70d5bcd5515445b82f0f5342157b20a",
       "title": "CTF CICADA 2026",
       "organizer": "Devfolio community",
-      "description": "Online hackathon listed on Devfolio. 22 students have registered. Registration closes 2026-12-10.",
+      "description": "Online hackathon listed on Devfolio. 29 students have registered. Registration closes 2026-12-10.",
       "mode": "ONLINE",
       "location": "Online",
       "startDate": "2026-12-10",
@@ -1233,36 +1068,13 @@
       ],
       "skills": [],
       "sourceName": "Devfolio",
-      "verifiedAt": "2026-12-04T20:43:55.501Z"
-    },
-    {
-      "id": "dp-31797",
-      "title": "Green Shift Hacks",
-      "organizer": "HackathonForEveryone",
-      "description": "Open hackathon on Devpost focused on Beginner Friendly, Social Good. Submissions close in 6 days left.",
-      "mode": "ONLINE",
-      "location": "Online",
-      "startDate": null,
-      "endDate": "2026-12-10",
-      "registrationDeadline": "2026-12-10",
-      "prizePool": "$ 125",
-      "registrationUrl": "https://green-shift-hacks.devpost.com/",
-      "isLive": true,
-      "tags": [
-        "Beginner Friendly",
-        "Social Good",
-        "Hackathon",
-        "Online"
-      ],
-      "skills": [],
-      "sourceName": "Devpost",
-      "verifiedAt": "2026-12-04T20:43:54.147Z"
+      "verifiedAt": "2026-12-05T07:35:32.262Z"
     },
     {
       "id": "df-c84b90d65eff4ae083366fc1cc549e81",
       "title": "hackodisha-6.0",
       "organizer": "Devfolio community",
-      "description": "Online hackathon listed on Devfolio. 2,341 students have registered. Registration closes 2026-12-10.",
+      "description": "Online hackathon listed on Devfolio. 2,349 students have registered. Registration closes 2026-12-10.",
       "mode": "ONLINE",
       "location": "Online",
       "startDate": "2026-12-11",
@@ -1277,13 +1089,13 @@
       ],
       "skills": [],
       "sourceName": "Devfolio",
-      "verifiedAt": "2026-12-04T20:43:55.591Z"
+      "verifiedAt": "2026-12-05T07:35:32.422Z"
     },
     {
       "id": "df-50e23a48e3964f43878279a3bf81339d",
       "title": "haxfinity",
       "organizer": "Devfolio community",
-      "description": "In-person hackathon listed on Devfolio, themed around FinTech, AI, HealthTech. 711 students have registered. Registration closes 2026-12-10.",
+      "description": "In-person hackathon listed on Devfolio, themed around FinTech, AI, HealthTech. 718 students have registered. Registration closes 2026-12-10.",
       "mode": "OFFLINE",
       "location": "India",
       "startDate": "2027-01-03",
@@ -1301,63 +1113,86 @@
       ],
       "skills": [],
       "sourceName": "Devfolio",
-      "verifiedAt": "2026-12-04T20:43:56.717Z"
+      "verifiedAt": "2026-12-05T07:35:33.593Z"
     },
     {
-      "id": "dp-31798",
-      "title": "Taskforge",
-      "organizer": "HackathonForEveryone",
-      "description": "Open hackathon on Devpost focused on Beginner Friendly, Quantum. Submissions close in 6 days left.",
+      "id": "dp-31796",
+      "title": "SafeSpace Hacks - Judges Needed",
+      "organizer": "SafeSpace",
+      "description": "Open hackathon on Devpost focused on Beginner Friendly, Cybersecurity, Social Good. Submissions close in 5 days left.",
       "mode": "ONLINE",
       "location": "Online",
       "startDate": null,
       "endDate": "2026-12-10",
       "registrationDeadline": "2026-12-10",
-      "prizePool": "$ 0",
-      "registrationUrl": "https://taskforge.devpost.com/",
+      "prizePool": "$ 280",
+      "registrationUrl": "https://safespace-hacks.devpost.com/",
       "isLive": true,
       "tags": [
         "Beginner Friendly",
-        "Quantum",
+        "Cybersecurity",
+        "Social Good",
         "Hackathon",
         "Online"
       ],
       "skills": [],
       "sourceName": "Devpost",
-      "verifiedAt": "2026-12-04T20:43:54.228Z"
+      "verifiedAt": "2026-12-05T07:35:31.558Z"
     },
     {
-      "id": "dp-31642",
-      "title": "AWS MSP AI Hackathon",
-      "organizer": "AWS",
-      "description": "Open hackathon on Devpost focused on Machine Learning/AI, Productivity, Web. Submissions close in 7 days left.",
+      "id": "dp-31994",
+      "title": "AI OpenBuild",
+      "organizer": "AI OpenBuild",
+      "description": "Open hackathon on Devpost focused on Beginner Friendly, Machine Learning/AI, Open Ended. Submissions close in 6 days left.",
       "mode": "ONLINE",
       "location": "Online",
       "startDate": null,
       "endDate": "2026-12-11",
       "registrationDeadline": "2026-12-11",
-      "prizePool": "$ 64,000",
-      "registrationUrl": "https://aws-agentic-msp.devpost.com/",
+      "prizePool": "$ 150",
+      "registrationUrl": "https://ai-openbuild.devpost.com/",
       "isLive": true,
       "tags": [
+        "Beginner Friendly",
         "Machine Learning/AI",
-        "Productivity",
-        "Web",
+        "Open Ended",
         "Hackathon",
         "Online"
       ],
       "skills": [
-        "Machine Learning",
-        "Cloud Computing"
+        "Machine Learning"
       ],
       "sourceName": "Devpost",
-      "verifiedAt": "2026-12-04T20:43:53.017Z"
+      "verifiedAt": "2026-12-05T07:35:31.644Z"
+    },
+    {
+      "id": "dp-31797",
+      "title": "Green Shift Hacks",
+      "organizer": "HackathonForEveryone",
+      "description": "Open hackathon on Devpost focused on Beginner Friendly, Social Good. Submissions close in 6 days left.",
+      "mode": "ONLINE",
+      "location": "Online",
+      "startDate": null,
+      "endDate": "2026-12-11",
+      "registrationDeadline": "2026-12-11",
+      "prizePool": "$ 125",
+      "registrationUrl": "https://green-shift-hacks.devpost.com/",
+      "isLive": true,
+      "tags": [
+        "Beginner Friendly",
+        "Social Good",
+        "Hackathon",
+        "Online"
+      ],
+      "skills": [],
+      "sourceName": "Devpost",
+      "verifiedAt": "2026-12-05T07:35:31.735Z"
     },
     {
       "id": "dp-32061",
       "title": "Peninsula Innovation Hackathon",
       "organizer": "bayhacks",
-      "description": "Open hackathon on Devpost focused on Beginner Friendly, Open Ended. Submissions close in 7 days left.",
+      "description": "Open hackathon on Devpost focused on Beginner Friendly, Open Ended. Submissions close in 6 days left.",
       "mode": "ONLINE",
       "location": "Online",
       "startDate": null,
@@ -1374,7 +1209,57 @@
       ],
       "skills": [],
       "sourceName": "Devpost",
-      "verifiedAt": "2026-12-04T20:43:54.757Z"
+      "verifiedAt": "2026-12-05T07:35:31.997Z"
+    },
+    {
+      "id": "dp-31798",
+      "title": "Taskforge",
+      "organizer": "HackathonForEveryone",
+      "description": "Open hackathon on Devpost focused on Beginner Friendly, Quantum. Submissions close in 6 days left.",
+      "mode": "ONLINE",
+      "location": "Online",
+      "startDate": null,
+      "endDate": "2026-12-11",
+      "registrationDeadline": "2026-12-11",
+      "prizePool": "$ 0",
+      "registrationUrl": "https://taskforge.devpost.com/",
+      "isLive": true,
+      "tags": [
+        "Beginner Friendly",
+        "Quantum",
+        "Hackathon",
+        "Online"
+      ],
+      "skills": [],
+      "sourceName": "Devpost",
+      "verifiedAt": "2026-12-05T07:35:31.778Z"
+    },
+    {
+      "id": "dp-31642",
+      "title": "AWS MSP AI Hackathon",
+      "organizer": "AWS",
+      "description": "Open hackathon on Devpost focused on Machine Learning/AI, Productivity, Web. Submissions close in 7 days left.",
+      "mode": "ONLINE",
+      "location": "Online",
+      "startDate": null,
+      "endDate": "2026-12-12",
+      "registrationDeadline": "2026-12-12",
+      "prizePool": "$ 64,000",
+      "registrationUrl": "https://aws-agentic-msp.devpost.com/",
+      "isLive": true,
+      "tags": [
+        "Machine Learning/AI",
+        "Productivity",
+        "Web",
+        "Hackathon",
+        "Online"
+      ],
+      "skills": [
+        "Machine Learning",
+        "Cloud Computing"
+      ],
+      "sourceName": "Devpost",
+      "verifiedAt": "2026-12-05T07:35:31.242Z"
     },
     {
       "id": "dp-32024",
@@ -1384,8 +1269,8 @@
       "mode": "ONLINE",
       "location": "Online",
       "startDate": null,
-      "endDate": "2026-12-11",
-      "registrationDeadline": "2026-12-11",
+      "endDate": "2026-12-12",
+      "registrationDeadline": "2026-12-12",
       "prizePool": "$ 0",
       "registrationUrl": "https://relate.devpost.com/",
       "isLive": true,
@@ -1400,37 +1285,37 @@
         "Machine Learning"
       ],
       "sourceName": "Devpost",
-      "verifiedAt": "2026-12-04T20:43:52.894Z"
+      "verifiedAt": "2026-12-05T07:35:31.185Z"
     },
     {
-      "id": "dp-32072",
-      "title": "InnovateHER Hackathon: Girls Who Code",
-      "organizer": "Girls Who Code",
-      "description": "Open hackathon on Devpost focused on Beginner Friendly, Open Ended, Social Good. Submissions close in 9 days left.",
+      "id": "dp-31767",
+      "title": "Westlake_Chaparrals_Hack",
+      "organizer": "Westlake High School",
+      "description": "Open hackathon on Devpost focused on Beginner Friendly, Low/No Code, Open Ended. Submissions close in 8 days left.",
       "mode": "ONLINE",
       "location": "Online",
       "startDate": null,
       "endDate": "2026-12-13",
       "registrationDeadline": "2026-12-13",
       "prizePool": "$ 0",
-      "registrationUrl": "https://hackathon-girls-who-code.devpost.com/",
+      "registrationUrl": "https://chaparrals.devpost.com/",
       "isLive": true,
       "tags": [
         "Beginner Friendly",
+        "Low/No Code",
         "Open Ended",
-        "Social Good",
         "Hackathon",
         "Online"
       ],
       "skills": [],
       "sourceName": "Devpost",
-      "verifiedAt": "2026-12-04T20:43:54.452Z"
+      "verifiedAt": "2026-12-05T07:35:32.254Z"
     },
     {
       "id": "df-819bd7bcedf34639aa2f1ac9444265f8",
       "title": "Hackfinity27",
       "organizer": "Devfolio community",
-      "description": "Online hackathon listed on Devfolio. 84 students have registered. Registration closes 2026-12-14.",
+      "description": "Online hackathon listed on Devfolio. 86 students have registered. Registration closes 2026-12-14.",
       "mode": "ONLINE",
       "location": "Online",
       "startDate": "2026-12-15",
@@ -1445,13 +1330,37 @@
       ],
       "skills": [],
       "sourceName": "Devfolio",
-      "verifiedAt": "2026-12-04T20:43:56.722Z"
+      "verifiedAt": "2026-12-05T07:35:33.388Z"
+    },
+    {
+      "id": "dp-32072",
+      "title": "InnovateHER Hackathon: Girls Who Code",
+      "organizer": "Girls Who Code",
+      "description": "Open hackathon on Devpost focused on Beginner Friendly, Open Ended, Social Good. Submissions close in 9 days left.",
+      "mode": "ONLINE",
+      "location": "Online",
+      "startDate": null,
+      "endDate": "2026-12-14",
+      "registrationDeadline": "2026-12-14",
+      "prizePool": "$ 0",
+      "registrationUrl": "https://hackathon-girls-who-code.devpost.com/",
+      "isLive": true,
+      "tags": [
+        "Beginner Friendly",
+        "Open Ended",
+        "Social Good",
+        "Hackathon",
+        "Online"
+      ],
+      "skills": [],
+      "sourceName": "Devpost",
+      "verifiedAt": "2026-12-05T07:35:31.732Z"
     },
     {
       "id": "df-409173af22ac40d5aecb47ea06886ab3",
       "title": "Hack Nexus 2027",
       "organizer": "Devfolio community",
-      "description": "In-person hackathon listed on Devfolio. 240 students have registered. Registration closes 2026-12-15.",
+      "description": "In-person hackathon listed on Devfolio. 243 students have registered. Registration closes 2026-12-15.",
       "mode": "OFFLINE",
       "location": "India",
       "startDate": "2027-01-30",
@@ -1466,13 +1375,13 @@
       ],
       "skills": [],
       "sourceName": "Devfolio",
-      "verifiedAt": "2026-12-04T20:43:56.550Z"
+      "verifiedAt": "2026-12-05T07:35:33.683Z"
     },
     {
       "id": "dp-31083",
       "title": "QNX Global Hackathon",
       "organizer": "QNX",
-      "description": "Open hackathon on Devpost focused on IoT, Machine Learning/AI, Open Ended. Submissions close in 11 days left.",
+      "description": "Open hackathon on Devpost focused on IoT, Machine Learning/AI, Open Ended. Submissions close in 10 days left.",
       "mode": "ONLINE",
       "location": "Online",
       "startDate": null,
@@ -1492,7 +1401,7 @@
         "Machine Learning"
       ],
       "sourceName": "Devpost",
-      "verifiedAt": "2026-12-04T20:43:52.505Z"
+      "verifiedAt": "2026-12-05T07:35:31.029Z"
     },
     {
       "id": "dp-32060",
@@ -1502,8 +1411,8 @@
       "mode": "ONLINE",
       "location": "Online",
       "startDate": null,
-      "endDate": "2026-12-15",
-      "registrationDeadline": "2026-12-15",
+      "endDate": "2026-12-16",
+      "registrationDeadline": "2026-12-16",
       "prizePool": "$ 500",
       "registrationUrl": "https://silicon-valley-buildathon.devpost.com/",
       "isLive": true,
@@ -1516,39 +1425,13 @@
       ],
       "skills": [],
       "sourceName": "Devpost",
-      "verifiedAt": "2026-12-04T20:43:53.839Z"
-    },
-    {
-      "id": "dp-31480",
-      "title": "AI Agents for Founders Challenge — HETIC 2026",
-      "organizer": "HETIC",
-      "description": "Open hackathon on Devpost focused on Low/No Code, Machine Learning/AI, Productivity. Submissions close in 14 days left.",
-      "mode": "ONLINE",
-      "location": "Online",
-      "startDate": null,
-      "endDate": "2026-12-18",
-      "registrationDeadline": "2026-12-18",
-      "prizePool": "€ 1,000",
-      "registrationUrl": "https://ai-agents-founders-hetic-26.devpost.com/",
-      "isLive": true,
-      "tags": [
-        "Low/No Code",
-        "Machine Learning/AI",
-        "Productivity",
-        "Hackathon",
-        "Online"
-      ],
-      "skills": [
-        "Machine Learning"
-      ],
-      "sourceName": "Devpost",
-      "verifiedAt": "2026-12-04T20:43:53.420Z"
+      "verifiedAt": "2026-12-05T07:35:31.686Z"
     },
     {
       "id": "dp-32265",
       "title": "Innovate for Impact",
       "organizer": "GlobalInnovationLeague",
-      "description": "Open hackathon on Devpost focused on AR/VR, Beginner Friendly, Education. Submissions close in 14 days left.",
+      "description": "Open hackathon on Devpost focused on AR/VR, Beginner Friendly, Education. Submissions close in 13 days left.",
       "mode": "ONLINE",
       "location": "Online",
       "startDate": null,
@@ -1566,37 +1449,39 @@
       ],
       "skills": [],
       "sourceName": "Devpost",
-      "verifiedAt": "2026-12-04T20:43:54.683Z"
+      "verifiedAt": "2026-12-05T07:35:31.949Z"
     },
     {
-      "id": "dp-32261",
-      "title": "STEM For Tomorrow",
-      "organizer": "GlobalInnovationLeague",
-      "description": "Open hackathon on Devpost focused on AR/VR, Beginner Friendly, Social Good. Submissions close in 14 days left.",
+      "id": "dp-31480",
+      "title": "AI Agents for Founders Challenge — HETIC 2026",
+      "organizer": "HETIC",
+      "description": "Open hackathon on Devpost focused on Low/No Code, Machine Learning/AI, Productivity. Submissions close in 14 days left.",
       "mode": "ONLINE",
       "location": "Online",
       "startDate": null,
-      "endDate": "2026-12-18",
-      "registrationDeadline": "2026-12-18",
-      "prizePool": "$ 0",
-      "registrationUrl": "https://stem-for-tomorrow.devpost.com/",
+      "endDate": "2026-12-19",
+      "registrationDeadline": "2026-12-19",
+      "prizePool": "€ 1,000",
+      "registrationUrl": "https://ai-agents-founders-hetic-26.devpost.com/",
       "isLive": true,
       "tags": [
-        "AR/VR",
-        "Beginner Friendly",
-        "Social Good",
+        "Low/No Code",
+        "Machine Learning/AI",
+        "Productivity",
         "Hackathon",
         "Online"
       ],
-      "skills": [],
+      "skills": [
+        "Machine Learning"
+      ],
       "sourceName": "Devpost",
-      "verifiedAt": "2026-12-04T20:43:54.864Z"
+      "verifiedAt": "2026-12-05T07:35:31.391Z"
     },
     {
       "id": "df-cf5fb5645ec44de88ee455be936825da",
       "title": "ETHChiangmai & Longevity Hackathon 2026",
       "organizer": "Devfolio community",
-      "description": "In-person hackathon listed on Devfolio, themed around Blockchain, AI, HealthTech. 183 students have registered. Registration closes 2026-12-19.",
+      "description": "In-person hackathon listed on Devfolio, themed around Blockchain, AI, HealthTech. 188 students have registered. Registration closes 2026-12-19.",
       "mode": "OFFLINE",
       "location": "India",
       "startDate": "2026-12-26",
@@ -1616,7 +1501,31 @@
         "Blockchain"
       ],
       "sourceName": "Devfolio",
-      "verifiedAt": "2026-12-04T20:43:55.688Z"
+      "verifiedAt": "2026-12-05T07:35:32.483Z"
+    },
+    {
+      "id": "dp-32261",
+      "title": "STEM For Tomorrow",
+      "organizer": "GlobalInnovationLeague",
+      "description": "Open hackathon on Devpost focused on AR/VR, Beginner Friendly, Social Good. Submissions close in 14 days left.",
+      "mode": "ONLINE",
+      "location": "Online",
+      "startDate": null,
+      "endDate": "2026-12-19",
+      "registrationDeadline": "2026-12-19",
+      "prizePool": "$ 0",
+      "registrationUrl": "https://stem-for-tomorrow.devpost.com/",
+      "isLive": true,
+      "tags": [
+        "AR/VR",
+        "Beginner Friendly",
+        "Social Good",
+        "Hackathon",
+        "Online"
+      ],
+      "skills": [],
+      "sourceName": "Devpost",
+      "verifiedAt": "2026-12-05T07:35:31.933Z"
     },
     {
       "id": "dp-31795",
@@ -1626,8 +1535,8 @@
       "mode": "ONLINE",
       "location": "Online",
       "startDate": null,
-      "endDate": "2026-12-20",
-      "registrationDeadline": "2026-12-20",
+      "endDate": "2026-12-21",
+      "registrationDeadline": "2026-12-21",
       "prizePool": "$ 225",
       "registrationUrl": "https://accessed-hacks.devpost.com/",
       "isLive": true,
@@ -1640,7 +1549,7 @@
       ],
       "skills": [],
       "sourceName": "Devpost",
-      "verifiedAt": "2026-12-04T20:43:54.199Z"
+      "verifiedAt": "2026-12-05T07:35:31.737Z"
     },
     {
       "id": "dp-30789",
@@ -1650,8 +1559,8 @@
       "mode": "ONLINE",
       "location": "Online",
       "startDate": null,
-      "endDate": "2026-12-20",
-      "registrationDeadline": "2026-12-20",
+      "endDate": "2026-12-21",
+      "registrationDeadline": "2026-12-21",
       "prizePool": "$ 7,800",
       "registrationUrl": "https://arbiter-hacks-v1.devpost.com/",
       "isLive": true,
@@ -1666,7 +1575,7 @@
         "Machine Learning"
       ],
       "sourceName": "Devpost",
-      "verifiedAt": "2026-12-04T20:43:52.549Z"
+      "verifiedAt": "2026-12-05T07:35:31.058Z"
     },
     {
       "id": "dp-32218",
@@ -1676,8 +1585,8 @@
       "mode": "ONLINE",
       "location": "Online",
       "startDate": null,
-      "endDate": "2026-12-20",
-      "registrationDeadline": "2026-12-20",
+      "endDate": "2026-12-21",
+      "registrationDeadline": "2026-12-21",
       "prizePool": "$ 50",
       "registrationUrl": "https://perceive-drawing-challenge.devpost.com/",
       "isLive": true,
@@ -1690,7 +1599,7 @@
       ],
       "skills": [],
       "sourceName": "Devpost",
-      "verifiedAt": "2026-12-04T20:43:54.886Z"
+      "verifiedAt": "2026-12-05T07:35:31.939Z"
     },
     {
       "id": "dp-31572",
@@ -1700,8 +1609,8 @@
       "mode": "ONLINE",
       "location": "Online",
       "startDate": null,
-      "endDate": "2026-12-22",
-      "registrationDeadline": "2026-12-22",
+      "endDate": "2026-12-23",
+      "registrationDeadline": "2026-12-23",
       "prizePool": "$ 120,000",
       "registrationUrl": "https://codegeist2026.devpost.com/",
       "isLive": true,
@@ -1716,39 +1625,13 @@
         "Machine Learning"
       ],
       "sourceName": "Devpost",
-      "verifiedAt": "2026-12-04T20:43:53.209Z"
-    },
-    {
-      "id": "dp-32093",
-      "title": "FRONTIER//26",
-      "organizer": "LoveHack",
-      "description": "Open hackathon on Devpost focused on Machine Learning/AI, Beginner Friendly, Low/No Code. Submissions close in 20 days left.",
-      "mode": "ONLINE",
-      "location": "Online",
-      "startDate": null,
-      "endDate": "2026-12-24",
-      "registrationDeadline": "2026-12-24",
-      "prizePool": "$ 0",
-      "registrationUrl": "https://frontier26.devpost.com/",
-      "isLive": true,
-      "tags": [
-        "Machine Learning/AI",
-        "Beginner Friendly",
-        "Low/No Code",
-        "Hackathon",
-        "Online"
-      ],
-      "skills": [
-        "Machine Learning"
-      ],
-      "sourceName": "Devpost",
-      "verifiedAt": "2026-12-04T20:43:54.293Z"
+      "verifiedAt": "2026-12-05T07:35:31.060Z"
     },
     {
       "id": "dp-32017",
       "title": "Inceptrix 3.0",
       "organizer": "Tech Council - Jain Univeristy",
-      "description": "Open hackathon on Devpost focused on Beginner Friendly, Education, Web. Submissions close in 20 days left.",
+      "description": "Open hackathon on Devpost focused on Beginner Friendly, Education, Web. Submissions close in 19 days left.",
       "mode": "ONLINE",
       "location": "Online",
       "startDate": null,
@@ -1766,7 +1649,33 @@
       ],
       "skills": [],
       "sourceName": "Devpost",
-      "verifiedAt": "2026-12-04T20:43:54.609Z"
+      "verifiedAt": "2026-12-05T07:35:31.964Z"
+    },
+    {
+      "id": "dp-32093",
+      "title": "FRONTIER//26",
+      "organizer": "LoveHack",
+      "description": "Open hackathon on Devpost focused on Machine Learning/AI, Beginner Friendly, Low/No Code. Submissions close in 20 days left.",
+      "mode": "ONLINE",
+      "location": "Online",
+      "startDate": null,
+      "endDate": "2026-12-25",
+      "registrationDeadline": "2026-12-25",
+      "prizePool": "$ 0",
+      "registrationUrl": "https://frontier26.devpost.com/",
+      "isLive": true,
+      "tags": [
+        "Machine Learning/AI",
+        "Beginner Friendly",
+        "Low/No Code",
+        "Hackathon",
+        "Online"
+      ],
+      "skills": [
+        "Machine Learning"
+      ],
+      "sourceName": "Devpost",
+      "verifiedAt": "2026-12-05T07:35:31.771Z"
     },
     {
       "id": "dp-31972",
@@ -1776,8 +1685,8 @@
       "mode": "ONLINE",
       "location": "Online",
       "startDate": null,
-      "endDate": "2026-12-25",
-      "registrationDeadline": "2026-12-25",
+      "endDate": "2026-12-26",
+      "registrationDeadline": "2026-12-26",
       "prizePool": "$ 4,500",
       "registrationUrl": "https://slayy-hacks.devpost.com/",
       "isLive": true,
@@ -1792,7 +1701,31 @@
         "Machine Learning"
       ],
       "sourceName": "Devpost",
-      "verifiedAt": "2026-12-04T20:43:53.008Z"
+      "verifiedAt": "2026-12-05T07:35:31.415Z"
+    },
+    {
+      "id": "dp-32334",
+      "title": "BioDiscovery: Exploring the Science of Life",
+      "organizer": "GlobalInnovationLeague",
+      "description": "Open hackathon on Devpost focused on Beginner Friendly, COVID-19, Education. Submissions close in 22 days left.",
+      "mode": "ONLINE",
+      "location": "Online",
+      "startDate": null,
+      "endDate": "2026-12-27",
+      "registrationDeadline": "2026-12-27",
+      "prizePool": "$ 0",
+      "registrationUrl": "https://biodiscovery.devpost.com/",
+      "isLive": true,
+      "tags": [
+        "Beginner Friendly",
+        "COVID-19",
+        "Education",
+        "Hackathon",
+        "Online"
+      ],
+      "skills": [],
+      "sourceName": "Devpost",
+      "verifiedAt": "2026-12-05T07:35:32.281Z"
     },
     {
       "id": "dp-31787",
@@ -1802,8 +1735,8 @@
       "mode": "ONLINE",
       "location": "Online",
       "startDate": null,
-      "endDate": "2026-12-26",
-      "registrationDeadline": "2026-12-26",
+      "endDate": "2026-12-27",
+      "registrationDeadline": "2026-12-27",
       "prizePool": "$CAD 1,050",
       "registrationUrl": "https://genhacks-open.devpost.com/",
       "isLive": true,
@@ -1818,7 +1751,7 @@
         "Machine Learning"
       ],
       "sourceName": "Devpost",
-      "verifiedAt": "2026-12-04T20:43:53.364Z"
+      "verifiedAt": "2026-12-05T07:35:31.305Z"
     },
     {
       "id": "dp-28603",
@@ -1828,8 +1761,8 @@
       "mode": "ONLINE",
       "location": "Online",
       "startDate": null,
-      "endDate": "2026-12-26",
-      "registrationDeadline": "2026-12-26",
+      "endDate": "2026-12-27",
+      "registrationDeadline": "2026-12-27",
       "prizePool": "$ 0",
       "registrationUrl": "https://mca-2026-projects.devpost.com/",
       "isLive": true,
@@ -1840,13 +1773,13 @@
       ],
       "skills": [],
       "sourceName": "Devpost",
-      "verifiedAt": "2026-12-04T20:43:55.320Z"
+      "verifiedAt": "2026-12-05T07:35:32.120Z"
     },
     {
       "id": "df-6ab81312cb504b4195e46290f44e7191",
       "title": "Hacksprint 3.0",
       "organizer": "Devfolio community",
-      "description": "In-person hackathon listed on Devfolio. 549 students have registered. Registration closes 2026-12-28.",
+      "description": "In-person hackathon listed on Devfolio. 557 students have registered. Registration closes 2026-12-28.",
       "mode": "OFFLINE",
       "location": "India",
       "startDate": "2027-02-05",
@@ -1861,7 +1794,7 @@
       ],
       "skills": [],
       "sourceName": "Devfolio",
-      "verifiedAt": "2026-12-04T20:43:55.826Z"
+      "verifiedAt": "2026-12-05T07:35:32.720Z"
     },
     {
       "id": "dp-32282",
@@ -1871,8 +1804,8 @@
       "mode": "ONLINE",
       "location": "Online",
       "startDate": null,
-      "endDate": "2026-12-28",
-      "registrationDeadline": "2026-12-28",
+      "endDate": "2026-12-29",
+      "registrationDeadline": "2026-12-29",
       "prizePool": "$ 0",
       "registrationUrl": "https://urbanforge.devpost.com/",
       "isLive": true,
@@ -1885,13 +1818,13 @@
       ],
       "skills": [],
       "sourceName": "Devpost",
-      "verifiedAt": "2026-12-04T20:43:55.505Z"
+      "verifiedAt": "2026-12-05T07:35:32.266Z"
     },
     {
       "id": "df-feaf6d51a5ba4774acf1ccaaa1d4b789",
       "title": "Innerve 11.0",
       "organizer": "Devfolio community",
-      "description": "In-person hackathon listed on Devfolio. 381 students have registered. Registration closes 2026-12-30.",
+      "description": "In-person hackathon listed on Devfolio. 383 students have registered. Registration closes 2026-12-30.",
       "mode": "OFFLINE",
       "location": "India",
       "startDate": "2027-01-29",
@@ -1906,13 +1839,13 @@
       ],
       "skills": [],
       "sourceName": "Devfolio",
-      "verifiedAt": "2026-12-04T20:43:56.309Z"
+      "verifiedAt": "2026-12-05T07:35:32.769Z"
     },
     {
       "id": "df-fd0e448aac74401697c00e7e41745383",
       "title": "Winter of Code 6.0",
       "organizer": "Devfolio community",
-      "description": "In-person hackathon listed on Devfolio. 397 students have registered. Registration closes 2026-12-30.",
+      "description": "In-person hackathon listed on Devfolio. 404 students have registered. Registration closes 2026-12-30.",
       "mode": "OFFLINE",
       "location": "India",
       "startDate": "2027-01-09",
@@ -1927,61 +1860,13 @@
       ],
       "skills": [],
       "sourceName": "Devfolio",
-      "verifiedAt": "2026-12-04T20:43:55.786Z"
-    },
-    {
-      "id": "dp-31734",
-      "title": "305 CodeFest Edition December 2026 — 305Hackathons.vercel.app",
-      "organizer": "COLORSTACKatFIU",
-      "description": "Open hackathon on Devpost focused on Beginner Friendly, Cybersecurity, Education. Submissions close in 27 days left.",
-      "mode": "ONLINE",
-      "location": "Online",
-      "startDate": null,
-      "endDate": "2026-12-31",
-      "registrationDeadline": "2026-12-31",
-      "prizePool": "$ 0",
-      "registrationUrl": "https://305codefestdec2026.devpost.com/",
-      "isLive": true,
-      "tags": [
-        "Beginner Friendly",
-        "Cybersecurity",
-        "Education",
-        "Hackathon",
-        "Online"
-      ],
-      "skills": [],
-      "sourceName": "Devpost",
-      "verifiedAt": "2026-12-04T20:43:55.177Z"
-    },
-    {
-      "id": "dp-32267",
-      "title": "Global Open source competition (Elite Coders Winter of Code)",
-      "organizer": "elite coders",
-      "description": "Open hackathon on Devpost focused on Beginner Friendly, Low/No Code, Open Ended. Submissions close in 27 days left.",
-      "mode": "ONLINE",
-      "location": "Online",
-      "startDate": null,
-      "endDate": "2026-12-31",
-      "registrationDeadline": "2026-12-31",
-      "prizePool": "$ 0",
-      "registrationUrl": "https://ecwoc.devpost.com/",
-      "isLive": true,
-      "tags": [
-        "Beginner Friendly",
-        "Low/No Code",
-        "Open Ended",
-        "Hackathon",
-        "Online"
-      ],
-      "skills": [],
-      "sourceName": "Devpost",
-      "verifiedAt": "2026-12-04T20:43:55.404Z"
+      "verifiedAt": "2026-12-05T07:35:32.624Z"
     },
     {
       "id": "df-1c7af64a076f43d5a088b7b65ae793a3",
       "title": "GOA BUILDATHON 27",
       "organizer": "Devfolio community",
-      "description": "In-person hackathon listed on Devfolio. 685 students have registered. Registration closes 2026-12-31.",
+      "description": "In-person hackathon listed on Devfolio. 689 students have registered. Registration closes 2026-12-31.",
       "mode": "OFFLINE",
       "location": "India",
       "startDate": "2027-01-16",
@@ -1996,13 +1881,13 @@
       ],
       "skills": [],
       "sourceName": "Devfolio",
-      "verifiedAt": "2026-12-04T20:43:55.946Z"
+      "verifiedAt": "2026-12-05T07:35:32.627Z"
     },
     {
       "id": "df-c163f2c5e7bb4c7bb7acbdb3c572bfa3",
       "title": "HACK WITH GDG S4",
       "organizer": "Devfolio community",
-      "description": "In-person hackathon listed on Devfolio. 1,042 students have registered. Registration closes 2026-12-31.",
+      "description": "In-person hackathon listed on Devfolio. 1,044 students have registered. Registration closes 2026-12-31.",
       "mode": "OFFLINE",
       "location": "India",
       "startDate": "2027-01-22",
@@ -2017,13 +1902,13 @@
       ],
       "skills": [],
       "sourceName": "Devfolio",
-      "verifiedAt": "2026-12-04T20:43:56.038Z"
+      "verifiedAt": "2026-12-05T07:35:32.824Z"
     },
     {
       "id": "df-16159aa9a84d4cddb42554fe5e48fa5a",
       "title": "Techacks 5.0",
       "organizer": "Devfolio community",
-      "description": "In-person hackathon listed on Devfolio, themed around AI, HealthTech, Hardware. 272 students have registered. Registration closes 2026-12-31.",
+      "description": "In-person hackathon listed on Devfolio, themed around AI, HealthTech, Hardware. 279 students have registered. Registration closes 2026-12-31.",
       "mode": "OFFLINE",
       "location": "India",
       "startDate": "2027-01-15",
@@ -2041,89 +1926,61 @@
       ],
       "skills": [],
       "sourceName": "Devfolio",
-      "verifiedAt": "2026-12-04T20:43:55.937Z"
+      "verifiedAt": "2026-12-05T07:35:32.800Z"
     },
     {
-      "id": "dp-31108",
-      "title": "InnovArt 2027: Art and Technology Hack Day",
-      "organizer": "Binnovative",
-      "description": "Open hackathon on Devpost focused on Music/Art, Beginner Friendly, Open Ended. Submissions close in 29 days left.",
+      "id": "dp-31734",
+      "title": "305 CodeFest Edition December 2026 — 305Hackathons.vercel.app",
+      "organizer": "COLORSTACKatFIU",
+      "description": "Open hackathon on Devpost focused on Beginner Friendly, Cybersecurity, Education. Submissions close in 27 days left.",
       "mode": "ONLINE",
       "location": "Online",
       "startDate": null,
-      "endDate": "2027-01-02",
-      "registrationDeadline": "2027-01-02",
+      "endDate": "2027-01-01",
+      "registrationDeadline": "2027-01-01",
       "prizePool": "$ 0",
-      "registrationUrl": "https://innovart2027.devpost.com/",
+      "registrationUrl": "https://305codefestdec2026.devpost.com/",
       "isLive": true,
       "tags": [
-        "Music/Art",
         "Beginner Friendly",
+        "Cybersecurity",
+        "Education",
+        "Hackathon",
+        "Online"
+      ],
+      "skills": [],
+      "sourceName": "Devpost",
+      "verifiedAt": "2026-12-05T07:35:31.995Z"
+    },
+    {
+      "id": "dp-32267",
+      "title": "Global Open source competition (Elite Coders Winter of Code)",
+      "organizer": "elite coders",
+      "description": "Open hackathon on Devpost focused on Beginner Friendly, Low/No Code, Open Ended. Submissions close in 27 days left.",
+      "mode": "ONLINE",
+      "location": "Online",
+      "startDate": null,
+      "endDate": "2027-01-01",
+      "registrationDeadline": "2027-01-01",
+      "prizePool": "$ 0",
+      "registrationUrl": "https://ecwoc.devpost.com/",
+      "isLive": true,
+      "tags": [
+        "Beginner Friendly",
+        "Low/No Code",
         "Open Ended",
         "Hackathon",
         "Online"
       ],
       "skills": [],
       "sourceName": "Devpost",
-      "verifiedAt": "2026-12-04T20:43:53.863Z"
-    },
-    {
-      "id": "dp-31571",
-      "title": "Cloud9 x JetBrains: Sky's The Limit Hackathon 2026",
-      "organizer": "Cloud9",
-      "description": "Open hackathon on Devpost focused on Databases, Gaming, Machine Learning/AI. Submissions close in about 1 month left.",
-      "mode": "ONLINE",
-      "location": "Online",
-      "startDate": null,
-      "endDate": "2027-01-03",
-      "registrationDeadline": "2027-01-03",
-      "prizePool": "$ 25,000",
-      "registrationUrl": "https://cloud9.devpost.com/",
-      "isLive": true,
-      "tags": [
-        "Databases",
-        "Gaming",
-        "Machine Learning/AI",
-        "Hackathon",
-        "Online"
-      ],
-      "skills": [
-        "Machine Learning"
-      ],
-      "sourceName": "Devpost",
-      "verifiedAt": "2026-12-04T20:43:52.558Z"
-    },
-    {
-      "id": "dp-30740",
-      "title": "Code for Humanity",
-      "organizer": "nill",
-      "description": "Open hackathon on Devpost focused on Education, Machine Learning/AI, Web. Submissions close in about 1 month left.",
-      "mode": "ONLINE",
-      "location": "Online",
-      "startDate": null,
-      "endDate": "2027-01-03",
-      "registrationDeadline": "2027-01-03",
-      "prizePool": "$ 0",
-      "registrationUrl": "https://code-for-humanity.devpost.com/",
-      "isLive": true,
-      "tags": [
-        "Education",
-        "Machine Learning/AI",
-        "Web",
-        "Hackathon",
-        "Online"
-      ],
-      "skills": [
-        "Machine Learning"
-      ],
-      "sourceName": "Devpost",
-      "verifiedAt": "2026-12-04T20:43:53.170Z"
+      "verifiedAt": "2026-12-05T07:35:32.122Z"
     },
     {
       "id": "df-1c56ad13b8b0467ca2c3772566a0fdd2",
       "title": "HACK 6.0",
       "organizer": "Devfolio community",
-      "description": "In-person hackathon listed on Devfolio. 386 students have registered. Registration closes 2027-01-03.",
+      "description": "In-person hackathon listed on Devfolio. 390 students have registered. Registration closes 2027-01-03.",
       "mode": "OFFLINE",
       "location": "India",
       "startDate": "2027-01-22",
@@ -2138,7 +1995,83 @@
       ],
       "skills": [],
       "sourceName": "Devfolio",
-      "verifiedAt": "2026-12-04T20:43:56.667Z"
+      "verifiedAt": "2026-12-05T07:35:33.158Z"
+    },
+    {
+      "id": "dp-31108",
+      "title": "InnovArt 2027: Art and Technology Hack Day",
+      "organizer": "Binnovative",
+      "description": "Open hackathon on Devpost focused on Music/Art, Beginner Friendly, Open Ended. Submissions close in 29 days left.",
+      "mode": "ONLINE",
+      "location": "Online",
+      "startDate": null,
+      "endDate": "2027-01-03",
+      "registrationDeadline": "2027-01-03",
+      "prizePool": "$ 0",
+      "registrationUrl": "https://innovart2027.devpost.com/",
+      "isLive": true,
+      "tags": [
+        "Music/Art",
+        "Beginner Friendly",
+        "Open Ended",
+        "Hackathon",
+        "Online"
+      ],
+      "skills": [],
+      "sourceName": "Devpost",
+      "verifiedAt": "2026-12-05T07:35:31.597Z"
+    },
+    {
+      "id": "dp-31571",
+      "title": "Cloud9 x JetBrains: Sky's The Limit Hackathon 2026",
+      "organizer": "Cloud9",
+      "description": "Open hackathon on Devpost focused on Databases, Gaming, Machine Learning/AI. Submissions close in about 1 month left.",
+      "mode": "ONLINE",
+      "location": "Online",
+      "startDate": null,
+      "endDate": "2027-01-04",
+      "registrationDeadline": "2027-01-04",
+      "prizePool": "$ 25,000",
+      "registrationUrl": "https://cloud9.devpost.com/",
+      "isLive": true,
+      "tags": [
+        "Databases",
+        "Gaming",
+        "Machine Learning/AI",
+        "Hackathon",
+        "Online"
+      ],
+      "skills": [
+        "Machine Learning"
+      ],
+      "sourceName": "Devpost",
+      "verifiedAt": "2026-12-05T07:35:31.105Z"
+    },
+    {
+      "id": "dp-30740",
+      "title": "Code for Humanity",
+      "organizer": "nill",
+      "description": "Open hackathon on Devpost focused on Education, Machine Learning/AI, Web. Submissions close in about 1 month left.",
+      "mode": "ONLINE",
+      "location": "Online",
+      "startDate": null,
+      "endDate": "2027-01-04",
+      "registrationDeadline": "2027-01-04",
+      "prizePool": "$ 0",
+      "registrationUrl": "https://code-for-humanity.devpost.com/",
+      "isLive": true,
+      "tags": [
+        "Education",
+        "Machine Learning/AI",
+        "Web",
+        "Hackathon",
+        "Online"
+      ],
+      "skills": [
+        "Machine Learning"
+      ],
+      "sourceName": "Devpost",
+      "verifiedAt": "2026-12-05T07:35:31.227Z"
     },
     {
       "id": "dp-32026",
@@ -2148,8 +2081,8 @@
       "mode": "ONLINE",
       "location": "Online",
       "startDate": null,
-      "endDate": "2027-01-03",
-      "registrationDeadline": "2027-01-03",
+      "endDate": "2027-01-04",
+      "registrationDeadline": "2027-01-04",
       "prizePool": "$ 10,000",
       "registrationUrl": "https://cognizant-agenticweb.devpost.com/",
       "isLive": true,
@@ -2164,7 +2097,7 @@
         "Machine Learning"
       ],
       "sourceName": "Devpost",
-      "verifiedAt": "2026-12-04T20:43:52.524Z"
+      "verifiedAt": "2026-12-05T07:35:31.074Z"
     },
     {
       "id": "dp-30764",
@@ -2174,8 +2107,8 @@
       "mode": "ONLINE",
       "location": "Online",
       "startDate": null,
-      "endDate": "2027-01-03",
-      "registrationDeadline": "2027-01-03",
+      "endDate": "2027-01-04",
+      "registrationDeadline": "2027-01-04",
       "prizePool": "$ 0",
       "registrationUrl": "https://syntax-summit.devpost.com/",
       "isLive": true,
@@ -2191,13 +2124,13 @@
         "DevOps"
       ],
       "sourceName": "Devpost",
-      "verifiedAt": "2026-12-04T20:43:53.753Z"
+      "verifiedAt": "2026-12-05T07:35:31.491Z"
     },
     {
       "id": "df-4a726052359d4ba8af95d60e9dc253cf",
       "title": "Makeathon 9.0",
       "organizer": "Devfolio community",
-      "description": "In-person hackathon listed on Devfolio. 214 students have registered. Registration closes 2027-01-05.",
+      "description": "In-person hackathon listed on Devfolio. 218 students have registered. Registration closes 2027-01-05.",
       "mode": "OFFLINE",
       "location": "India",
       "startDate": "2027-01-30",
@@ -2212,13 +2145,13 @@
       ],
       "skills": [],
       "sourceName": "Devfolio",
-      "verifiedAt": "2026-12-04T20:43:56.716Z"
+      "verifiedAt": "2026-12-05T07:35:33.188Z"
     },
     {
       "id": "df-4470b13a397a413ca598d4413820eee5",
       "title": "Texus 2027",
       "organizer": "Devfolio community",
-      "description": "In-person hackathon listed on Devfolio. 75 students have registered. Registration closes 2027-01-14.",
+      "description": "In-person hackathon listed on Devfolio. 77 students have registered. Registration closes 2027-01-14.",
       "mode": "OFFLINE",
       "location": "India",
       "startDate": "2027-02-13",
@@ -2233,13 +2166,13 @@
       ],
       "skills": [],
       "sourceName": "Devfolio",
-      "verifiedAt": "2026-12-04T20:43:57.302Z"
+      "verifiedAt": "2026-12-05T07:35:34.111Z"
     },
     {
       "id": "df-95bf7c6d28f04200b4891984b304bb1a",
       "title": "doubleSlash 5.0",
       "organizer": "Devfolio community",
-      "description": "In-person hackathon listed on Devfolio. 139 students have registered. Registration closes 2027-01-15.",
+      "description": "In-person hackathon listed on Devfolio. 140 students have registered. Registration closes 2027-01-15.",
       "mode": "OFFLINE",
       "location": "India",
       "startDate": "2027-02-27",
@@ -2254,13 +2187,13 @@
       ],
       "skills": [],
       "sourceName": "Devfolio",
-      "verifiedAt": "2026-12-04T20:43:56.989Z"
+      "verifiedAt": "2026-12-05T07:35:33.720Z"
     },
     {
       "id": "df-33792c942aea4a4eac92e3cbdcba6c5b",
       "title": "Minefesto 2K27",
       "organizer": "Devfolio community",
-      "description": "In-person hackathon listed on Devfolio, themed around Blockchain, AI. 108 students have registered. Registration closes 2027-01-15.",
+      "description": "In-person hackathon listed on Devfolio, themed around Blockchain, AI. 111 students have registered. Registration closes 2027-01-15.",
       "mode": "OFFLINE",
       "location": "India",
       "startDate": "2027-02-13",
@@ -2279,13 +2212,13 @@
         "Blockchain"
       ],
       "sourceName": "Devfolio",
-      "verifiedAt": "2026-12-04T20:43:57.034Z"
+      "verifiedAt": "2026-12-05T07:35:33.318Z"
     },
     {
       "id": "df-cd4f5f7185d34287a43a12910978e19d",
       "title": "HACK2027",
       "organizer": "Devfolio community",
-      "description": "In-person hackathon listed on Devfolio. 501 students have registered. Registration closes 2027-01-19.",
+      "description": "In-person hackathon listed on Devfolio. 510 students have registered. Registration closes 2027-01-19.",
       "mode": "OFFLINE",
       "location": "India",
       "startDate": "2027-02-18",
@@ -2300,7 +2233,7 @@
       ],
       "skills": [],
       "sourceName": "Devfolio",
-      "verifiedAt": "2026-12-04T20:43:58.008Z"
+      "verifiedAt": "2026-12-05T07:35:34.610Z"
     },
     {
       "id": "dp-31641",
@@ -2310,8 +2243,8 @@
       "mode": "ONLINE",
       "location": "Online",
       "startDate": null,
-      "endDate": "2027-02-02",
-      "registrationDeadline": "2027-02-02",
+      "endDate": "2027-02-03",
+      "registrationDeadline": "2027-02-03",
       "prizePool": "$ 0",
       "registrationUrl": "https://agentra-2k26.devpost.com/",
       "isLive": true,
@@ -2326,7 +2259,7 @@
         "Machine Learning"
       ],
       "sourceName": "Devpost",
-      "verifiedAt": "2026-12-04T20:43:55.577Z"
+      "verifiedAt": "2026-12-05T07:35:32.283Z"
     },
     {
       "id": "dp-31886",
@@ -2336,8 +2269,8 @@
       "mode": "ONLINE",
       "location": "Online",
       "startDate": null,
-      "endDate": "2027-02-02",
-      "registrationDeadline": "2027-02-02",
+      "endDate": "2027-02-03",
+      "registrationDeadline": "2027-02-03",
       "prizePool": "$ 51,000",
       "registrationUrl": "https://pico-space-program.devpost.com/",
       "isLive": true,
@@ -2352,7 +2285,7 @@
         "Machine Learning"
       ],
       "sourceName": "Devpost",
-      "verifiedAt": "2026-12-04T20:43:52.950Z"
+      "verifiedAt": "2026-12-05T07:35:31.252Z"
     },
     {
       "id": "dp-31873",
@@ -2362,8 +2295,8 @@
       "mode": "ONLINE",
       "location": "Online",
       "startDate": null,
-      "endDate": "2027-02-02",
-      "registrationDeadline": "2027-02-02",
+      "endDate": "2027-02-03",
+      "registrationDeadline": "2027-02-03",
       "prizePool": "$ 3,000",
       "registrationUrl": "https://hackout-branchout.devpost.com/",
       "isLive": true,
@@ -2376,7 +2309,7 @@
       ],
       "skills": [],
       "sourceName": "Devpost",
-      "verifiedAt": "2026-12-04T20:43:55.085Z"
+      "verifiedAt": "2026-12-05T07:35:31.832Z"
     },
     {
       "id": "dp-31924",
@@ -2386,8 +2319,8 @@
       "mode": "ONLINE",
       "location": "Online",
       "startDate": null,
-      "endDate": "2027-02-02",
-      "registrationDeadline": "2027-02-02",
+      "endDate": "2027-02-03",
+      "registrationDeadline": "2027-02-03",
       "prizePool": "₹ 1,000",
       "registrationUrl": "https://hackrise-26.devpost.com/",
       "isLive": true,
@@ -2403,7 +2336,7 @@
         "DevOps"
       ],
       "sourceName": "Devpost",
-      "verifiedAt": "2026-12-04T20:43:54.969Z"
+      "verifiedAt": "2026-12-05T07:35:32.010Z"
     },
     {
       "id": "dp-31905",
@@ -2413,8 +2346,8 @@
       "mode": "ONLINE",
       "location": "Online",
       "startDate": null,
-      "endDate": "2027-02-02",
-      "registrationDeadline": "2027-02-02",
+      "endDate": "2027-02-03",
+      "registrationDeadline": "2027-02-03",
       "prizePool": "$ 0",
       "registrationUrl": "https://teens-in-ai.devpost.com/",
       "isLive": true,
@@ -2427,7 +2360,7 @@
       ],
       "skills": [],
       "sourceName": "Devpost",
-      "verifiedAt": "2026-12-04T20:43:54.291Z"
+      "verifiedAt": "2026-12-05T07:35:31.796Z"
     },
     {
       "id": "dp-31893",
@@ -2437,8 +2370,8 @@
       "mode": "ONLINE",
       "location": "Online",
       "startDate": null,
-      "endDate": "2027-02-02",
-      "registrationDeadline": "2027-02-02",
+      "endDate": "2027-02-03",
+      "registrationDeadline": "2027-02-03",
       "prizePool": "$ 30,000",
       "registrationUrl": "https://twilio.devpost.com/",
       "isLive": true,
@@ -2453,7 +2386,7 @@
         "Machine Learning"
       ],
       "sourceName": "Devpost",
-      "verifiedAt": "2026-12-04T20:43:52.929Z"
+      "verifiedAt": "2026-12-05T07:35:31.056Z"
     },
     {
       "id": "dp-32141",
@@ -2463,8 +2396,8 @@
       "mode": "ONLINE",
       "location": "Online",
       "startDate": null,
-      "endDate": "2027-02-02",
-      "registrationDeadline": "2027-02-02",
+      "endDate": "2027-02-03",
+      "registrationDeadline": "2027-02-03",
       "prizePool": "$ 0",
       "registrationUrl": "https://unihacks-youth.devpost.com/",
       "isLive": true,
@@ -2477,7 +2410,7 @@
       ],
       "skills": [],
       "sourceName": "Devpost",
-      "verifiedAt": "2026-12-04T20:43:55.283Z"
+      "verifiedAt": "2026-12-05T07:35:32.112Z"
     },
     {
       "id": "dp-31974",
@@ -2487,8 +2420,8 @@
       "mode": "ONLINE",
       "location": "Online",
       "startDate": null,
-      "endDate": "2027-07-02",
-      "registrationDeadline": "2027-07-02",
+      "endDate": "2027-07-03",
+      "registrationDeadline": "2027-07-03",
       "prizePool": "$ 0",
       "registrationUrl": "https://phystech2027.devpost.com/",
       "isLive": true,
@@ -2501,7 +2434,7 @@
       ],
       "skills": [],
       "sourceName": "Devpost",
-      "verifiedAt": "2026-12-04T20:43:55.354Z"
+      "verifiedAt": "2026-12-05T07:35:32.166Z"
     }
   ]
 }
