@@ -1,11 +1,11 @@
 {
   "version": 2,
-  "generatedAt": "2026-12-14T07:46:24.013Z",
-  "durationMs": 31217,
+  "generatedAt": "2026-12-15T09:59:59.215Z",
+  "durationMs": 28867,
   "counts": {
-    "internships": 33,
+    "internships": 29,
     "hackathons": 73,
-    "verifiedInternships": 38,
+    "verifiedInternships": 34,
     "verifiedHackathons": 73
   },
   "verification": {
@@ -161,7 +161,7 @@
       "name": "Groww",
       "ok": true,
       "status": 200,
-      "count": 1
+      "count": 0
     },
     {
       "name": "Slice",
@@ -221,7 +221,7 @@
       "name": "Unstop",
       "ok": true,
       "status": 200,
-      "count": 13
+      "count": 10
     },
     {
       "name": "Devpost",
