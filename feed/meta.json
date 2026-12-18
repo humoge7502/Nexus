@@ -1,11 +1,11 @@
 {
   "version": 2,
-  "generatedAt": "2026-12-17T21:59:35.928Z",
-  "durationMs": 30986,
+  "generatedAt": "2026-12-18T05:10:13.739Z",
+  "durationMs": 26911,
   "counts": {
-    "internships": 33,
-    "hackathons": 68,
-    "verifiedInternships": 38,
+    "internships": 31,
+    "hackathons": 69,
+    "verifiedInternships": 36,
     "verifiedHackathons": 20
   },
   "verification": {
@@ -221,13 +221,13 @@
       "name": "Unstop",
       "ok": true,
       "status": 200,
-      "count": 14
+      "count": 12
     },
     {
       "name": "Devpost",
       "ok": true,
       "status": 200,
-      "count": 48
+      "count": 49
     },
     {
       "name": "Devfolio",
