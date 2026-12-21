@@ -1,11 +1,11 @@
 {
   "version": 2,
-  "generatedAt": "2026-12-21T05:25:33.444Z",
-  "durationMs": 28023,
+  "generatedAt": "2026-12-21T14:59:22.357Z",
+  "durationMs": 32037,
   "counts": {
-    "internships": 29,
+    "internships": 33,
     "hackathons": 70,
-    "verifiedInternships": 36,
+    "verifiedInternships": 38,
     "verifiedHackathons": 20
   },
   "verification": {
@@ -185,7 +185,7 @@
       "name": "Paytm",
       "ok": true,
       "status": 200,
-      "count": 11
+      "count": 9
     },
     {
       "name": "Meesho",
@@ -221,7 +221,7 @@
       "name": "Unstop",
       "ok": true,
       "status": 200,
-      "count": 12
+      "count": 18
     },
     {
       "name": "Devpost",
