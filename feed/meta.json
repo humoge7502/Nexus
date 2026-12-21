@@ -1,23 +1,23 @@
 {
   "version": 2,
-  "generatedAt": "2026-12-20T21:30:19.838Z",
-  "durationMs": 33985,
+  "generatedAt": "2026-12-21T05:25:33.444Z",
+  "durationMs": 28023,
   "counts": {
-    "internships": 31,
-    "hackathons": 71,
-    "verifiedInternships": 37,
-    "verifiedHackathons": 19
+    "internships": 29,
+    "hackathons": 70,
+    "verifiedInternships": 36,
+    "verifiedHackathons": 20
   },
   "verification": {
     "enabled": true,
-    "deadLinksDropped": 3
+    "deadLinksDropped": 2
   },
   "sources": [
     {
       "name": "Stripe",
       "ok": true,
       "status": 200,
-      "count": 1
+      "count": 0
     },
     {
       "name": "Databricks",
@@ -185,13 +185,13 @@
       "name": "Paytm",
       "ok": true,
       "status": 200,
-      "count": 10
+      "count": 11
     },
     {
       "name": "Meesho",
       "ok": true,
       "status": 200,
-      "count": 1
+      "count": 0
     },
     {
       "name": "CRED",
@@ -221,13 +221,13 @@
       "name": "Unstop",
       "ok": true,
       "status": 200,
-      "count": 13
+      "count": 12
     },
     {
       "name": "Devpost",
       "ok": true,
       "status": 200,
-      "count": 52
+      "count": 50
     },
     {
       "name": "Devfolio",
