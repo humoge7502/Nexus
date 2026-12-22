@@ -1,16 +1,16 @@
 {
   "version": 2,
-  "generatedAt": "2026-12-22T00:27:11.065Z",
-  "durationMs": 26847,
+  "generatedAt": "2026-12-22T13:53:15.769Z",
+  "durationMs": 31889,
   "counts": {
-    "internships": 33,
+    "internships": 28,
     "hackathons": 70,
-    "verifiedInternships": 38,
+    "verifiedInternships": 32,
     "verifiedHackathons": 20
   },
   "verification": {
     "enabled": true,
-    "deadLinksDropped": 2
+    "deadLinksDropped": 4
   },
   "sources": [
     {
@@ -221,7 +221,7 @@
       "name": "Unstop",
       "ok": true,
       "status": 200,
-      "count": 17
+      "count": 12
     },
     {
       "name": "Devpost",
