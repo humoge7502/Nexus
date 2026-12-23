@@ -1,11 +1,11 @@
 {
   "version": 2,
-  "generatedAt": "2026-12-23T05:52:11.619Z",
-  "durationMs": 32276,
+  "generatedAt": "2026-12-23T13:37:32.593Z",
+  "durationMs": 25799,
   "counts": {
-    "internships": 32,
-    "hackathons": 70,
-    "verifiedInternships": 37,
+    "internships": 31,
+    "hackathons": 71,
+    "verifiedInternships": 36,
     "verifiedHackathons": 20
   },
   "verification": {
@@ -227,7 +227,7 @@
       "name": "Devpost",
       "ok": true,
       "status": 200,
-      "count": 50
+      "count": 51
     },
     {
       "name": "Devfolio",
