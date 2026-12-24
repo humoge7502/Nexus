@@ -1,11 +1,11 @@
 {
   "version": 2,
-  "generatedAt": "2026-12-23T22:51:37.188Z",
-  "durationMs": 27064,
+  "generatedAt": "2026-12-24T05:56:28.847Z",
+  "durationMs": 26753,
   "counts": {
-    "internships": 33,
+    "internships": 35,
     "hackathons": 71,
-    "verifiedInternships": 39,
+    "verifiedInternships": 41,
     "verifiedHackathons": 20
   },
   "verification": {
@@ -221,7 +221,7 @@
       "name": "Unstop",
       "ok": true,
       "status": 200,
-      "count": 18
+      "count": 19
     },
     {
       "name": "Devpost",
