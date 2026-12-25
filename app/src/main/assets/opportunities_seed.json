@@ -1,10 +1,10 @@
 {
   "version": 2,
-  "generatedAt": "2026-12-25T13:36:03.942Z",
+  "generatedAt": "2026-12-25T22:48:27.458Z",
   "counts": {
-    "internships": 31,
-    "hackathons": 70,
-    "verifiedInternships": 36,
+    "internships": 33,
+    "hackathons": 66,
+    "verifiedInternships": 38,
     "verifiedHackathons": 20
   },
   "internships": [
@@ -20,9 +20,9 @@
       "deadline": "2026-12-31",
       "applyUrl": "https://unstop.com/internships/full-stack-web-developer-internship-vforever-1889784",
       "description": "Vforever is hiring for Full Stack Web Developer Intern About the Company Vforever is seeking a motivated Full Stack Web Developer Intern for a remote training opportunity. The internship is designed for final-year students who want practical exposure to building modern web applications and strengthening their development skills in a collaborative learning environment. Women candidates are encouraged to apply. Responsibilities Build and improve web application features across frontend and backend components. Work with the MERN stack and explore Next.js as part of full-stack development tasks. Write readable, maintainable code and help test and debug application functionality. Collaborate remotely with the team, communicate progress, and incorporate feedback. Document implementation details and contribute to ongoing learning and project work. Requirements Currently in the final year of a…",
-      "postedAt": "2026-12-25T13:31:06.000Z",
+      "postedAt": "2026-12-25T14:03:02.000Z",
       "sourceName": "Unstop",
-      "verifiedAt": "2026-12-25T13:35:49.770Z",
+      "verifiedAt": "2026-12-25T22:48:14.108Z",
       "tags": [
         "Full Stack Development",
         "Web Development",
@@ -34,6 +34,161 @@
         "Law"
       ],
       "skills": []
+    },
+    {
+      "id": "un-1883459",
+      "kind": "INTERNSHIP",
+      "title": "Research and Development Internship",
+      "company": "Encrypta IN",
+      "location": "Bada Barabil, Odisha, India",
+      "isRemote": false,
+      "stipendLabel": "Unpaid internship",
+      "duration": "See official page",
+      "deadline": "2026-12-31",
+      "applyUrl": "https://unstop.com/internships/research-and-development-internship-encrypta-in-1883459",
+      "description": "Encrypta IN is hiring for the role of Research & Development Intern &ndash; Data Security & Privacy! Responsibilities of the Intern Assistance in Contribution: Assist in researching and developing innovative solutions for data security and privacy. Literature Review: Conduct thorough reviews of existing literature, patents, and products to gather background information relevant to ongoing R&D projects. Data Collection and Analysis: Collect, organise, and analyse data from experiments, tests, or studies and interpret results to inform project decisions. Experimentation: Assist in research, designing, setting up, and developing technology and advancements, including developing methodologies, preparing materials, operating equipment, software and utilities, and maintaining legacy codes and technologies. Documentation: Keep detailed records of research methods, outcomes, and observations,…",
+      "postedAt": "2026-12-24T04:40:07.000Z",
+      "sourceName": "Unstop",
+      "verifiedAt": "2026-12-25T22:48:14.604Z",
+      "tags": [
+        "Security Engineering",
+        "Cyber Security",
+        "Engineering Students",
+        "Postgraduate",
+        "Undergraduate",
+        "Fresher",
+        "Management",
+        "Arts, Commerce, Sciences & Others"
+      ],
+      "skills": [
+        "Python",
+        "Java",
+        "JavaScript",
+        "UI/UX"
+      ]
+    },
+    {
+      "id": "un-1883714",
+      "kind": "INTERNSHIP",
+      "title": "Cybersecurity Internship",
+      "company": "Thryvos Tech Solution Pvt. Ltd.",
+      "location": "Remote",
+      "isRemote": true,
+      "stipendLabel": "₹5,000/month",
+      "duration": "See official page",
+      "deadline": "2027-01-05",
+      "applyUrl": "https://unstop.com/internships/cybersecurity-internship-thryvos-tech-solution-pvt-ltd-1883714",
+      "description": "Thryvos Tech Solution Pvt. Ltd. is hiring for Cybersecurity Intern! About the Company: Thryvos Tech Solution Pvt. Ltd. is offering a remote cybersecurity internship designed for final-year students who want practical exposure to protecting digital systems and information. Interns will learn how security concepts are applied in a professional technology environment while contributing to structured research and team activities. We are proposing an Advanced Cybersecurity Post-Internship Training Program exclusively for final-year engineering students. The program is designed to bridge the gap between academic cybersecurity knowledge and industry requirements through practical training and real-time project implementation. Key Training Areas: Advanced Ethical Hacking Network and Web Application Security SOC Operations and SIEM Vulnerability Assessment Digital Forensics Cloud Security…",
+      "postedAt": "2026-12-24T17:44:42.000Z",
+      "sourceName": "Unstop",
+      "verifiedAt": "2026-12-25T22:48:14.576Z",
+      "tags": [
+        "Cyber Security",
+        "Engineering Students",
+        "Postgraduate",
+        "Undergraduate",
+        "Fresher",
+        "Management",
+        "Medical",
+        "Law"
+      ],
+      "skills": [
+        "Cloud Computing"
+      ]
+    },
+    {
+      "id": "un-1885156",
+      "kind": "INTERNSHIP",
+      "title": "Forward Deployed Ai Engineer Internship",
+      "company": "Tecavy",
+      "location": "Pune, Maharashtra, India / WFH",
+      "isRemote": true,
+      "stipendLabel": "Unpaid internship",
+      "duration": "See official page",
+      "deadline": "2027-01-05",
+      "applyUrl": "https://unstop.com/internships/forward-deployed-ai-engineer-intern-ai-agents-full-stack-automation-tecavy-1885156",
+      "description": "About Tecavy Tecavy is an emerging AI technology startup building an intelligent Marketing OS that helps businesses discover new customers, capture leads, automate customer engagement, qualify prospects and convert marketing opportunities into measurable business growth. Our vision is to bring marketing intelligence, AI agents, campaign automation and customer engagement into one unified operating system. We are building practical AI solutions that solve real business problems rather than simply adding AI to existing software. About the Role We are looking for a curious, technically strong and execution-oriented Forward Deployed AI Engineer Intern who enjoys building products, solving complex problems and turning ideas into working solutions. You will work closely with our founding and engineering teams to develop, integrate, test and deploy AI-powered capabilities within Tecavy's…",
+      "postedAt": "2026-12-24T14:29:27.000Z",
+      "sourceName": "Unstop",
+      "verifiedAt": "2026-12-25T22:48:14.611Z",
+      "tags": [
+        "Forward Deployed Engineer",
+        "Agentic AI Engineer",
+        "Engineering Students",
+        "Postgraduate",
+        "Undergraduate",
+        "Fresher",
+        "Management",
+        "Medical"
+      ],
+      "skills": [
+        "JavaScript",
+        "SQL",
+        "React",
+        "Python",
+        "Machine Learning",
+        "Data Science"
+      ]
+    },
+    {
+      "id": "un-1883458",
+      "kind": "INTERNSHIP",
+      "title": "Full Stack Internship",
+      "company": "PAJASA Stay solution",
+      "location": "Mumbai, Maharashtra, India",
+      "isRemote": false,
+      "stipendLabel": "₹8,000-₹10,000/month",
+      "duration": "See official page",
+      "deadline": "2027-01-05",
+      "applyUrl": "https://unstop.com/internships/full-stack-internship-pajasa-stay-solution-1883458",
+      "description": "PAJASA Stay solution is hiring for the role of Full Stack Developer Intern! Stipend: ₹10,000 per month Role Overview Work on frontend and backend development of the website. Develop and maintain website features using Next.js and Node.js. Assist in building responsive and user-friendly web applications. Responsibilities of the Intern Develop and maintain frontend components using React.js / Next.js. Build and integrate backend APIs using Node.js and Express.js. Work with PostgreSQL/MySQL databases, including tables and SQL queries. Create and integrate REST APIs with the frontend. Manage code using Git and GitHub. Debug, test, and optimise website performance. Assist with website deployment and basic SEO implementation. Requirements Must-have Skills Strong fundamentals in HTML, CSS, and JavaScript. Knowledge of React.js / Next.js. Understanding of Node.js and Express.js. Basic knowledge…",
+      "postedAt": "2026-12-24T11:36:20.000Z",
+      "sourceName": "Unstop",
+      "verifiedAt": "2026-12-25T22:48:14.596Z",
+      "tags": [
+        "Full Stack Development",
+        "Fresher",
+        "Web",
+        "Cloud",
+        "Data",
+        "India"
+      ],
+      "skills": [
+        "JavaScript",
+        "SQL",
+        "React",
+        "Cloud Computing"
+      ]
+    },
+    {
+      "id": "un-1884673",
+      "kind": "INTERNSHIP",
+      "title": "Web Development Internship",
+      "company": "LogicVeda Technologies",
+      "location": "Pune, Maharashtra, India / WFH",
+      "isRemote": true,
+      "stipendLabel": "₹1,000-₹8,000/month",
+      "duration": "See official page",
+      "deadline": "2027-01-05",
+      "applyUrl": "https://unstop.com/internships/web-development-internship-logicveda-technologies-1884673",
+      "description": "About the role LogicVeda Technologies is looking for 12 Web Development interns for a 3-month, full-time, work-from-home internship. You will build client-style web projects from requirement to deployment and get your work reviewed along the way. Responsibilities Build responsive pages and components with HTML, CSS, JavaScript and React Create and connect REST APIs using Node.js, Express and MongoDB Use Git and GitHub for version control and submit work on time Test, fix and document your work, and act on review feedback Requirements Working knowledge of HTML, CSS and JavaScript Basic understanding of React or Node.js At least one project you can show (GitHub or live link) Your own laptop and a stable internet connection Stipend Performance-based, up to ₹8,000. The amount depends on your work and performance. Selection process Application review on Unstop Skill assessment Short online…",
+      "postedAt": "2026-12-24T07:03:08.000Z",
+      "sourceName": "Unstop",
+      "verifiedAt": "2026-12-25T22:48:14.554Z",
+      "tags": [
+        "Web Development",
+        "Engineering Students",
+        "Postgraduate",
+        "Undergraduate",
+        "Management",
+        "Medical",
+        "Law",
+        "Arts, Commerce, Sciences & Others"
+      ],
+      "skills": [
+        "JavaScript",
+        "React"
+      ]
     },
     {
       "id": "un-1884888",
@@ -49,7 +204,7 @@
       "description": "About the role LogicVeda Technologies is looking for 12 Data Science & Analytics interns for a 3-month, full-time, work-from-home internship. You will work on client-style data projects from raw data to clear insights and get your work reviewed along the way. Responsibilities Collect, clean and prepare data with Python and SQL Explore data and explain patterns with charts and dashboards Build and evaluate basic machine learning models Document your analysis and present findings clearly Requirements Working knowledge of Python Basic understanding of SQL, statistics and Excel At least one data project you can show (GitHub, notebook or dashboard) Your own laptop and a stable internet connection Stipend Performance-based, up to ₹8,000. The amount depends on your work and performance. Selection process Application review on Unstop Skill assessment Short online interview There is no fee at…",
       "postedAt": "2026-12-24T04:36:27.000Z",
       "sourceName": "Unstop",
-      "verifiedAt": "2026-12-25T13:35:50.640Z",
+      "verifiedAt": "2026-12-25T22:48:15.000Z",
       "tags": [
         "Data Analysis",
         "Data Science",
@@ -68,36 +223,6 @@
       ]
     },
     {
-      "id": "un-1883034",
-      "kind": "INTERNSHIP",
-      "title": "Humanoid AI Research Associate",
-      "company": "World Trade Factory",
-      "location": "Remote",
-      "isRemote": true,
-      "stipendLabel": "Unpaid internship",
-      "duration": "See official page",
-      "deadline": "2027-01-06",
-      "applyUrl": "https://unstop.com/internships/humanoid-ai-research-associate-world-trade-factory-1883034",
-      "description": "World Trade Factory is hiring for Hu!manoid AI Research Associate as an intern! About the company: World Trade Factory (SKXYWTF LLC, Phoenix, USA) builds AI-powered financial intelligence products and, through Devdoot and DEV 0.0, embodied AI for humanoid and small robots. Member of the NVIDIA Inception program. Fully remote team across the US and India. What you will do? Own a scoped research module on our DEV 0.0 humanoid robotics stack (perception confidence, state estimation, grasping, locomotion or motion safety), from design note to tested code Build and run experiments in MuJoCo, Isaac Sim or Gazebo and report results honestly, including failure cases Write ROS 2 / Python components behind our common hardware interface so they run on any robot body Document what you build so the next engineer can extend it. What we are looking for? Students or recent graduates in robotics,…",
-      "postedAt": "2026-12-25T12:50:15.000Z",
-      "sourceName": "Unstop",
-      "verifiedAt": "2026-12-25T13:35:50.914Z",
-      "tags": [
-        "Robotics Engineer",
-        "Engineering Students",
-        "Postgraduate",
-        "Undergraduate",
-        "Fresher",
-        "AI/ML",
-        "Design",
-        "Remote"
-      ],
-      "skills": [
-        "Python",
-        "Machine Learning"
-      ]
-    },
-    {
       "id": "un-1888287",
       "kind": "INTERNSHIP",
       "title": "Full Stack Developer Internship",
@@ -109,9 +234,9 @@
       "deadline": "2027-01-06",
       "applyUrl": "https://unstop.com/internships/full-stack-developer-intern-krisluxeco-1888287",
       "description": "Krisluxeco is hiring for Full Stack Developer Intern About the Company Krisluxeco is a growing startup developing digital solutions for its users and partners. The team is seeking a Full Stack Developer Intern who is eager to learn, take ownership of tasks, and contribute to practical product development in a collaborative startup environment. This remote internship offers exposure to both client-facing interfaces and server-side application work. Responsibilities Develop and maintain frontend and backend features for web applications. Build responsive pages using HTML, CSS, JavaScript, and React.js. Integrate REST APIs and support backend services built with Node.js and Express.js. Work with MongoDB databases, debug application issues, and help improve website performance. Use Git and GitHub to manage code changes and collaborate with the startup team on scalable digital solutions.…",
-      "postedAt": "2026-12-25T11:20:28.000Z",
+      "postedAt": "2026-12-25T20:48:43.000Z",
       "sourceName": "Unstop",
-      "verifiedAt": "2026-12-25T13:35:50.551Z",
+      "verifiedAt": "2026-12-25T22:48:14.519Z",
       "tags": [
         "Full Stack Development",
         "Engineering Students",
@@ -139,9 +264,9 @@
       "deadline": "2027-01-06",
       "applyUrl": "https://unstop.com/internships/technical-head-internship-paintorbit-limited-1886809",
       "description": "PaintOrbit Limited is hiring for Technical Head Intern! Roles: Assist in leading the technical development and implementation of PaintOrbit's technology-enabled platform. Work on developing digital solutions to streamline painting, waterproofing, and surface maintenance operations. Collaborate with the business and operations teams to understand technical requirements and translate them into practical solutions. Responsibilities: Support the development, testing, and maintenance of web applications and digital tools. Assist in managing technical projects, tracking development progress, and ensuring timely execution. Identify opportunities to automate workflows and improve operational efficiency. Coordinate with developers and cross-functional teams to implement new features and resolve technical challenges. Conduct research on emerging technologies, tools, and software solutions…",
-      "postedAt": "2026-12-25T10:26:18.000Z",
+      "postedAt": "2026-12-25T17:08:55.000Z",
       "sourceName": "Unstop",
-      "verifiedAt": "2026-12-25T13:35:50.555Z",
+      "verifiedAt": "2026-12-25T22:48:14.500Z",
       "tags": [
         "Software Development",
         "Engineering Students",
@@ -165,9 +290,9 @@
       "deadline": "2027-01-06",
       "applyUrl": "https://unstop.com/internships/ai-agent-operations-internship-heuro-1887910",
       "description": "Heuro is hiring for AI Agent Operations Intern About the Company Heuro is seeking an AI Agent Operations Intern to help shape an agent-based company operations harness. The intern will contribute to a system intended to coordinate workflows across go-to-market activities, client management, payments, and feedback, connecting operational needs with practical automation. Responsibilities Help map business processes and translate operational requirements into clear agent workflows. Support the design and organization of modules for go-to-market operations, client interactions, payment tracking, and feedback management. Work with the team to document use cases, handoffs, and exception paths, and help test workflows for consistency. Review feedback from users and stakeholders, identify gaps, and suggest improvements to the agent harness. Maintain concise documentation of requirements,…",
-      "postedAt": "2026-12-25T10:13:05.000Z",
+      "postedAt": "2026-12-25T16:34:35.000Z",
       "sourceName": "Unstop",
-      "verifiedAt": "2026-12-25T13:35:49.726Z",
+      "verifiedAt": "2026-12-25T22:48:14.082Z",
       "tags": [
         "Operations",
         "Artificial Intelligence",
@@ -178,6 +303,36 @@
         "Remote"
       ],
       "skills": [
+        "Machine Learning"
+      ]
+    },
+    {
+      "id": "un-1883034",
+      "kind": "INTERNSHIP",
+      "title": "Humanoid AI Research Associate",
+      "company": "World Trade Factory",
+      "location": "Remote",
+      "isRemote": true,
+      "stipendLabel": "Unpaid internship",
+      "duration": "See official page",
+      "deadline": "2027-01-06",
+      "applyUrl": "https://unstop.com/internships/humanoid-ai-research-associate-world-trade-factory-1883034",
+      "description": "World Trade Factory is hiring for Hu!manoid AI Research Associate as an intern! About the company: World Trade Factory (SKXYWTF LLC, Phoenix, USA) builds AI-powered financial intelligence products and, through Devdoot and DEV 0.0, embodied AI for humanoid and small robots. Member of the NVIDIA Inception program. Fully remote team across the US and India. What you will do? Own a scoped research module on our DEV 0.0 humanoid robotics stack (perception confidence, state estimation, grasping, locomotion or motion safety), from design note to tested code Build and run experiments in MuJoCo, Isaac Sim or Gazebo and report results honestly, including failure cases Write ROS 2 / Python components behind our common hardware interface so they run on any robot body Document what you build so the next engineer can extend it. What we are looking for? Students or recent graduates in robotics,…",
+      "postedAt": "2026-12-25T12:50:15.000Z",
+      "sourceName": "Unstop",
+      "verifiedAt": "2026-12-25T22:48:14.522Z",
+      "tags": [
+        "Robotics Engineer",
+        "Engineering Students",
+        "Postgraduate",
+        "Undergraduate",
+        "Fresher",
+        "AI/ML",
+        "Design",
+        "Remote"
+      ],
+      "skills": [
+        "Python",
         "Machine Learning"
       ]
     },
@@ -195,7 +350,7 @@
       "description": "Corivo Tech is actively hiring for the role of QA Lead! About the Organization: Corivo Tech is the organization offering this six-month internship. Further information about its background, industry focus, mission, and company culture has not been provided. Roles and Responsibilities: Plan and coordinate quality assurance activities for assigned projects. Develop and maintain test plans and test cases based on project requirements. Organize and oversee functional, regression, and exploratory testing. Review test results and document defects with clear reproduction details. Track reported issues through resolution and coordinate follow-up testing. Work with relevant project team members to clarify requirements and communicate quality concerns. Identify recurring defects and contribute to discussions on improving testing processes. Maintain clear records of testing activities, findings,…",
       "postedAt": "2026-12-24T18:38:18.000Z",
       "sourceName": "Unstop",
-      "verifiedAt": "2026-12-25T13:35:50.207Z",
+      "verifiedAt": "2026-12-25T22:48:14.117Z",
       "tags": [
         "QA Engineering",
         "Software Testing",
@@ -209,33 +364,27 @@
       "skills": []
     },
     {
-      "id": "un-1888492",
+      "id": "un-1889417",
       "kind": "INTERNSHIP",
-      "title": "AI Internship",
-      "company": "ZenoTalent",
+      "title": "Full Stack Developer Internship",
+      "company": "Winged Pvt. Ltd.",
       "location": "Remote",
       "isRemote": true,
-      "stipendLabel": "₹35,000/month",
+      "stipendLabel": "Unpaid internship",
       "duration": "See official page",
-      "deadline": "2027-01-06",
-      "applyUrl": "https://unstop.com/internships/ai-internship-zenotalent-1888492",
-      "description": "ZenoTalent is hiring for AI Intern About the Company ZenoTalent is offering an opportunity to gain practical exposure to artificial intelligence within the information technology space. The internship is designed for freshers and college students who are keen to explore how AI concepts and tools can be applied to real-world challenges in a remote work environment. Responsibilities Support the exploration, development, and testing of AI-based ideas and solutions. Assist with research, data preparation, and analysis relevant to assigned projects. Collaborate with team members to document findings and communicate progress clearly. Contribute to improving project workflows and the quality of technical deliverables. Requirements Applicants should be freshers or college students interested in artificial intelligence and information technology. Bring curiosity, a willingness to learn, and…",
-      "postedAt": "2026-12-24T18:11:17.000Z",
+      "deadline": "2027-01-07",
+      "applyUrl": "https://unstop.com/internships/full-stack-developer-internship-winged-pvt-ltd-1889417",
+      "description": "Winged Pvt. Ltd. is hiring for Full Stack Developer Intern About the Company Winged Pvt. Ltd. is seeking a Full Stack Developer Intern to contribute to the development of digital products in the information technology space. This remote internship offers freshers an opportunity to build practical experience by working across both client-facing and server-side components of software applications. Responsibilities Assist with building and maintaining responsive web application features across the frontend and backend. Work with the team to understand requirements, implement solutions, and test functionality. Help troubleshoot defects, improve application performance, and maintain clear technical documentation. Collaborate remotely with colleagues and communicate progress, questions, and blockers. Requirements Suitable for freshers beginning their software development careers; no prior…",
+      "postedAt": "2026-12-25T22:32:03.000Z",
       "sourceName": "Unstop",
-      "verifiedAt": "2026-12-25T13:35:50.467Z",
+      "verifiedAt": "2026-12-25T22:48:14.025Z",
       "tags": [
-        "Artificial Intelligence",
-        "AI Engineering",
-        "Engineering Students",
-        "Postgraduate",
-        "Undergraduate",
+        "Full Stack Development",
         "Fresher",
-        "AI/ML",
+        "Web",
         "Remote"
       ],
-      "skills": [
-        "Machine Learning"
-      ]
+      "skills": []
     },
     {
       "id": "un-1890492",
@@ -249,9 +398,9 @@
       "deadline": "2027-01-07",
       "applyUrl": "https://unstop.com/internships/full-stack-web-development-internship-teknowgrade-pvtltd-1890492",
       "description": "Teknowgrade Pvt.Ltd is hiring for Full Stack Web Development Intern About the Company Teknowgrade Pvt.Ltd is seeking a Full Stack Web Development Intern to contribute to web application development in a fully remote environment. The internship offers hands-on exposure to both client-side and server-side development, with opportunities to collaborate with the team on practical product work. A training fee of ₹6,000 is payable by candidates. Responsibilities Develop and refine responsive web interfaces and application features. Assist with server-side functionality, APIs, and data integrations. Connect front-end experiences with back-end services and help resolve integration issues. Test code, investigate defects, and make improvements based on review and feedback. Coordinate tasks and share progress clearly while working with teammates remotely. Requirements Interest in full stack web…",
-      "postedAt": "2026-12-25T13:24:37.000Z",
+      "postedAt": "2026-12-25T21:41:38.000Z",
       "sourceName": "Unstop",
-      "verifiedAt": "2026-12-25T13:35:50.177Z",
+      "verifiedAt": "2026-12-25T22:48:14.057Z",
       "tags": [
         "Full Stack Development",
         "Engineering Students",
@@ -276,9 +425,9 @@
       "deadline": "2027-01-07",
       "applyUrl": "https://unstop.com/internships/full-stack-developer-internship-algoforce-ai-1889455",
       "description": "AlgoForce is a technology-driven company building software solutions, AI-powered applications, business automation systems, and digital products. We focus on solving real-world business problems through technology, innovation, and engineering. We are looking for enthusiastic Full Stack Developer Interns who are passionate about software development and want to gain hands-on experience by contributing to real-world projects. Roles & Responsibilities Develop and maintain responsive web applications. Work on frontend and backend development. Build and integrate REST APIs. Work with databases and server-side technologies. Implement authentication, authorization, and data management. Debug, test, and optimize application performance. Collaborate with the team to develop and improve software products. Write clean, reusable, and maintainable code. Required Skills Knowledge of HTML, CSS, and…",
-      "postedAt": "2026-12-25T12:49:16.000Z",
+      "postedAt": "2026-12-25T21:41:12.000Z",
       "sourceName": "Unstop",
-      "verifiedAt": "2026-12-25T13:35:50.114Z",
+      "verifiedAt": "2026-12-25T22:48:14.023Z",
       "tags": [
         "Full Stack Development",
         "Engineering Students",
@@ -310,7 +459,7 @@
       "description": "Eligibility & Skills Batches 2023&ndash;2027 (2027 final-year students only). All disciplines are eligible. M.Tech candidates preferred. Strong knowledge of Python, AI, ML, Deep Learning and NLP. Familiarity with Generative AI, LLMs, Prompt Engineering and APIs. Knowledge of RAG, Vector Databases and Agentic AI is an added advantage. Excellent communication and teaching skills. Responsibilities Conduct technical training sessions for engineering students. Deliver hands-on coding sessions and real-world projects. Mentor students, clarify doubts and evaluate performance. Internship Details Stipend: ₹20,000&ndash;₹30,000/month Duration: Approximately 3 months (2&ndash;6 months) Work Mode: On-site Working Days: 6 days/week Teaching Hours: Approximately 6 hours/day Location: Must be willing to travel and relocate. Benefits & Perks Travel, food and accommodation provided. Industry exposure…",
       "postedAt": "2026-12-25T12:40:30.000Z",
       "sourceName": "Unstop",
-      "verifiedAt": "2026-12-25T13:35:49.604Z",
+      "verifiedAt": "2026-12-25T22:48:14.003Z",
       "tags": [
         "Teaching",
         "AI Engineering",
@@ -327,86 +476,6 @@
       ]
     },
     {
-      "id": "un-1889792",
-      "kind": "INTERNSHIP",
-      "title": "AI & Machine Learning Engineer Internship",
-      "company": "CampusMesh",
-      "location": "Manipal, Karnataka, India",
-      "isRemote": false,
-      "stipendLabel": "₹6,000-₹14,000/month",
-      "duration": "See official page",
-      "deadline": "2027-01-07",
-      "applyUrl": "https://unstop.com/internships/ai-machine-learning-engineer-internship-campusmesh-1889792",
-      "description": "CampusMesh is hiring for AI & Machine Learning Engineer Intern About the Company CampusMesh is seeking an AI & Machine Learning Engineer Intern to contribute to practical technology initiatives involving intelligent systems and data-driven solutions. The intern will work with the team to explore machine learning approaches, support implementation and evaluation, and help turn technical ideas into useful outcomes. Responsibilities Assist with preparing, cleaning, and exploring data for machine learning tasks. Support the development and testing of models, prototypes, and AI-enabled features. Help evaluate model outputs and document observations, limitations, and opportunities for improvement. Collaborate with engineers and other stakeholders to integrate experiments into product or workflow needs. Keep technical notes and communicate progress, findings, and blockers clearly. Stay curious…",
-      "postedAt": "2026-12-25T12:34:44.000Z",
-      "sourceName": "Unstop",
-      "verifiedAt": "2026-12-25T13:35:49.977Z",
-      "tags": [
-        "Machine Learning Engineering",
-        "AI Engineering",
-        "Engineering Students",
-        "Postgraduate",
-        "Undergraduate",
-        "Management",
-        "Medical",
-        "Law"
-      ],
-      "skills": [
-        "Machine Learning",
-        "UI/UX"
-      ]
-    },
-    {
-      "id": "un-1889417",
-      "kind": "INTERNSHIP",
-      "title": "Full Stack Developer Internship",
-      "company": "Winged Pvt. Ltd.",
-      "location": "Remote",
-      "isRemote": true,
-      "stipendLabel": "Unpaid internship",
-      "duration": "See official page",
-      "deadline": "2027-01-07",
-      "applyUrl": "https://unstop.com/internships/full-stack-developer-internship-winged-pvt-ltd-1889417",
-      "description": "Winged Pvt. Ltd. is hiring for Full Stack Developer Intern About the Company Winged Pvt. Ltd. is seeking a Full Stack Developer Intern to contribute to the development of digital products in the information technology space. This remote internship offers freshers an opportunity to build practical experience by working across both client-facing and server-side components of software applications. Responsibilities Assist with building and maintaining responsive web application features across the frontend and backend. Work with the team to understand requirements, implement solutions, and test functionality. Help troubleshoot defects, improve application performance, and maintain clear technical documentation. Collaborate remotely with colleagues and communicate progress, questions, and blockers. Requirements Suitable for freshers beginning their software development careers; no prior…",
-      "postedAt": "2026-12-25T12:06:58.000Z",
-      "sourceName": "Unstop",
-      "verifiedAt": "2026-12-25T13:35:50.031Z",
-      "tags": [
-        "Full Stack Development",
-        "Fresher",
-        "Web",
-        "Remote"
-      ],
-      "skills": []
-    },
-    {
-      "id": "un-1882291",
-      "kind": "INTERNSHIP",
-      "title": "Cyber Security Internship",
-      "company": "Xyron.one",
-      "location": "Remote",
-      "isRemote": true,
-      "stipendLabel": "₹5,500/month",
-      "duration": "See official page",
-      "deadline": "2027-01-11",
-      "applyUrl": "https://unstop.com/internships/cyber-security-internship-xyronone-1882291",
-      "description": "Xyron.one is actively hiring for the role of Cyber Security Intern About the Organization: Xyron.one is offering an internship focused on cyber security and ethical hacking. The opportunity centers on exploring web application security, vulnerability research, and practical security testing. Specific details about the organization's background, mission, and culture were not provided. Roles and Responsibilities: Support ethical hacking activities within authorized and approved environments. Assist with web application security testing and document potential findings. Use Burp Suite to support security testing and analysis. Review web applications for issues related to the OWASP Top Ten. Contribute to vulnerability research and help organize observations for review. Apply computer networking concepts when examining security-related behavior. Help reproduce and communicate potential…",
-      "postedAt": "2026-12-25T08:23:58.000Z",
-      "sourceName": "Unstop",
-      "verifiedAt": "2026-12-25T13:35:50.603Z",
-      "tags": [
-        "Cyber Security",
-        "Ethical Hacking",
-        "Engineering Students",
-        "Postgraduate",
-        "Undergraduate",
-        "Arts, Commerce, Sciences & Others",
-        "Web",
-        "Security"
-      ],
-      "skills": []
-    },
-    {
       "id": "lv-paytm-e3c540e6-83f6-442e-a8ad-4943d0e49aba",
       "kind": "INTERNSHIP",
       "title": "Intern - Business Growth(Broking) - Paytm Money",
@@ -420,7 +489,7 @@
       "description": "About Paytm Money: Paytm Money is a leading digital investment and wealth management platform that enables users to invest in stocks, mutual funds, IPOs and other financial products through technology-driven solutions. About the role We are looking for enthusiastic and driven MBA graduates or students currently pursuing an MBA to join our team as Business Growth Interns. This internship will provide an opportunity to gain hands-on experience in business development, growth strategies, customer acquisition and business operations in the fintech industry. Key responsibilities • Assist the business growth team in identifying new business opportunities and growth avenues. • Support initiatives focused on customer acquisition, engagement and retention. • Conduct market research and competitor analysis to identify business trends and opportunities. • Coordinate with internal teams…",
       "postedAt": "2026-12-18T08:16:39.080Z",
       "sourceName": "Paytm careers (Lever)",
-      "verifiedAt": "2026-12-25T13:35:50.982Z",
+      "verifiedAt": "2026-12-25T22:48:13.524Z",
       "tags": [
         "Paytm Money",
         "India"
@@ -441,7 +510,7 @@
       "description": "About Paytm Paytm is India's leading mobile payments and financial services distribution company. Pioneer of the mobile QR payments revolution in India, Paytm builds technologies that help small businesses with payments and commerce. Paytm's mission is to serve half a billion Indians and bring them to the mainstream economy with the help of technology. Job Title Talent Acquisition Intern – Field Recruitment (South India) About the Role As a Talent Acquisition Intern for Field Recruitment at Paytm, you will drive high-velocity frontline hiring across key South Indian markets. Leveraging your fluency in Malayalam, Tamil, Kannada, or Telugu, you will partner closely with regional recruiters and field sales leaders to source, screen, and onboard frontline talent. This 3-month remote internship provides hands-on exposure to bulk and field hiring operations, candidate conversion, and…",
       "postedAt": "2026-12-16T06:47:27.937Z",
       "sourceName": "Paytm careers (Lever)",
-      "verifiedAt": "2026-12-25T13:35:49.172Z",
+      "verifiedAt": "2026-12-25T22:48:13.526Z",
       "tags": [
         "Recruitment",
         "AI/ML",
@@ -466,7 +535,7 @@
       "description": "About Zeta Zeta is a Next-Gen Banking Tech company that empowers banks and fintechs to launch banking products for the future. It was founded by Bhavin Turakhia and Ramki Gaddipati in 2015. Our flagship processing platform - Zeta Tachyon - is the industry’s first modern, cloud-native, and fully API-enabled stack that brings together issuance, processing, lending, core banking, fraud & risk, and many more capabilities as a single-vendor stack. 20M+ cards have been issued on our platform globally. Zeta is actively working with the largest Banks and Fintechs in multiple global markets transforming customer experience for multi-million card portfolios. Zeta has over 1700+ employees - with over 70% roles in R&D - across locations in the US, EMEA, and Asia. We raised $280 million at a $1.5 billion valuation from Softbank, Mastercard, and other investors in 2021. Learn more…",
       "postedAt": "2026-11-26T06:40:13.601Z",
       "sourceName": "Zeta careers (Lever)",
-      "verifiedAt": "2026-12-25T13:35:50.577Z",
+      "verifiedAt": "2026-12-25T22:48:13.621Z",
       "tags": [
         "People Success",
         "Cloud",
@@ -490,7 +559,7 @@
       "description": "About Paytm Paytm is India's leading digital payments and financial services company, serving millions of consumers and merchants across the country. Our Product teams build the experiences that power payments, commerce, and financial services at scale. Hiring great product talent is central to that mission, and this internship puts you right at the center of it. About the Role We are looking for a driven and curious Talent Acquisition Intern to support end-to-end hiring for our Product function. You will work closely with the Talent Acquisition team and hiring managers to source, screen, and engage candidates. This is a hands-on role with real ownership, ideal for someone who wants to build a career in recruitment or HR. Roles and Responsibilities Sourcing candidates: Identify and build pipelines of product talent using LinkedIn, job portals, internal databases, referrals, and social…",
       "postedAt": "2026-11-25T07:07:37.669Z",
       "sourceName": "Paytm careers (Lever)",
-      "verifiedAt": "2026-12-25T13:35:50.697Z",
+      "verifiedAt": "2026-12-25T22:48:13.583Z",
       "tags": [
         "Recruitment",
         "Data",
@@ -512,7 +581,7 @@
       "description": "The All India Council for Technical Education's official internship portal, listing internships for students across India. Students can search by city, sector, and duration.",
       "postedAt": null,
       "sourceName": "AICTE",
-      "verifiedAt": "2026-12-25T13:35:52.116Z",
+      "verifiedAt": "2026-12-25T22:48:16.099Z",
       "tags": [
         "INTERNSHIP",
         "India",
@@ -535,7 +604,7 @@
       "description": "An Indian open-source mentoring program that places contributors on public-good projects with government and nonprofit partners. Selected contributors work with maintainers on live GovTech products.",
       "postedAt": null,
       "sourceName": "Code for GovTech",
-      "verifiedAt": "2026-12-25T13:35:50.945Z",
+      "verifiedAt": "2026-12-25T22:48:14.733Z",
       "tags": [
         "INTERNSHIP",
         "Open Source",
@@ -559,7 +628,7 @@
       "description": "An open-source contribution program for beginners in India, with mentors, project listings, and rewards for top contributors. Participants make pull requests to real projects over the summer.",
       "postedAt": null,
       "sourceName": "GirlScript Summer of Code",
-      "verifiedAt": "2026-12-25T13:35:51.156Z",
+      "verifiedAt": "2026-12-25T22:48:14.878Z",
       "tags": [
         "PROGRAM",
         "Open Source",
@@ -583,7 +652,7 @@
       "description": "Google's scholarship programs for computer science students, including the Generation Google Scholarship and awards for students with disabilities. Eligibility and award amounts vary by region.",
       "postedAt": null,
       "sourceName": "Google Build Your Future",
-      "verifiedAt": "2026-12-25T13:35:51.788Z",
+      "verifiedAt": "2026-12-25T22:48:15.241Z",
       "tags": [
         "SCHOLARSHIP",
         "Scholarship",
@@ -607,7 +676,7 @@
       "description": "Google's annual program that pairs technical writers with open-source organizations for mentored documentation projects. Writers receive a stipend set by the participating organization.",
       "postedAt": null,
       "sourceName": "Google Season of Docs",
-      "verifiedAt": "2026-12-25T13:35:52.260Z",
+      "verifiedAt": "2026-12-25T22:48:15.350Z",
       "tags": [
         "PROGRAM",
         "Open Source",
@@ -631,7 +700,7 @@
       "description": "Google's annual open-source program that pairs students with mentor organizations for a paid summer project. The organization list is published in February and applications typically open in March.",
       "postedAt": null,
       "sourceName": "Google Summer of Code",
-      "verifiedAt": "2026-12-25T13:35:50.726Z",
+      "verifiedAt": "2026-12-25T22:48:14.631Z",
       "tags": [
         "INTERNSHIP",
         "Open Source",
@@ -655,7 +724,7 @@
       "description": "The Linux Foundation's mentorship program with paid, remote projects across cloud, security, networking, and open-source infrastructure. New terms open several times a year.",
       "postedAt": null,
       "sourceName": "LFX Mentorship",
-      "verifiedAt": "2026-12-25T13:35:50.899Z",
+      "verifiedAt": "2026-12-25T22:48:14.729Z",
       "tags": [
         "INTERNSHIP",
         "Open Source",
@@ -682,7 +751,7 @@
       "description": "A global community program for student leaders who learn and teach Microsoft technologies on campus. Ambassadors get access to learning resources, events, and a global student community.",
       "postedAt": null,
       "sourceName": "Microsoft Learn Student Ambassadors",
-      "verifiedAt": "2026-12-25T13:35:51.916Z",
+      "verifiedAt": "2026-12-25T22:48:15.558Z",
       "tags": [
         "PROGRAM",
         "Community",
@@ -706,7 +775,7 @@
       "description": "A 12-week remote fellowship where students contribute to open-source projects in small pods with mentor support. Tracks include open source, production engineering, and site reliability.",
       "postedAt": null,
       "sourceName": "MLH Fellowship",
-      "verifiedAt": "2026-12-25T13:35:51.707Z",
+      "verifiedAt": "2026-12-25T22:48:14.924Z",
       "tags": [
         "FELLOWSHIP",
         "Open Source",
@@ -730,7 +799,7 @@
       "description": "NVIDIA's PhD fellowship supports graduate research in accelerated computing, AI, graphics, and related fields for one academic year. Fellows are paired with an NVIDIA researcher.",
       "postedAt": null,
       "sourceName": "NVIDIA Research",
-      "verifiedAt": "2026-12-25T13:35:51.917Z",
+      "verifiedAt": "2026-12-25T22:48:15.358Z",
       "tags": [
         "FELLOWSHIP",
         "Research",
@@ -756,7 +825,7 @@
       "description": "Paid, remote open-source internships for people subject to systemic bias and underrepresentation in tech. The program runs twice a year with a mentorship contribution period before the internship.",
       "postedAt": null,
       "sourceName": "Outreachy",
-      "verifiedAt": "2026-12-25T13:35:50.919Z",
+      "verifiedAt": "2026-12-25T22:48:14.883Z",
       "tags": [
         "INTERNSHIP",
         "Open Source",
@@ -780,7 +849,7 @@
       "description": "KDE's annual mentorship program for students and newcomers to contribute to KDE open-source projects with a dedicated mentor. Projects span desktop apps, frameworks, and infrastructure.",
       "postedAt": null,
       "sourceName": "KDE",
-      "verifiedAt": "2026-12-25T13:35:51.401Z",
+      "verifiedAt": "2026-12-25T22:48:15.252Z",
       "tags": [
         "PROGRAM",
         "Open Source",
@@ -804,7 +873,7 @@
       "description": "A global program that pairs students with Bitcoin open-source projects for a paid summer of remote mentorship and contribution. Applicants complete a short online course before project selection.",
       "postedAt": null,
       "sourceName": "Summer of Bitcoin",
-      "verifiedAt": "2026-12-25T13:35:51.553Z",
+      "verifiedAt": "2026-12-25T22:48:15.325Z",
       "tags": [
         "INTERNSHIP",
         "Open Source",
@@ -819,70 +888,22 @@
   ],
   "hackathons": [
     {
-      "id": "dp-32133",
-      "title": "Creators AI Winter Challenge",
-      "organizer": "Creators AI",
-      "description": "Open hackathon on Devpost focused on Enterprise, Fintech, Productivity. Submissions close in about 8 hours left.",
+      "id": "dp-32285",
+      "title": "AI for Humanity",
+      "organizer": "GlobalInnovationLeague",
+      "description": "Open hackathon on Devpost focused on Beginner Friendly, Machine Learning/AI, Social Good. Submissions close in 1 day left.",
       "mode": "ONLINE",
       "location": "Online",
       "startDate": null,
-      "endDate": "2026-12-25",
-      "registrationDeadline": "2026-12-25",
+      "endDate": "2026-12-26",
+      "registrationDeadline": "2026-12-26",
       "prizePool": "$ 0",
-      "registrationUrl": "https://creators-ai-winter-challenge.devpost.com/",
-      "isLive": true,
-      "tags": [
-        "Enterprise",
-        "Fintech",
-        "Productivity",
-        "Hackathon",
-        "Online"
-      ],
-      "skills": [],
-      "sourceName": "Devpost",
-      "verifiedAt": null
-    },
-    {
-      "id": "dp-32134",
-      "title": "Dev Winter of Creativity",
-      "organizer": "Hackspire AI",
-      "description": "Open hackathon on Devpost focused on Enterprise, Low/No Code, Productivity. Submissions close in about 9 hours left.",
-      "mode": "ONLINE",
-      "location": "Online",
-      "startDate": null,
-      "endDate": "2026-12-25",
-      "registrationDeadline": "2026-12-25",
-      "prizePool": "$ 0",
-      "registrationUrl": "https://devwoc.devpost.com/",
-      "isLive": true,
-      "tags": [
-        "Enterprise",
-        "Low/No Code",
-        "Productivity",
-        "Hackathon",
-        "Online"
-      ],
-      "skills": [],
-      "sourceName": "Devpost",
-      "verifiedAt": null
-    },
-    {
-      "id": "dp-31972",
-      "title": "SLAY HACKS",
-      "organizer": "cite & slayy",
-      "description": "Open hackathon on Devpost focused on Beginner Friendly, Open Ended, Machine Learning/AI. Submissions close in about 8 hours left.",
-      "mode": "ONLINE",
-      "location": "Online",
-      "startDate": null,
-      "endDate": "2026-12-25",
-      "registrationDeadline": "2026-12-25",
-      "prizePool": "$ 4,500",
-      "registrationUrl": "https://slayy-hacks.devpost.com/",
+      "registrationUrl": "https://ai-for-humanity.devpost.com/",
       "isLive": true,
       "tags": [
         "Beginner Friendly",
-        "Open Ended",
         "Machine Learning/AI",
+        "Social Good",
         "Hackathon",
         "Online"
       ],
@@ -896,7 +917,7 @@
       "id": "dp-32334",
       "title": "BioDiscovery: Exploring the Science of Life",
       "organizer": "GlobalInnovationLeague",
-      "description": "Open hackathon on Devpost focused on Beginner Friendly, Education, Health. Submissions close in 1 day left.",
+      "description": "Open hackathon on Devpost focused on Beginner Friendly, Education, Health. Submissions close in about 21 hours left.",
       "mode": "ONLINE",
       "location": "Online",
       "startDate": null,
@@ -913,6 +934,32 @@
         "Online"
       ],
       "skills": [],
+      "sourceName": "Devpost",
+      "verifiedAt": null
+    },
+    {
+      "id": "dp-32395",
+      "title": "checkpoint x lineage — unfinished business",
+      "organizer": "Checkpoint",
+      "description": "Open hackathon on Devpost focused on Beginner Friendly, Machine Learning/AI, Open Ended. Submissions close in 1 day left.",
+      "mode": "ONLINE",
+      "location": "Online",
+      "startDate": null,
+      "endDate": "2026-12-26",
+      "registrationDeadline": "2026-12-26",
+      "prizePool": "$ 25,563",
+      "registrationUrl": "https://checkpoint-x-lineage.devpost.com/",
+      "isLive": true,
+      "tags": [
+        "Beginner Friendly",
+        "Machine Learning/AI",
+        "Open Ended",
+        "Hackathon",
+        "Online"
+      ],
+      "skills": [
+        "Machine Learning"
+      ],
       "sourceName": "Devpost",
       "verifiedAt": null
     },
@@ -944,7 +991,7 @@
       "id": "dp-32369",
       "title": "Computational Science Challenge",
       "organizer": "GlobalInnovationLeague",
-      "description": "Open hackathon on Devpost focused on Beginner Friendly, Education, Machine Learning/AI. Submissions close in about 20 hours left.",
+      "description": "Open hackathon on Devpost focused on Beginner Friendly, Education, Machine Learning/AI. Submissions close in about 10 hours left.",
       "mode": "ONLINE",
       "location": "Online",
       "startDate": null,
@@ -970,7 +1017,7 @@
       "id": "dp-32370",
       "title": "Future Materials",
       "organizer": "GlobalInnovationLeague",
-      "description": "Open hackathon on Devpost focused on Beginner Friendly, Design, Education. Submissions close in about 18 hours left.",
+      "description": "Open hackathon on Devpost focused on Beginner Friendly, Design, Education. Submissions close in about 11 hours left.",
       "mode": "ONLINE",
       "location": "Online",
       "startDate": null,
@@ -994,7 +1041,7 @@
       "id": "dp-31787",
       "title": "GenHacks",
       "organizer": "Shail & Sharaf",
-      "description": "Open hackathon on Devpost focused on Beginner Friendly, IoT, Machine Learning/AI. Submissions close in 1 day left.",
+      "description": "Open hackathon on Devpost focused on Beginner Friendly, IoT, Machine Learning/AI. Submissions close in about 23 hours left.",
       "mode": "ONLINE",
       "location": "Online",
       "startDate": null,
@@ -1020,7 +1067,7 @@
       "id": "dp-32337",
       "title": "GenomeX: Decoding the Blueprint of Life",
       "organizer": "GlobalInnovationLeague",
-      "description": "Open hackathon on Devpost focused on Beginner Friendly, Education, Health. Submissions close in 1 day left.",
+      "description": "Open hackathon on Devpost focused on Beginner Friendly, Education, Health. Submissions close in about 10 hours left.",
       "mode": "ONLINE",
       "location": "Online",
       "startDate": null,
@@ -1041,10 +1088,36 @@
       "verifiedAt": null
     },
     {
+      "id": "dp-32284",
+      "title": "Global FinTech Innovation Challenge 2026",
+      "organizer": "GlobalInnovationLeague",
+      "description": "Open hackathon on Devpost focused on Beginner Friendly, Fintech, Machine Learning/AI. Submissions close in 1 day left.",
+      "mode": "ONLINE",
+      "location": "Online",
+      "startDate": null,
+      "endDate": "2026-12-26",
+      "registrationDeadline": "2026-12-26",
+      "prizePool": "$ 0",
+      "registrationUrl": "https://global-fintech-2026.devpost.com/",
+      "isLive": true,
+      "tags": [
+        "Beginner Friendly",
+        "Fintech",
+        "Machine Learning/AI",
+        "Hackathon",
+        "Online"
+      ],
+      "skills": [
+        "Machine Learning"
+      ],
+      "sourceName": "Devpost",
+      "verifiedAt": null
+    },
+    {
       "id": "dp-32218",
       "title": "Global Perceive Drawing Challenge",
       "organizer": "Perceive",
-      "description": "Open hackathon on Devpost focused on Beginner Friendly, Design, Music/Art. Submissions close in about 18 hours left.",
+      "description": "Open hackathon on Devpost focused on Beginner Friendly, Design, Music/Art. Submissions close in about 12 hours left.",
       "mode": "ONLINE",
       "location": "Online",
       "startDate": null,
@@ -1068,7 +1141,7 @@
       "id": "dp-32335",
       "title": "NeuroQuest - Exploring the Science of the Mind",
       "organizer": "GlobalInnovationLeague",
-      "description": "Open hackathon on Devpost focused on Beginner Friendly, Health, Machine Learning/AI. Submissions close in 1 day left.",
+      "description": "Open hackathon on Devpost focused on Beginner Friendly, Health, Machine Learning/AI. Submissions close in about 21 hours left.",
       "mode": "ONLINE",
       "location": "Online",
       "startDate": null,
@@ -1094,7 +1167,7 @@
       "id": "dp-32372",
       "title": "Smart Infrastructure",
       "organizer": "GlobalInnovationLeague",
-      "description": "Open hackathon on Devpost focused on Beginner Friendly, IoT, Social Good. Submissions close in about 20 hours left.",
+      "description": "Open hackathon on Devpost focused on Beginner Friendly, IoT, Social Good. Submissions close in about 11 hours left.",
       "mode": "ONLINE",
       "location": "Online",
       "startDate": null,
@@ -1115,58 +1188,6 @@
       "verifiedAt": null
     },
     {
-      "id": "dp-32285",
-      "title": "AI for Humanity",
-      "organizer": "GlobalInnovationLeague",
-      "description": "Open hackathon on Devpost focused on Beginner Friendly, Machine Learning/AI, Social Good. Submissions close in 2 days left.",
-      "mode": "ONLINE",
-      "location": "Online",
-      "startDate": null,
-      "endDate": "2026-12-27",
-      "registrationDeadline": "2026-12-27",
-      "prizePool": "$ 0",
-      "registrationUrl": "https://ai-for-humanity.devpost.com/",
-      "isLive": true,
-      "tags": [
-        "Beginner Friendly",
-        "Machine Learning/AI",
-        "Social Good",
-        "Hackathon",
-        "Online"
-      ],
-      "skills": [
-        "Machine Learning"
-      ],
-      "sourceName": "Devpost",
-      "verifiedAt": null
-    },
-    {
-      "id": "dp-32395",
-      "title": "checkpoint x lineage — unfinished business",
-      "organizer": "Checkpoint",
-      "description": "Open hackathon on Devpost focused on Beginner Friendly, Machine Learning/AI, Open Ended. Submissions close in 2 days left.",
-      "mode": "ONLINE",
-      "location": "Online",
-      "startDate": null,
-      "endDate": "2026-12-27",
-      "registrationDeadline": "2026-12-27",
-      "prizePool": "$ 25,563",
-      "registrationUrl": "https://checkpoint-x-lineage.devpost.com/",
-      "isLive": true,
-      "tags": [
-        "Beginner Friendly",
-        "Machine Learning/AI",
-        "Open Ended",
-        "Hackathon",
-        "Online"
-      ],
-      "skills": [
-        "Machine Learning"
-      ],
-      "sourceName": "Devpost",
-      "verifiedAt": null
-    },
-    {
       "id": "dp-32319",
       "title": "ForgeHacks December 2026",
       "organizer": "ForgeHacks",
@@ -1183,32 +1204,6 @@
         "Beginner Friendly",
         "Machine Learning/AI",
         "Social Good",
-        "Hackathon",
-        "Online"
-      ],
-      "skills": [
-        "Machine Learning"
-      ],
-      "sourceName": "Devpost",
-      "verifiedAt": null
-    },
-    {
-      "id": "dp-32284",
-      "title": "Global FinTech Innovation Challenge 2026",
-      "organizer": "GlobalInnovationLeague",
-      "description": "Open hackathon on Devpost focused on Beginner Friendly, Fintech, Machine Learning/AI. Submissions close in 2 days left.",
-      "mode": "ONLINE",
-      "location": "Online",
-      "startDate": null,
-      "endDate": "2026-12-27",
-      "registrationDeadline": "2026-12-27",
-      "prizePool": "$ 0",
-      "registrationUrl": "https://global-fintech-2026.devpost.com/",
-      "isLive": true,
-      "tags": [
-        "Beginner Friendly",
-        "Fintech",
-        "Machine Learning/AI",
         "Hackathon",
         "Online"
       ],
@@ -1243,58 +1238,15 @@
       "verifiedAt": null
     },
     {
-      "id": "dp-28603",
-      "title": "MCA 2026 projects",
-      "organizer": "Mizzou Computing Association",
-      "description": "Open hackathon on Devpost focused on Beginner Friendly. Submissions close in 2 days left.",
+      "id": "dp-32274",
+      "title": "NeuroAI Hackathon",
+      "organizer": "NeuroAI Initiative",
+      "description": "Open hackathon on Devpost focused on Machine Learning/AI, Mobile, Web. Submissions close in 2 days left.",
       "mode": "ONLINE",
       "location": "Online",
       "startDate": null,
       "endDate": "2026-12-27",
       "registrationDeadline": "2026-12-27",
-      "prizePool": "$ 0",
-      "registrationUrl": "https://mca-2026-projects.devpost.com/",
-      "isLive": true,
-      "tags": [
-        "Beginner Friendly",
-        "Hackathon",
-        "Online"
-      ],
-      "skills": [],
-      "sourceName": "Devpost",
-      "verifiedAt": null
-    },
-    {
-      "id": "df-6ab81312cb504b4195e46290f44e7191",
-      "title": "Hacksprint 3.0",
-      "organizer": "Devfolio community",
-      "description": "In-person hackathon listed on Devfolio. 2,005 students have registered. Registration closes 2026-12-28.",
-      "mode": "OFFLINE",
-      "location": "India",
-      "startDate": "2027-02-05",
-      "endDate": "2027-02-06",
-      "registrationDeadline": "2026-12-28",
-      "prizePool": "Prize pool on official page",
-      "registrationUrl": "https://www.hacksprint.tech/apply.html",
-      "isLive": true,
-      "tags": [
-        "Hackathon",
-        "India"
-      ],
-      "skills": [],
-      "sourceName": "Devfolio",
-      "verifiedAt": "2026-12-25T13:36:01.846Z"
-    },
-    {
-      "id": "dp-32274",
-      "title": "NeuroAI Hackathon",
-      "organizer": "NeuroAI Initiative",
-      "description": "Open hackathon on Devpost focused on Machine Learning/AI, Mobile, Web. Submissions close in 3 days left.",
-      "mode": "ONLINE",
-      "location": "Online",
-      "startDate": null,
-      "endDate": "2026-12-28",
-      "registrationDeadline": "2026-12-28",
       "prizePool": "$ 50",
       "registrationUrl": "https://neuroai-hackathon.devpost.com/",
       "isLive": true,
@@ -1310,6 +1262,53 @@
       ],
       "sourceName": "Devpost",
       "verifiedAt": null
+    },
+    {
+      "id": "dp-32228",
+      "title": "ConstructEd 2026",
+      "organizer": "LeapOn",
+      "description": "Open hackathon on Devpost focused on Education, Machine Learning/AI, Open Ended. Submissions close in 3 days left.",
+      "mode": "ONLINE",
+      "location": "Online",
+      "startDate": null,
+      "endDate": "2026-12-28",
+      "registrationDeadline": "2026-12-28",
+      "prizePool": "$ 500",
+      "registrationUrl": "https://constructed-2026.devpost.com/",
+      "isLive": true,
+      "tags": [
+        "Education",
+        "Machine Learning/AI",
+        "Open Ended",
+        "Hackathon",
+        "Online"
+      ],
+      "skills": [
+        "Machine Learning"
+      ],
+      "sourceName": "Devpost",
+      "verifiedAt": null
+    },
+    {
+      "id": "df-6ab81312cb504b4195e46290f44e7191",
+      "title": "Hacksprint 3.0",
+      "organizer": "Devfolio community",
+      "description": "In-person hackathon listed on Devfolio. 2,068 students have registered. Registration closes 2026-12-28.",
+      "mode": "OFFLINE",
+      "location": "India",
+      "startDate": "2027-02-05",
+      "endDate": "2027-02-06",
+      "registrationDeadline": "2026-12-28",
+      "prizePool": "Prize pool on official page",
+      "registrationUrl": "https://www.hacksprint.tech/apply.html",
+      "isLive": true,
+      "tags": [
+        "Hackathon",
+        "India"
+      ],
+      "skills": [],
+      "sourceName": "Devfolio",
+      "verifiedAt": "2026-12-25T22:48:25.495Z"
     },
     {
       "id": "dp-32282",
@@ -1328,32 +1327,6 @@
         "Beginner Friendly",
         "Machine Learning/AI",
         "Social Good",
-        "Hackathon",
-        "Online"
-      ],
-      "skills": [
-        "Machine Learning"
-      ],
-      "sourceName": "Devpost",
-      "verifiedAt": null
-    },
-    {
-      "id": "dp-32228",
-      "title": "ConstructEd 2026",
-      "organizer": "LeapOn",
-      "description": "Open hackathon on Devpost focused on Education, Machine Learning/AI, Open Ended. Submissions close in 4 days left.",
-      "mode": "ONLINE",
-      "location": "Online",
-      "startDate": null,
-      "endDate": "2026-12-29",
-      "registrationDeadline": "2026-12-29",
-      "prizePool": "$ 500",
-      "registrationUrl": "https://constructed-2026.devpost.com/",
-      "isLive": true,
-      "tags": [
-        "Education",
-        "Machine Learning/AI",
-        "Open Ended",
         "Hackathon",
         "Online"
       ],
@@ -1391,7 +1364,7 @@
       "id": "df-a95b624399c14eb8b4d51b2f5f716569",
       "title": "hack-mas",
       "organizer": "Devfolio community",
-      "description": "Online hackathon listed on Devfolio. 266 students have registered. Registration closes 2026-12-30.",
+      "description": "Online hackathon listed on Devfolio. 287 students have registered. Registration closes 2026-12-30.",
       "mode": "ONLINE",
       "location": "Online",
       "startDate": "2026-12-30",
@@ -1406,13 +1379,13 @@
       ],
       "skills": [],
       "sourceName": "Devfolio",
-      "verifiedAt": "2026-12-25T13:36:03.030Z"
+      "verifiedAt": "2026-12-25T22:48:26.663Z"
     },
     {
       "id": "df-feaf6d51a5ba4774acf1ccaaa1d4b789",
       "title": "Innerve 11.0",
       "organizer": "Devfolio community",
-      "description": "In-person hackathon listed on Devfolio. 2,068 students have registered. Registration closes 2026-12-30.",
+      "description": "In-person hackathon listed on Devfolio. 2,114 students have registered. Registration closes 2026-12-30.",
       "mode": "OFFLINE",
       "location": "India",
       "startDate": "2027-01-29",
@@ -1427,13 +1400,13 @@
       ],
       "skills": [],
       "sourceName": "Devfolio",
-      "verifiedAt": "2026-12-25T13:36:01.950Z"
+      "verifiedAt": "2026-12-25T22:48:25.678Z"
     },
     {
       "id": "df-fd0e448aac74401697c00e7e41745383",
       "title": "Winter of Code 6.0",
       "organizer": "Devfolio community",
-      "description": "In-person hackathon listed on Devfolio. 1,439 students have registered. Registration closes 2026-12-30.",
+      "description": "In-person hackathon listed on Devfolio. 1,469 students have registered. Registration closes 2026-12-30.",
       "mode": "OFFLINE",
       "location": "India",
       "startDate": "2027-01-09",
@@ -1448,7 +1421,31 @@
       ],
       "skills": [],
       "sourceName": "Devfolio",
-      "verifiedAt": "2026-12-25T13:36:01.891Z"
+      "verifiedAt": "2026-12-25T22:48:25.558Z"
+    },
+    {
+      "id": "dp-32350",
+      "title": "CSAI RESEARCH | WINTER 26",
+      "organizer": "Cal Poly San Luis Obispo",
+      "description": "Open hackathon on Devpost focused on Machine Learning/AI. Submissions close in 6 days left.",
+      "mode": "ONLINE",
+      "location": "Online",
+      "startDate": null,
+      "endDate": "2026-12-31",
+      "registrationDeadline": "2026-12-31",
+      "prizePool": "$ 1,000",
+      "registrationUrl": "https://csai-research-winter-26.devpost.com/",
+      "isLive": true,
+      "tags": [
+        "Machine Learning/AI",
+        "Hackathon",
+        "Online"
+      ],
+      "skills": [
+        "Machine Learning"
+      ],
+      "sourceName": "Devpost",
+      "verifiedAt": null
     },
     {
       "id": "dp-32267",
@@ -1478,7 +1475,7 @@
       "id": "df-1c7af64a076f43d5a088b7b65ae793a3",
       "title": "GOA BUILDATHON 27",
       "organizer": "Devfolio community",
-      "description": "In-person hackathon listed on Devfolio. 1,147 students have registered. Registration closes 2026-12-31.",
+      "description": "In-person hackathon listed on Devfolio. 1,159 students have registered. Registration closes 2026-12-31.",
       "mode": "OFFLINE",
       "location": "India",
       "startDate": "2027-01-16",
@@ -1493,13 +1490,13 @@
       ],
       "skills": [],
       "sourceName": "Devfolio",
-      "verifiedAt": "2026-12-25T13:36:02.032Z"
+      "verifiedAt": "2026-12-25T22:48:25.765Z"
     },
     {
       "id": "df-409173af22ac40d5aecb47ea06886ab3",
       "title": "Hack Nexus 2027",
       "organizer": "Devfolio community",
-      "description": "In-person hackathon listed on Devfolio. 589 students have registered. Registration closes 2026-12-31.",
+      "description": "In-person hackathon listed on Devfolio. 595 students have registered. Registration closes 2026-12-31.",
       "mode": "OFFLINE",
       "location": "India",
       "startDate": "2027-01-24",
@@ -1514,13 +1511,13 @@
       ],
       "skills": [],
       "sourceName": "Devfolio",
-      "verifiedAt": "2026-12-25T13:36:03.192Z"
+      "verifiedAt": "2026-12-25T22:48:27.043Z"
     },
     {
       "id": "df-c163f2c5e7bb4c7bb7acbdb3c572bfa3",
       "title": "HACK WITH GDG S4",
       "organizer": "Devfolio community",
-      "description": "In-person hackathon listed on Devfolio. 1,132 students have registered. Registration closes 2026-12-31.",
+      "description": "In-person hackathon listed on Devfolio. 1,140 students have registered. Registration closes 2026-12-31.",
       "mode": "OFFLINE",
       "location": "India",
       "startDate": "2027-01-22",
@@ -1535,13 +1532,13 @@
       ],
       "skills": [],
       "sourceName": "Devfolio",
-      "verifiedAt": "2026-12-25T13:36:01.954Z"
+      "verifiedAt": "2026-12-25T22:48:25.522Z"
     },
     {
       "id": "df-16159aa9a84d4cddb42554fe5e48fa5a",
       "title": "Techacks 5.0",
       "organizer": "Devfolio community",
-      "description": "In-person hackathon listed on Devfolio, themed around AI, HealthTech, Hardware. 922 students have registered. Registration closes 2026-12-31.",
+      "description": "In-person hackathon listed on Devfolio, themed around AI, HealthTech, Hardware. 945 students have registered. Registration closes 2026-12-31.",
       "mode": "OFFLINE",
       "location": "India",
       "startDate": "2027-01-15",
@@ -1559,7 +1556,7 @@
       ],
       "skills": [],
       "sourceName": "Devfolio",
-      "verifiedAt": "2026-12-25T13:36:02.085Z"
+      "verifiedAt": "2026-12-25T22:48:25.564Z"
     },
     {
       "id": "dp-32231",
@@ -1612,30 +1609,6 @@
       "verifiedAt": null
     },
     {
-      "id": "dp-32350",
-      "title": "CSAI RESEARCH | WINTER 26",
-      "organizer": "Cal Poly San Luis Obispo",
-      "description": "Open hackathon on Devpost focused on Machine Learning/AI. Submissions close in 7 days left.",
-      "mode": "ONLINE",
-      "location": "Online",
-      "startDate": null,
-      "endDate": "2027-01-01",
-      "registrationDeadline": "2027-01-01",
-      "prizePool": "$ 1,000",
-      "registrationUrl": "https://csai-research-winter-26.devpost.com/",
-      "isLive": true,
-      "tags": [
-        "Machine Learning/AI",
-        "Hackathon",
-        "Online"
-      ],
-      "skills": [
-        "Machine Learning"
-      ],
-      "sourceName": "Devpost",
-      "verifiedAt": null
-    },
-    {
       "id": "dp-31108",
       "title": "InnovArt 2027: Art and Technology Hack Day",
       "organizer": "Binnovative",
@@ -1663,7 +1636,7 @@
       "id": "df-1c56ad13b8b0467ca2c3772566a0fdd2",
       "title": "HACK 6.0",
       "organizer": "Devfolio community",
-      "description": "In-person hackathon listed on Devfolio. 887 students have registered. Registration closes 2027-01-03.",
+      "description": "In-person hackathon listed on Devfolio. 895 students have registered. Registration closes 2027-01-03.",
       "mode": "OFFLINE",
       "location": "India",
       "startDate": "2027-01-22",
@@ -1678,13 +1651,13 @@
       ],
       "skills": [],
       "sourceName": "Devfolio",
-      "verifiedAt": "2026-12-25T13:36:02.348Z"
+      "verifiedAt": "2026-12-25T22:48:25.873Z"
     },
     {
       "id": "df-8d5ed778177a4fd2b160cdb5000be4e7",
       "title": "Startup Sengal 2027",
       "organizer": "Devfolio community",
-      "description": "In-person hackathon listed on Devfolio. 70 students have registered. Registration closes 2027-01-03.",
+      "description": "In-person hackathon listed on Devfolio. 71 students have registered. Registration closes 2027-01-03.",
       "mode": "OFFLINE",
       "location": "India",
       "startDate": "2027-01-06",
@@ -1699,18 +1672,18 @@
       ],
       "skills": [],
       "sourceName": "Devfolio",
-      "verifiedAt": "2026-12-25T13:36:02.406Z"
+      "verifiedAt": "2026-12-25T22:48:25.734Z"
     },
     {
       "id": "dp-32430",
       "title": "AQX Sports Analytics Data Bowl 5.0",
       "organizer": "Devpost",
-      "description": "Open hackathon on Devpost focused on Beginner Friendly, Databases, Gaming. Submissions close in 11 days left.",
+      "description": "Open hackathon on Devpost focused on Beginner Friendly, Databases, Gaming. Submissions close in 10 days left.",
       "mode": "ONLINE",
       "location": "Online",
       "startDate": null,
-      "endDate": "2027-01-05",
-      "registrationDeadline": "2027-01-05",
+      "endDate": "2027-01-04",
+      "registrationDeadline": "2027-01-04",
       "prizePool": "$ 0",
       "registrationUrl": "https://aqxanalyticsfive.devpost.com/",
       "isLive": true,
@@ -1726,36 +1699,15 @@
       "verifiedAt": null
     },
     {
-      "id": "df-4a726052359d4ba8af95d60e9dc253cf",
-      "title": "Makeathon 9.0",
-      "organizer": "Devfolio community",
-      "description": "In-person hackathon listed on Devfolio. 983 students have registered. Registration closes 2027-01-05.",
-      "mode": "OFFLINE",
-      "location": "India",
-      "startDate": "2027-01-30",
-      "endDate": "2027-01-31",
-      "registrationDeadline": "2027-01-05",
-      "prizePool": "Prize pool on official page",
-      "registrationUrl": "https://makeathon9.mlsctiet.com/",
-      "isLive": true,
-      "tags": [
-        "Hackathon",
-        "India"
-      ],
-      "skills": [],
-      "sourceName": "Devfolio",
-      "verifiedAt": "2026-12-25T13:36:02.556Z"
-    },
-    {
       "id": "dp-32062",
       "title": "CodeTheCure Winter Hackathon: Advancing the Future of Oncology",
       "organizer": "CodeTheCure",
-      "description": "Open hackathon on Devpost focused on Education, Health, Beginner Friendly. Submissions close in 12 days left.",
+      "description": "Open hackathon on Devpost focused on Education, Health, Beginner Friendly. Submissions close in 11 days left.",
       "mode": "ONLINE",
       "location": "Online",
       "startDate": null,
-      "endDate": "2027-01-06",
-      "registrationDeadline": "2027-01-06",
+      "endDate": "2027-01-05",
+      "registrationDeadline": "2027-01-05",
       "prizePool": "$ 0",
       "registrationUrl": "https://codethecure-winter-hackathon.devpost.com/",
       "isLive": true,
@@ -1771,10 +1723,31 @@
       "verifiedAt": null
     },
     {
+      "id": "df-4a726052359d4ba8af95d60e9dc253cf",
+      "title": "Makeathon 9.0",
+      "organizer": "Devfolio community",
+      "description": "In-person hackathon listed on Devfolio. 1,004 students have registered. Registration closes 2027-01-05.",
+      "mode": "OFFLINE",
+      "location": "India",
+      "startDate": "2027-01-30",
+      "endDate": "2027-01-31",
+      "registrationDeadline": "2027-01-05",
+      "prizePool": "Prize pool on official page",
+      "registrationUrl": "https://makeathon9.mlsctiet.com/",
+      "isLive": true,
+      "tags": [
+        "Hackathon",
+        "India"
+      ],
+      "skills": [],
+      "sourceName": "Devfolio",
+      "verifiedAt": "2026-12-25T22:48:25.919Z"
+    },
+    {
       "id": "df-8d31289a000a49e6a0e1377faeddfc2b",
       "title": "Flat Hack",
       "organizer": "Devfolio community",
-      "description": "In-person hackathon listed on Devfolio. 8 students have registered. Registration closes 2027-01-06.",
+      "description": "In-person hackathon listed on Devfolio. 12 students have registered. Registration closes 2027-01-06.",
       "mode": "OFFLINE",
       "location": "India",
       "startDate": "2027-01-09",
@@ -1789,13 +1762,13 @@
       ],
       "skills": [],
       "sourceName": "Devfolio",
-      "verifiedAt": "2026-12-25T13:36:02.341Z"
+      "verifiedAt": "2026-12-25T22:48:25.818Z"
     },
     {
       "id": "df-752b3f24fe6c47f495239a08416262f7",
       "title": "SKYVEX'27",
       "organizer": "Devfolio community",
-      "description": "Online hackathon listed on Devfolio, themed around AI, HealthTech. 167 students have registered. Registration closes 2027-01-09.",
+      "description": "Online hackathon listed on Devfolio, themed around AI, HealthTech. 173 students have registered. Registration closes 2027-01-09.",
       "mode": "ONLINE",
       "location": "Online",
       "startDate": "2026-12-15",
@@ -1812,13 +1785,39 @@
       ],
       "skills": [],
       "sourceName": "Devfolio",
-      "verifiedAt": "2026-12-25T13:36:03.403Z"
+      "verifiedAt": "2026-12-25T22:48:27.070Z"
+    },
+    {
+      "id": "dp-32343",
+      "title": "AI in Finance: Investing & Financial Decisions",
+      "organizer": "Open Health AI Collective",
+      "description": "Open hackathon on Devpost focused on Beginner Friendly, Fintech, Machine Learning/AI. Submissions close in 16 days left.",
+      "mode": "ONLINE",
+      "location": "Online",
+      "startDate": null,
+      "endDate": "2027-01-10",
+      "registrationDeadline": "2027-01-10",
+      "prizePool": "$ 0",
+      "registrationUrl": "https://ai-in-finance-investing.devpost.com/",
+      "isLive": true,
+      "tags": [
+        "Beginner Friendly",
+        "Fintech",
+        "Machine Learning/AI",
+        "Hackathon",
+        "Online"
+      ],
+      "skills": [
+        "Machine Learning"
+      ],
+      "sourceName": "Devpost",
+      "verifiedAt": null
     },
     {
       "id": "df-50e23a48e3964f43878279a3bf81339d",
       "title": "haxfinity",
       "organizer": "Devfolio community",
-      "description": "In-person hackathon listed on Devfolio, themed around FinTech, AI, HealthTech. 861 students have registered. Registration closes 2027-01-10.",
+      "description": "In-person hackathon listed on Devfolio, themed around FinTech, AI, HealthTech. 863 students have registered. Registration closes 2027-01-10.",
       "mode": "OFFLINE",
       "location": "India",
       "startDate": "2027-02-04",
@@ -1836,13 +1835,13 @@
       ],
       "skills": [],
       "sourceName": "Devfolio",
-      "verifiedAt": "2026-12-25T13:36:03.398Z"
+      "verifiedAt": "2026-12-25T22:48:27.090Z"
     },
     {
       "id": "df-7dbe2cf6af89408895023a0379400089",
       "title": "PeakHacks 2027",
       "organizer": "Devfolio community",
-      "description": "In-person hackathon listed on Devfolio. 140 students have registered. Registration closes 2027-01-10.",
+      "description": "In-person hackathon listed on Devfolio. 155 students have registered. Registration closes 2027-01-10.",
       "mode": "OFFLINE",
       "location": "India",
       "startDate": "2027-01-16",
@@ -1857,33 +1856,7 @@
       ],
       "skills": [],
       "sourceName": "Devfolio",
-      "verifiedAt": "2026-12-25T13:36:03.695Z"
-    },
-    {
-      "id": "dp-32343",
-      "title": "AI in Finance: Investing & Financial Decisions",
-      "organizer": "Open Health AI Collective",
-      "description": "Open hackathon on Devpost focused on Beginner Friendly, Fintech, Machine Learning/AI. Submissions close in 17 days left.",
-      "mode": "ONLINE",
-      "location": "Online",
-      "startDate": null,
-      "endDate": "2027-01-11",
-      "registrationDeadline": "2027-01-11",
-      "prizePool": "$ 0",
-      "registrationUrl": "https://ai-in-finance-investing.devpost.com/",
-      "isLive": true,
-      "tags": [
-        "Beginner Friendly",
-        "Fintech",
-        "Machine Learning/AI",
-        "Hackathon",
-        "Online"
-      ],
-      "skills": [
-        "Machine Learning"
-      ],
-      "sourceName": "Devpost",
-      "verifiedAt": null
+      "verifiedAt": "2026-12-25T22:48:27.091Z"
     },
     {
       "id": "dp-32026",
@@ -1963,12 +1936,12 @@
       "id": "dp-32296",
       "title": "12 days of AI",
       "organizer": "Westwood AI Club",
-      "description": "Open hackathon on Devpost focused on Beginner Friendly, Machine Learning/AI, Open Ended. Submissions close in 20 days left.",
+      "description": "Open hackathon on Devpost focused on Beginner Friendly, Machine Learning/AI, Open Ended. Submissions close in 19 days left.",
       "mode": "ONLINE",
       "location": "Online",
       "startDate": null,
-      "endDate": "2027-01-14",
-      "registrationDeadline": "2027-01-14",
+      "endDate": "2027-01-13",
+      "registrationDeadline": "2027-01-13",
       "prizePool": "$ 0",
       "registrationUrl": "https://12-days-of-ai.devpost.com/",
       "isLive": true,
@@ -2042,7 +2015,7 @@
       "id": "df-2ffe46ed620f46e88380ade076a25d9e",
       "title": "Convergence-1.0",
       "organizer": "Devfolio community",
-      "description": "In-person hackathon listed on Devfolio. 1,095 students have registered. Registration closes 2027-01-15.",
+      "description": "In-person hackathon listed on Devfolio. 1,142 students have registered. Registration closes 2027-01-15.",
       "mode": "OFFLINE",
       "location": "India",
       "startDate": "2027-02-05",
@@ -2057,13 +2030,13 @@
       ],
       "skills": [],
       "sourceName": "Devfolio",
-      "verifiedAt": "2026-12-25T13:36:02.784Z"
+      "verifiedAt": "2026-12-25T22:48:26.227Z"
     },
     {
       "id": "df-dbea472849f54f6dba58d9495e94e8be",
       "title": "DevNexus Vidisha",
       "organizer": "Devfolio community",
-      "description": "In-person hackathon listed on Devfolio. 15 students have registered. Registration closes 2027-01-15.",
+      "description": "In-person hackathon listed on Devfolio. 16 students have registered. Registration closes 2027-01-15.",
       "mode": "OFFLINE",
       "location": "India",
       "startDate": "2027-01-24",
@@ -2078,13 +2051,13 @@
       ],
       "skills": [],
       "sourceName": "Devfolio",
-      "verifiedAt": "2026-12-25T13:36:03.936Z"
+      "verifiedAt": "2026-12-25T22:48:27.352Z"
     },
     {
       "id": "df-95bf7c6d28f04200b4891984b304bb1a",
       "title": "doubleSlash 5.0",
       "organizer": "Devfolio community",
-      "description": "In-person hackathon listed on Devfolio. 366 students have registered. Registration closes 2027-01-15.",
+      "description": "In-person hackathon listed on Devfolio. 368 students have registered. Registration closes 2027-01-15.",
       "mode": "OFFLINE",
       "location": "India",
       "startDate": "2027-02-27",
@@ -2099,13 +2072,13 @@
       ],
       "skills": [],
       "sourceName": "Devfolio",
-      "verifiedAt": "2026-12-25T13:36:03.204Z"
+      "verifiedAt": "2026-12-25T22:48:26.585Z"
     },
     {
       "id": "df-7b8df803f0b1430db71fdfad48ee96d7",
       "title": "Electrothon 9.0",
       "organizer": "Devfolio community",
-      "description": "In-person hackathon listed on Devfolio. 77 students have registered. Registration closes 2027-01-15.",
+      "description": "In-person hackathon listed on Devfolio. 79 students have registered. Registration closes 2027-01-15.",
       "mode": "OFFLINE",
       "location": "India",
       "startDate": "2027-03-05",
@@ -2120,13 +2093,13 @@
       ],
       "skills": [],
       "sourceName": "Devfolio",
-      "verifiedAt": "2026-12-25T13:36:02.686Z"
+      "verifiedAt": "2026-12-25T22:48:26.259Z"
     },
     {
       "id": "df-33792c942aea4a4eac92e3cbdcba6c5b",
       "title": "Minefesto 2K27",
       "organizer": "Devfolio community",
-      "description": "In-person hackathon listed on Devfolio, themed around Blockchain, AI. 600 students have registered. Registration closes 2027-01-15.",
+      "description": "In-person hackathon listed on Devfolio, themed around Blockchain, AI. 607 students have registered. Registration closes 2027-01-15.",
       "mode": "OFFLINE",
       "location": "India",
       "startDate": "2027-02-13",
@@ -2145,7 +2118,7 @@
         "Blockchain"
       ],
       "sourceName": "Devfolio",
-      "verifiedAt": "2026-12-25T13:36:03.339Z"
+      "verifiedAt": "2026-12-25T22:48:26.888Z"
     },
     {
       "id": "dp-32103",
