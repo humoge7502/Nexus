@@ -1,16 +1,16 @@
 {
   "version": 2,
-  "generatedAt": "2026-12-27T22:09:23.910Z",
-  "durationMs": 40609,
+  "generatedAt": "2026-12-28T06:09:49.412Z",
+  "durationMs": 35618,
   "counts": {
     "internships": 35,
-    "hackathons": 52,
+    "hackathons": 56,
     "verifiedInternships": 40,
-    "verifiedHackathons": 15
+    "verifiedHackathons": 19
   },
   "verification": {
     "enabled": true,
-    "deadLinksDropped": 7
+    "deadLinksDropped": 4
   },
   "sources": [
     {
