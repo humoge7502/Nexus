@@ -1,16 +1,16 @@
 {
   "version": 2,
-  "generatedAt": "2026-12-29T01:48:23.355Z",
-  "durationMs": 38083,
+  "generatedAt": "2026-12-29T14:55:51.108Z",
+  "durationMs": 47190,
   "counts": {
-    "internships": 32,
-    "hackathons": 54,
-    "verifiedInternships": 37,
-    "verifiedHackathons": 18
+    "internships": 25,
+    "hackathons": 53,
+    "verifiedInternships": 30,
+    "verifiedHackathons": 19
   },
   "verification": {
     "enabled": true,
-    "deadLinksDropped": 4
+    "deadLinksDropped": 3
   },
   "sources": [
     {
@@ -207,8 +207,8 @@
     },
     {
       "name": "Palantir",
-      "ok": true,
-      "status": 200,
+      "ok": false,
+      "status": 0,
       "count": 0
     },
     {
@@ -221,13 +221,13 @@
       "name": "Unstop",
       "ok": true,
       "status": 200,
-      "count": 16
+      "count": 8
     },
     {
       "name": "Devpost",
       "ok": true,
       "status": 200,
-      "count": 36
+      "count": 34
     },
     {
       "name": "Devfolio",
