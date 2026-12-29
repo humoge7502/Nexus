@@ -1,11 +1,11 @@
 {
   "version": 2,
-  "generatedAt": "2026-12-29T14:55:51.108Z",
-  "durationMs": 47190,
+  "generatedAt": "2026-12-29T23:30:13.314Z",
+  "durationMs": 33636,
   "counts": {
-    "internships": 25,
+    "internships": 26,
     "hackathons": 53,
-    "verifiedInternships": 30,
+    "verifiedInternships": 31,
     "verifiedHackathons": 19
   },
   "verification": {
@@ -207,8 +207,8 @@
     },
     {
       "name": "Palantir",
-      "ok": false,
-      "status": 0,
+      "ok": true,
+      "status": 200,
       "count": 0
     },
     {
@@ -221,7 +221,7 @@
       "name": "Unstop",
       "ok": true,
       "status": 200,
-      "count": 8
+      "count": 9
     },
     {
       "name": "Devpost",
