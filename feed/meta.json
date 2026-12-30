@@ -1,7 +1,7 @@
 {
   "version": 2,
-  "generatedAt": "2026-12-30T14:09:30.675Z",
-  "durationMs": 45098,
+  "generatedAt": "2026-12-30T23:32:41.427Z",
+  "durationMs": 34032,
   "counts": {
     "internships": 26,
     "hackathons": 53,
@@ -189,8 +189,8 @@
     },
     {
       "name": "Meesho",
-      "ok": false,
-      "status": 0,
+      "ok": true,
+      "status": 200,
       "count": 0
     },
     {
