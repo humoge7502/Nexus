@@ -4,6 +4,23 @@ Everything buildable/configurable has been done and verified. What follows is th
 exact remaining path to the Play Store. Steps 1–4 are account/payment actions that
 require the account owner's money and identity; no tooling can substitute for them.
 
+## Play Store–independent distribution (LIVE since 2026-11-08)
+
+Users can install and fully use Sagitta **without the Play Store**:
+
+- Release page: <https://github.com/humoge7502/Nexus/releases/tag/v1.0.0>
+- Always-latest APK: <https://github.com/humoge7502/Nexus/releases/latest/download/app-release.apk>
+- User-facing download + install page (GitHub Pages):
+  <https://humoge7502.github.io/Nexus/download.html>
+- The release APK is the same build as the store AAB (upload-key signed,
+  `AI_PROXY_URL` baked in, AI backend live). To publish an update: bump
+  `versionCode`/`versionName`, rebuild, `gh release create vX.Y.Z …app-release.apk`
+  — the "latest" URL then serves the new build automatically.
+- Play-migration note: Play will re-sign releases with its App Signing key, so
+  existing sideload users will uninstall/reinstall once when switching to the
+  store build. Say so on the first store release notes.
+
+
 ## Done (no action needed)
 
 - Signed release AAB: `app/build/outputs/bundle/release/app-release.aab`,
@@ -56,21 +73,34 @@ require the account owner's money and identity; no tooling can substitute for th
 2. Keys → Create Key → copy it.
 3. Keep it handy for Step 3. **Never commit it.**
 
-## Step 2 — Firebase Blaze plan (payment method required)
+## Step 2 — Firebase Blaze plan (payment method required — now optional for launch)
 
-1. <https://console.firebase.google.com/project/nexus-app-6acc7/usage/details>
-2. Upgrade to Blaze (Spark → Blaze). A payment method on the account is required.
-3. Blaze itself charges only for usage beyond the free tier; the app's AI quota
-   (10 answers/day on the free tier, `AIRateLimiter.FREE_DAILY_LIMIT`) keeps costs
-   near zero at launch.
+Blaze is only needed for the Firebase Cloud Functions path and its stronger
+per-user Firestore quota (40 req/day + `ai_proxy_logs`). **The AI coach no
+longer requires it**: Step 3-alt below deploys the same AI contracts to a free
+Cloudflare Worker. Blaze remains the upgrade path for server-side quota and
+Firestore triggers; the payment method can only be added by the account owner.
 
-## Step 3 — Deploy the AI backend (can be run for you after Step 2)
+## Step 3 — Deploy the AI backend — ✅ DONE (2026-11-08, Blaze-free)
+
+**Deployed via Step 3-alt:** `https://sagitta-ai.sagitta-ai.workers.dev` (Worker
+`sagitta-ai`, account `afcc1045782254ec751ae5e68bc69be8`, subdomain `sagitta-ai`,
+secrets `OPENROUTER_API_KEY` + `FIREBASE_PROJECT_ID` set, email-verified account).
+E2E-verified: Firebase ID-token auth, `/proxyAI` real answers, `/streamAI` SSE
+passthrough, okhttp User-Agent accepted. `AI_PROXY_URL` is set in local.properties
+and baked into the release AAB. Smoke-test account: `sagitta-smoke-test@nexusapp.in`
+(password in the Cloudflare account file on this machine).
+
+**Firebase path (needs Blaze, kept as the upgrade path):**
 
 ```bash
 cd backend
 firebase functions:secrets:set OPENROUTER_API_KEY   # paste the Step-1 key
 firebase deploy --only functions
 ```
+
+Note: the OpenRouter secret was never actually set — Secret Manager access itself
+requires Blaze, so `functions:secrets:set` can only run after Step 2.
 
 ## Step 4 — Play Console (USD 25 + identity verification)
 
@@ -87,6 +117,22 @@ firebase deploy --only functions
    is rejected after review.
 5. Content rating questionnaire, target audience (13+), release to production.
 
+## API-key restriction fingerprints (S-02, during internal testing — not day one)
+
+Compute done 2026-11-08 from `nexus-upload-key.jks` (alias `nexus-upload`):
+
+- **SHA-1:** `23:34:64:3A:BA:66:D0:20:13:C7:FD:00:D8:C3:56:FB:84:37:42:58`
+- **SHA-256:** `02:A7:C3:69:5F:1F:77:45:13:6B:69:95:59:9A:B4:48:8E:3B:88:4C:4C:B8:C1:5D:FC:4B:71:83:68:6C:EA:B9`
+
+**Do not apply Android restrictions on the Firebase API key before the first Play
+upload.** Play re-signs releases with the App Signing key, so a restriction list
+that omits that certificate breaks auth on store builds. Sequence: upload the
+AAB → copy the App Signing certificate SHA-1/SHA-256 from Play Console →
+Setup → App restrictions with the package `com.nexus.app` plus **all three**
+fingerprints (App Signing, this upload key, the debug key from
+`~/.android/debug.keystore`). Restricting early is the one move here that can
+take a working app offline.
+
 ## Play Data Safety — what to enter
 
 Derived from `docs/privacy-policy.html` and the code that actually runs. If a line
@@ -102,7 +148,7 @@ here stops matching the code, fix the code or this section, not the form.
 | Photos / audio / video, location, contacts, device identifiers | No | nothing collects these |
 | Is data encrypted in transit? | Yes | TLS to Firebase and to `SAGITTA_FEED_URL` |
 | Can users request data deletion? | Yes | in-app account deletion clears Firestore rows and local stores |
-| Is data shared with third parties? | Yes, for two purposes only | (1) AI prompts relayed through our own Cloud Function to a model provider under a no-training agreement; (2) Firebase Analytics events to Google |
+| Is data shared with third parties? | Yes, for two purposes only | (1) AI prompts relayed through our own backend (Cloudflare Worker or Firebase Function) to a model provider — free-tier providers may retain prompts, exactly as the published policy and in-app disclosure state; (2) Firebase Analytics events to Google |
 | Advertisements | None | no ad SDK in the dependency graph |
 | Other third-party sharing or selling | No | no analytics/attribution SDKs beyond Firebase |
 | Is this app for children? | No — target audience 13+ | Play target-audience declaration |
@@ -115,8 +161,8 @@ the privacy policy URL above is the one Play reviewers will open.
 The first screen a student sees (`AuthPrivacyNotice` in `feature/auth`) states, above
 the buttons that collect anything, that saved listings, applications and progress stay
 on the device, that signing in backs them up to the student's own account, that AI
-questions are relayed to a provider that is not allowed to train on them, and that app
-usage is logged; directly under it is the "By continuing, you agree to our / Privacy
+questions are relayed through our own server to a model provider that may retain
+free-tier prompts, and that app usage is logged; directly under it is the "By continuing, you agree to our / Privacy
 Policy" link to the URL above. The acknowledgement is the continue action itself —
 there is no separate checkbox. That is normally accepted, but if a Play reviewer asks
 for an explicit tick, add one rather than arguing the form.

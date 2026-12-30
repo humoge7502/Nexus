@@ -24,6 +24,7 @@ import androidx.compose.material.icons.filled.WifiOff
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
@@ -40,12 +41,19 @@ import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.nexus.designsystem.component.InstrumentGauge
 import com.nexus.domain.model.UserStats
+import com.nexus.domain.model.VerificationPolicy
+import com.nexus.domain.model.VerificationState
 import kotlin.math.roundToInt
 import com.nexus.designsystem.component.NexusIconButton
+import com.nexus.designsystem.component.NexusPullToRefresh
 import com.nexus.designsystem.component.CareerIntelligenceOrbit
 import com.nexus.designsystem.component.OrbitDimension
 import com.nexus.designsystem.component.SectionHeader
 import com.nexus.designsystem.component.SignalField
+import com.nexus.designsystem.component.feedback.EditorialStatusBand
+import com.nexus.designsystem.component.feedback.StatusTone
+import com.nexus.designsystem.component.intelligence.CareerActionCard
+import com.nexus.designsystem.util.minimumTouchTarget
 import com.nexus.designsystem.component.SweepReadout
 import com.nexus.designsystem.component.TelemetryItem
 import com.nexus.designsystem.component.TelemetryStrip
@@ -77,131 +85,207 @@ fun HomeScreen(
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
 
-    Box(modifier = Modifier.fillMaxSize()) {
+    NexusPullToRefresh(
+        isRefreshing = uiState.isOpportunitiesLoading,
+        onRefresh = viewModel::retryOpportunities,
+        modifier = Modifier.fillMaxSize(),
+    ) {
         SignalField(modifier = Modifier.fillMaxSize())
+        HomeFeed(
+            uiState = uiState,
+            onInternshipClick = onInternshipClick,
+            onViewAllInternships = onViewAllInternships,
+            onNavigateToApplications = onNavigateToApplications,
+            onNavigateToProductivity = onNavigateToProductivity,
+            onNavigateToNotifications = onNavigateToNotifications,
+            onOpenCommandPalette = onOpenCommandPalette,
+            onRetryOpportunities = viewModel::retryOpportunities,
+        )
+    }
+}
 
-        LazyColumn(
-            modifier = Modifier
-                .fillMaxSize()
-                .padding(top = 16.dp),
-            contentPadding = PaddingValues(bottom = 24.dp),
-            verticalArrangement = Arrangement.spacedBy(20.dp)
-        ) {
-            item {
-                GreetingSection(
-                    userName = uiState.userName,
-                    streakDays = uiState.streakDays,
-                    onNavigateToNotifications = onNavigateToNotifications,
-                    onOpenCommandPalette = onOpenCommandPalette,
+@Composable
+private fun HomeFeed(
+    uiState: HomeUiState,
+    onInternshipClick: (String) -> Unit,
+    onViewAllInternships: () -> Unit,
+    onNavigateToApplications: () -> Unit,
+    onNavigateToProductivity: () -> Unit,
+    onNavigateToNotifications: () -> Unit,
+    onOpenCommandPalette: () -> Unit,
+    onRetryOpportunities: () -> Unit,
+) {
+    LazyColumn(
+        modifier = Modifier
+            .fillMaxSize()
+            .padding(top = 16.dp),
+        contentPadding = PaddingValues(bottom = 24.dp),
+        verticalArrangement = Arrangement.spacedBy(20.dp)
+    ) {
+        item {
+            GreetingSection(
+                userName = uiState.userName,
+                streakDays = uiState.streakDays,
+                careerNextStep = uiState.careerNextStep,
+                onNavigateToNotifications = onNavigateToNotifications,
+                onOpenCommandPalette = onOpenCommandPalette,
+                modifier = Modifier.padding(horizontal = 24.dp)
+            )
+        }
+
+        item {
+            RevealOnLoad(delayMillis = 40) {
+                CareerReadinessCard(
+                    score = uiState.stats.careerReadinessScore,
+                    caption = uiState.careerNextStep,
+                    metric = uiState.careerNextStepMetric,
+                    onViewDetails = onNavigateToProductivity,
                     modifier = Modifier.padding(horizontal = 24.dp)
                 )
             }
+        }
 
-            item {
-                RevealOnLoad(delayMillis = 40) {
-                    CareerReadinessCard(
-                        score = uiState.stats.careerReadinessScore,
-                        caption = uiState.careerNextStep,
-                        metric = uiState.careerNextStepMetric,
-                        modifier = Modifier.padding(horizontal = 24.dp)
-                    )
-                }
+        item {
+            RevealOnLoad(delayMillis = 110) {
+                HomeTelemetry(
+                    applications = uiState.stats.totalApplications,
+                    certs = uiState.stats.completedCerts,
+                    streak = uiState.stats.currentStreak,
+                    interviews = uiState.stats.interviewsScheduled,
+                )
             }
+        }
 
-            item {
-                RevealOnLoad(delayMillis = 110) {
-                    HomeTelemetry(
-                        applications = uiState.stats.totalApplications,
-                        certs = uiState.stats.completedCerts,
-                        streak = uiState.stats.currentStreak,
-                        interviews = uiState.stats.interviewsScheduled,
-                    )
-                }
+        item {
+            RevealOnLoad(delayMillis = 150) {
+                CareerOrbitSection(
+                    stats = uiState.stats,
+                    modifier = Modifier.padding(horizontal = 24.dp),
+                )
             }
+        }
 
-            item {
-                RevealOnLoad(delayMillis = 150) {
-                    CareerOrbitSection(
-                        stats = uiState.stats,
-                        modifier = Modifier.padding(horizontal = 24.dp),
-                    )
-                }
-            }
-
+        if (uiState.weeklyActions.isNotEmpty()) {
             item {
                 SectionHeader(
-                    title = stringResource(R.string.home_today_s_opportunities),
+                    title = stringResource(R.string.home_movable_this_week),
                     index = "01",
-                    actionText = stringResource(R.string.home_view_all),
-                    onAction = onViewAllInternships,
                     modifier = Modifier.padding(horizontal = 24.dp)
                 )
             }
-
             item {
-                RevealOnLoad(delayMillis = 180) {
-                    when {
-                        uiState.todayOpportunities.isNotEmpty() -> LazyRow(
-                        horizontalArrangement = Arrangement.spacedBy(16.dp),
-                        contentPadding = PaddingValues(horizontal = 24.dp)
+                RevealOnLoad(delayMillis = 130) {
+                    Column(
+                        verticalArrangement = Arrangement.spacedBy(NexusSpacing.sm),
+                        modifier = Modifier.padding(horizontal = 24.dp),
                     ) {
-                        items(uiState.todayOpportunities) { internship ->
-                            OpportunityCard(
-                                internship = internship,
-                                onClick = { onInternshipClick(internship.id) }
+                        for (action in uiState.weeklyActions) {
+                            CareerActionCard(
+                                title = action.title,
+                                detail = action.description,
+                                actionLabel = stringResource(R.string.home_open_plan),
+                                onAct = onNavigateToProductivity,
+                                isUrgent = action.impact == "HIGH",
+                                cost = action.metric.takeIf { it.isNotBlank() },
                             )
                         }
                     }
+                }
+            }
+        }
 
-                    uiState.isOpportunitiesLoading -> OpportunitySkeletonRow()
+        item {
+            SectionHeader(
+                title = stringResource(R.string.home_today_s_opportunities),
+                index = "02",
+                actionText = stringResource(R.string.home_view_all),
+                onAction = onViewAllInternships,
+                modifier = Modifier.padding(horizontal = 24.dp)
+            )
+        }
 
-                    uiState.opportunitiesError != null -> OpportunityInlineState(
-                        icon = Icons.Default.WifiOff,
-                        title = stringResource(R.string.home_opportunities_offline),
-                        message = uiState.opportunitiesError.orEmpty(),
-                        actionLabel = stringResource(R.string.home_try_again),
-                        onAction = viewModel::retryOpportunities,
-                        modifier = Modifier.padding(horizontal = 24.dp)
+        item {
+            RevealOnLoad(delayMillis = 180) {
+                val freshest = uiState.todayOpportunities
+                    .mapNotNull { it.verifiedAt }
+                    .maxOrNull()
+                val verification = VerificationPolicy.stateOf(freshest, java.time.Instant.now())
+                // The band only speaks when the day's listings carry an aging
+                // source check — fresh verified links render no furniture.
+                // Stale and expired mirror the Explore catalog band: one
+                // vocabulary, spoken the same way on every surface.
+                when (verification) {
+                    VerificationState.STALE -> SourceCheckBand(
+                        detail = "Links last confirmed ${freshest?.toString()?.take(10)}.",
+                        tone = StatusTone.Neutral,
                     )
-
-                    else -> OpportunityInlineState(
-                        icon = Icons.Default.Search,
-                        title = stringResource(R.string.home_no_opportunities_yet),
-                        message = stringResource(R.string.home_no_opportunities_message),
-                        actionLabel = stringResource(R.string.home_browse_all),
-                        onAction = onViewAllInternships,
-                        modifier = Modifier.padding(horizontal = 24.dp)
+                    VerificationState.EXPIRED -> SourceCheckBand(
+                        detail = "Links last confirmed ${freshest?.toString()?.take(10)}. Deadlines may have moved.",
+                        tone = StatusTone.Fault,
                     )
+                    else -> {}
+                }
+                when {
+                    uiState.todayOpportunities.isNotEmpty() -> LazyRow(
+                    horizontalArrangement = Arrangement.spacedBy(16.dp),
+                    contentPadding = PaddingValues(horizontal = 24.dp)
+                ) {
+                    items(uiState.todayOpportunities) { internship ->
+                        OpportunityCard(
+                            internship = internship,
+                            onClick = { onInternshipClick(internship.id) }
+                        )
                     }
                 }
+
+                uiState.isOpportunitiesLoading -> OpportunitySkeletonRow()
+
+                uiState.opportunitiesError != null -> OpportunityInlineState(
+                    icon = Icons.Default.WifiOff,
+                    title = stringResource(R.string.home_opportunities_offline),
+                    message = uiState.opportunitiesError.orEmpty(),
+                    actionLabel = stringResource(R.string.home_try_again),
+                    onAction = onRetryOpportunities,
+                    modifier = Modifier.padding(horizontal = 24.dp)
+                )
+
+                else -> OpportunityInlineState(
+                    icon = Icons.Default.Search,
+                    title = stringResource(R.string.home_no_opportunities_yet),
+                    message = stringResource(R.string.home_no_opportunities_message),
+                    actionLabel = stringResource(R.string.home_browse_all),
+                    onAction = onViewAllInternships,
+                    modifier = Modifier.padding(horizontal = 24.dp)
+                )
+                }
+            }
+        }
+
+        if (uiState.activeApplications.isNotEmpty()) {
+            item {
+                SectionHeader(
+                    title = stringResource(R.string.home_your_applications),
+                    index = "03",
+                    actionText = stringResource(R.string.home_track),
+                    onAction = onNavigateToApplications,
+                    modifier = Modifier.padding(horizontal = 24.dp)
+                )
             }
 
-            if (uiState.activeApplications.isNotEmpty()) {
-                item {
-                    SectionHeader(
-                        title = stringResource(R.string.home_your_applications),
-                        index = "02",
-                        actionText = stringResource(R.string.home_track),
-                        onAction = onNavigateToApplications,
-                        modifier = Modifier.padding(horizontal = 24.dp)
-                    )
-                }
-
-                items(uiState.activeApplications, key = { "application_${it.id}" }) { application ->
-                    ApplicationSummaryCard(
-                        application = application,
-                        modifier = nexusItemPlacement().padding(horizontal = 24.dp),
-                    )
-                }
+            items(uiState.activeApplications, key = { "application_${it.id}" }) { application ->
+                ApplicationSummaryCard(
+                    application = application,
+                    modifier = nexusItemPlacement().padding(horizontal = 24.dp),
+                )
             }
+        }
 
-            uiState.dailyQuote?.let { quote ->
-                item {
-                    MotivationalQuoteCard(
-                        quote = quote,
-                        modifier = Modifier.padding(horizontal = 24.dp)
-                    )
-                }
+        uiState.dailyQuote?.let { quote ->
+            item {
+                MotivationalQuoteCard(
+                    quote = quote,
+                    modifier = Modifier.padding(horizontal = 24.dp)
+                )
             }
         }
     }
@@ -244,6 +328,7 @@ private fun HomeTelemetry(
 private fun GreetingSection(
     userName: String,
     streakDays: Int,
+    careerNextStep: String,
     onNavigateToNotifications: () -> Unit,
     onOpenCommandPalette: () -> Unit = {},
     modifier: Modifier = Modifier,
@@ -300,6 +385,17 @@ private fun GreetingSection(
             fontWeight = FontWeight.SemiBold,
             color = MaterialTheme.colorScheme.onBackground
         )
+        if (careerNextStep.isNotBlank()) {
+            Spacer(modifier = Modifier.height(4.dp))
+            // The moodboard's milestone aside, in the product's own voice: the
+            // serif italic under the byline. Encouragement, never a metric —
+            // the number itself lives one plate down.
+            Text(
+                text = stringResource(R.string.home_milestone_voice),
+                style = NexusTypography.Voice,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+        }
         if (streakDays > 0) {
             Spacer(modifier = Modifier.height(8.dp))
             Row(verticalAlignment = Alignment.CenterVertically) {
@@ -376,6 +472,7 @@ private fun CareerReadinessCard(
     score: Float,
     caption: String,
     metric: String,
+    onViewDetails: (() -> Unit)? = null,
     modifier: Modifier = Modifier,
 ) {
     val ext = MaterialTheme.nexus
@@ -385,6 +482,7 @@ private fun CareerReadinessCard(
     // it does not re-animate the already-animated value.
     var arcFraction by remember { mutableFloatStateOf(0f) }
     val readinessCaption = stringResource(R.string.home_readiness_caption)
+    val readinessLabel = stringResource(R.string.text_career_readiness)
 
     // Readiness sits on paper, not on a field of its own colour. A saturated
     // plate makes the loudest object on the screen the *background* of a
@@ -428,6 +526,10 @@ private fun CareerReadinessCard(
                 progress = arcFraction,
                 modifier = Modifier.size(112.dp),
                 animateProgress = false,
+                // The dial is this plate's semantic anchor. Without a
+                // description TalkBack skips it entirely and the readiness
+                // reading is never announced.
+                contentDescription = "$readinessLabel ${(score * 100f).roundToInt()} of 100",
             )
         }
 
@@ -465,5 +567,38 @@ private fun CareerReadinessCard(
                 )
             }
         }
+        if (onViewDetails != null) {
+            Spacer(modifier = Modifier.height(10.dp))
+            // The moodboard's View Details affordance: the tertiary voice
+            // (m3 TextButton) carrying the reader to the full readiness
+            // ledger, where the score decomposes into its inputs.
+            TextButton(
+                onClick = onViewDetails,
+                modifier = Modifier.minimumTouchTarget(),
+            ) {
+                Text(
+                    text = stringResource(R.string.home_view_details).uppercase(Locale.ROOT),
+                    style = NexusTypography.DataLabel,
+                    color = ext.signal,
+                )
+                Spacer(modifier = Modifier.width(6.dp))
+                Text(
+                    text = "→",
+                    style = NexusTypography.DataLabel,
+                    color = ext.signal,
+                )
+            }
+        }
     }
+}
+
+/** The day's source-check band: one vocabulary with the Explore catalog band. */
+@Composable
+private fun SourceCheckBand(detail: String, tone: StatusTone) {
+    EditorialStatusBand(
+        label = "SOURCE CHECK",
+        detail = detail,
+        tone = tone,
+        modifier = Modifier.padding(horizontal = 24.dp, vertical = 4.dp),
+    )
 }

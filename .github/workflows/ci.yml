@@ -278,18 +278,23 @@ jobs:
           profile: pixel_6
           disable-animations: true
           emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
-          script: |
-            ./gradlew \
-              :core:database:connectedDebugAndroidTest \
-              :core:datastore:connectedDebugAndroidTest \
-              :feature:careermirror:connectedDebugAndroidTest \
-              :feature:cohortintelligence:connectedDebugAndroidTest \
-              :feature:community:connectedDebugAndroidTest \
-              :feature:interviewlog:connectedDebugAndroidTest \
-              :feature:placementforecast:connectedDebugAndroidTest \
-              :feature:tribe:connectedDebugAndroidTest \
-              :app:connectedDebugAndroidTest \
-              --no-daemon --max-workers=1
+          # Folded scalar -> one logical line. Do NOT use backslash
+          # continuations here: android-emulator-runner re-wraps the
+          # script through another shell layer, which escapes the
+          # backslashes and Gradle receives a literal '\' task
+          # ("Task '\' not found") before any test runs.
+          script: >
+            ./gradlew
+            :core:database:connectedDebugAndroidTest
+            :core:datastore:connectedDebugAndroidTest
+            :feature:careermirror:connectedDebugAndroidTest
+            :feature:cohortintelligence:connectedDebugAndroidTest
+            :feature:community:connectedDebugAndroidTest
+            :feature:interviewlog:connectedDebugAndroidTest
+            :feature:placementforecast:connectedDebugAndroidTest
+            :feature:tribe:connectedDebugAndroidTest
+            :app:connectedDebugAndroidTest
+            --no-daemon --max-workers=1
       - name: Upload instrumentation reports
         if: always()
         uses: actions/upload-artifact@v4
