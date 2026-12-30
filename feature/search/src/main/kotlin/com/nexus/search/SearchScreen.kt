@@ -24,6 +24,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -31,19 +32,29 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.nexus.designsystem.component.EmptyState
 import com.nexus.designsystem.component.NexusIconButton
 import com.nexus.designsystem.component.NexusTextField
 import com.nexus.designsystem.component.NexusTopBar
 import com.nexus.designsystem.component.SignalChoice
+import com.nexus.designsystem.component.feedback.EditorialErrorState
+import com.nexus.designsystem.component.feedback.EditorialSkeletonList
 import com.nexus.domain.model.SearchMode
 
 @Composable
 fun SearchScreen(
     onBack: () -> Unit,
     onResultClick: (String) -> Unit,
+    initialQuery: String = "",
     viewModel: SearchViewModel = hiltViewModel(),
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
+
+    // A hand-off from the command palette arrives with its query attached;
+    // seeding once means the user's typed words are not thrown away.
+    LaunchedEffect(initialQuery) {
+        if (initialQuery.isNotBlank()) viewModel.updateQuery(initialQuery.trim())
+    }
 
     Scaffold(
         topBar = {
@@ -117,30 +128,39 @@ fun SearchScreen(
                 }
             }
 
-            if (uiState.isSearching) {
-                Text(text = stringResource(R.string.text_searching),
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    modifier = Modifier.padding(16.dp)
+            when {
+                uiState.isSearching -> EditorialSkeletonList(
+                    count = 3,
+                    loadingLabel = stringResource(R.string.search_loading_results),
                 )
-            }
 
-            if (!uiState.isSearching && uiState.query.isNotEmpty() && uiState.results.isEmpty()) {
-                Text(text = stringResource(R.string.text_no_results_found),
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    modifier = Modifier.padding(16.dp)
+                uiState.error != null -> EditorialErrorState(
+                    headline = stringResource(R.string.search_unable_to_search),
+                    reason = stringResource(R.string.search_error_reason),
+                    actionLabel = stringResource(R.string.search_try_again),
+                    onAction = viewModel::retrySearch,
+                    secondaryHint = uiState.error?.takeIf { it.isNotBlank() },
                 )
-            }
 
-            LazyColumn(
-                verticalArrangement = Arrangement.spacedBy(8.dp)
-            ) {
-                items(uiState.results) { result ->
-                    SearchResultItem(
-                        result = result,
-                        onClick = { onResultClick(result.id) }
+                !uiState.isSearching && uiState.query.isNotEmpty() && uiState.results.isEmpty() ->
+                    EmptyState(
+                        title = stringResource(R.string.text_no_results_found),
+                        description = stringResource(R.string.search_no_results_hint),
+                        voice = stringResource(R.string.search_empty_voice),
+                        modifier = Modifier.padding(vertical = 24.dp),
                     )
+            }
+
+            if (uiState.results.isNotEmpty()) {
+                LazyColumn(
+                    verticalArrangement = Arrangement.spacedBy(8.dp)
+                ) {
+                    items(uiState.results) { result ->
+                        SearchResultItem(
+                            result = result,
+                            onClick = { onResultClick(result.id) }
+                        )
+                    }
                 }
             }
         }

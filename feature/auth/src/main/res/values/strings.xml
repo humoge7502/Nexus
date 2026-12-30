@@ -2,13 +2,12 @@
 <resources>
     <string name="app_tagline">Engineer Your Future.</string>
     <string name="auth_google">Continue with Google</string>
-    <string name="auth_github">Continue with GitHub</string>
     <string name="auth_email">Continue with Email</string>
     <string name="auth_privacy_prefix">By continuing, you agree to our </string>
     <string name="auth_terms">Terms of Service</string>
     <string name="auth_privacy">Privacy Policy</string>
     <string name="auth_privacy_conjunction"> and </string>
-    <string name="auth_data_disclosure">Saved listings, applications and progress stay on this device. Signing in backs them up to your account. AI questions are relayed to a provider that is not allowed to train on them, and app usage is logged.</string>
+    <string name="auth_data_disclosure">Saved listings, applications and progress stay on this device. Signing in backs them up to your account. AI questions are relayed through our own server to a model provider that may retain free-tier prompts, and app usage is logged.</string>
     <string name="auth_cancel">Cancel</string>
     <string name="auth_college_email">College email</string>
     <string name="auth_enter_a_valid_email_address">Enter a valid email address</string>
@@ -16,7 +15,7 @@
     <string name="auth_use_at_least_8_characters">Use at least 8 characters</string>
     <string name="text_engineer_your_future">Engineer Your Future</string>
     <string name="text_or">or</string>
-    <string name="text_skip_for_now">Skip for now</string>
+    <string name="text_skip_for_now">Continue without an account</string>
     <string name="text_your_ai_powered_career_co_pilot">Your AI-powered career co-pilot</string>
     <string name="auth_wordmark">SAGITTA</string>
     <string name="auth_eyebrow">Career instrument</string>
@@ -30,4 +29,9 @@
     <string name="auth_create_account">Create account</string>
     <string name="auth_show_password">Show password</string>
     <string name="auth_hide_password">Hide password</string>
+    <string name="auth_failure_label">Sign-in</string>
+    <string name="auth_failure_cancelled">Google sign-in was closed before it finished. Nothing was saved.</string>
+    <string name="auth_failure_unavailable">Google sign-in did not complete. Try it again, or continue with email.</string>
+    <string name="auth_failed_sign_in">Couldn\'t sign in</string>
+    <string name="auth_failed_sign_up">Couldn\'t create account</string>
 </resources>

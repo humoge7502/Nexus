@@ -16,8 +16,12 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.HelpOutline
 import androidx.compose.material.icons.filled.Bookmark
 import androidx.compose.material.icons.filled.BookmarkBorder
+import androidx.compose.material.icons.filled.Check
+import androidx.compose.material.icons.filled.Close
+import androidx.compose.material.icons.filled.HelpOutline
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -26,6 +30,8 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.semantics.Role
@@ -195,30 +201,38 @@ private fun SaveToggle(
     val scheme = MaterialTheme.colorScheme
     val haptic = LocalHapticFeedback.current
 
+    // The visual mark stays 36dp; the touch surface is the 48dp floor, so the
+    // bookmark is reachable without the card growing any visual weight.
     Box(
         modifier = modifier
-            .size(36.dp)
-            .clip(NexusShapes.xs)
-            .background(
-                if (isSaved) ext.signalContainer else scheme.surfaceContainerLow,
-            )
-            .border(
-                NexusSpacing.hairline,
-                if (isSaved) ext.signal.copy(alpha = 0.5f) else ext.hairlineStrong,
-                NexusShapes.xs,
-            )
+            .size(48.dp)
             .clickable(role = Role.Button) {
                 haptic.performHapticFeedback(HapticFeedbackType.LongPress)
                 onToggle()
             },
         contentAlignment = Alignment.Center,
     ) {
-        Icon(
-            imageVector = if (isSaved) Icons.Filled.Bookmark else Icons.Filled.BookmarkBorder,
-            contentDescription = if (isSaved) "Remove from saved" else "Save this listing",
-            tint = if (isSaved) ext.onSignalContainer else scheme.onSurfaceVariant,
-            modifier = Modifier.size(17.dp),
-        )
+        Box(
+            modifier = Modifier
+                .size(36.dp)
+                .clip(NexusShapes.xs)
+                .background(
+                    if (isSaved) ext.signalContainer else scheme.surfaceContainerLow,
+                )
+                .border(
+                    NexusSpacing.hairline,
+                    if (isSaved) ext.signal.copy(alpha = 0.5f) else ext.hairlineStrong,
+                    NexusShapes.xs,
+                ),
+            contentAlignment = Alignment.Center,
+        ) {
+            Icon(
+                imageVector = if (isSaved) Icons.Filled.Bookmark else Icons.Filled.BookmarkBorder,
+                contentDescription = if (isSaved) "Remove from saved" else "Save this listing",
+                tint = if (isSaved) ext.onSignalContainer else scheme.onSurfaceVariant,
+                modifier = Modifier.size(17.dp),
+            )
+        }
     }
 }
 
@@ -373,26 +387,34 @@ fun EligibilitySummary(
 @Composable
 private fun MarkFor(verdict: EligibilityVerdict) {
     val ext = MaterialTheme.nexus
-    val (color, glyph) = when (verdict) {
-        EligibilityVerdict.Met -> ext.positive to "✓"
-        EligibilityVerdict.NotMet -> ext.attention to "×"
-        EligibilityVerdict.Unknown ->
-            MaterialTheme.colorScheme.onSurfaceVariant to "?"
+    val mark = when (verdict) {
+        EligibilityVerdict.Met ->
+            Mark(ext.positive, Icons.Default.Check, "Requirement met")
+        EligibilityVerdict.NotMet ->
+            Mark(ext.attention, Icons.Default.Close, "Requirement not met")
+        EligibilityVerdict.Unknown -> Mark(
+            MaterialTheme.colorScheme.onSurfaceVariant,
+            Icons.AutoMirrored.Filled.HelpOutline,
+            "Not checkable from your profile",
+        )
     }
     Box(
         modifier = Modifier
             .size(16.dp)
             .clip(NexusShapes.tag)
-            .background(color.copy(alpha = 0.14f)),
+            .background(mark.color.copy(alpha = 0.14f)),
         contentAlignment = Alignment.Center,
     ) {
-        Text(
-            text = glyph,
-            style = NexusTypography.Telemetry,
-            color = color,
+        Icon(
+            imageVector = mark.icon,
+            contentDescription = mark.description,
+            tint = mark.color,
+            modifier = Modifier.size(11.dp),
         )
     }
 }
+
+private class Mark(val color: Color, val icon: ImageVector, val description: String)
 
 /**
  * A saved listing with its pipeline position attached.

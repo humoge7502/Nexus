@@ -1,23 +1,23 @@
 {
   "version": 2,
-  "generatedAt": "2026-11-03T14:04:34.935Z",
-  "durationMs": 24350,
+  "generatedAt": "2026-12-29T23:30:13.314Z",
+  "durationMs": 33636,
   "counts": {
-    "internships": 25,
+    "internships": 26,
     "hackathons": 53,
-    "verifiedInternships": 26,
-    "verifiedHackathons": 53
+    "verifiedInternships": 31,
+    "verifiedHackathons": 19
   },
   "verification": {
     "enabled": true,
-    "deadLinksDropped": 4
+    "deadLinksDropped": 3
   },
   "sources": [
     {
       "name": "Stripe",
       "ok": true,
       "status": 200,
-      "count": 2
+      "count": 0
     },
     {
       "name": "Databricks",
@@ -185,7 +185,7 @@
       "name": "Paytm",
       "ok": true,
       "status": 200,
-      "count": 6
+      "count": 9
     },
     {
       "name": "Meesho",
@@ -203,7 +203,7 @@
       "name": "Zeta",
       "ok": true,
       "status": 200,
-      "count": 0
+      "count": 1
     },
     {
       "name": "Palantir",
@@ -221,19 +221,19 @@
       "name": "Unstop",
       "ok": true,
       "status": 200,
-      "count": 8
+      "count": 9
     },
     {
       "name": "Devpost",
       "ok": true,
       "status": 200,
-      "count": 43
+      "count": 34
     },
     {
       "name": "Devfolio",
       "ok": true,
       "status": 200,
-      "count": 10
+      "count": 20
     },
     {
       "name": "Official programmes",

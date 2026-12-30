@@ -4,6 +4,7 @@ import androidx.compose.runtime.Immutable
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.nexus.analytics.AnalyticsTracker
+import com.nexus.data.usecase.LocalDataWiper
 import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.auth.FirebaseAuthRecentLoginRequiredException
 import com.google.firebase.firestore.FirebaseFirestore
@@ -27,6 +28,7 @@ class AccountDeletionViewModel @Inject constructor(
     private val firestore: FirebaseFirestore,
     private val firebaseStorage: FirebaseStorage,
     private val analyticsTracker: AnalyticsTracker,
+    private val localDataWiper: LocalDataWiper,
 ) : ViewModel() {
 
     private val _uiState = MutableStateFlow(AccountDeletionUiState())
@@ -37,16 +39,31 @@ class AccountDeletionViewModel @Inject constructor(
 
     fun confirmDeletion() {
         viewModelScope.launch {
-            _uiState.update { it.copy(isDeleting = true) }
+            _uiState.update { it.copy(isDeleting = true, error = null, requiresReauth = false) }
 
             try {
                 val userId = firebaseAuth.currentUser?.uid
-                    ?: throw IllegalStateException("Not authenticated")
+                    ?: run {
+                        // Students who never signed in hold no remote rows.
+                        // "Delete my data" still has something to delete, so
+                        // the flow wipes the device and reports done instead
+                        // of failing on an account that does not exist.
+                        localDataWiper.wipe()
+                        analyticsTracker.track("local_data_cleared")
+                        _effects.emit(AccountDeletionEffect.DeletionComplete)
+                        return@launch
+                    }
 
                 deleteFirestoreData(userId)
                 deleteStorageFiles(userId)
 
                 firebaseAuth.currentUser?.delete()?.await()
+
+                // The store page promises the deletion is real. The remote
+                // rows are gone at this point; the device-side record of the
+                // student is not, and leaving it behind would make the
+                // promise quietly false for anyone who reinstalls.
+                localDataWiper.wipe()
 
                 analyticsTracker.track("account_deleted")
                 _effects.emit(AccountDeletionEffect.DeletionComplete)
@@ -55,7 +72,12 @@ class AccountDeletionViewModel @Inject constructor(
                 Timber.e(e, "Account deletion failed")
 
                 if (e is FirebaseAuthRecentLoginRequiredException) {
-                    _effects.emit(AccountDeletionEffect.RequiresReAuthentication)
+                    // The button is still spinning when this arrives. Leaving
+                    // isDeleting set makes the screen look like the deletion is
+                    // still running after it has already been refused, and the
+                    // refusal is a state the screen must keep showing — not a
+                    // one-shot event that ejects the user from the flow.
+                    _uiState.update { it.copy(isDeleting = false, requiresReauth = true) }
                 } else {
                     _uiState.update { it.copy(
                         isDeleting = false,
@@ -115,9 +137,11 @@ class AccountDeletionViewModel @Inject constructor(
 data class AccountDeletionUiState(
     val isDeleting: Boolean = false,
     val error: String? = null,
+    /** Firebase refused the delete as too long since sign-in. The screen says so
+     *  instead of ejecting the user from the flow. */
+    val requiresReauth: Boolean = false,
 )
 
 sealed interface AccountDeletionEffect {
     data object DeletionComplete : AccountDeletionEffect
-    data object RequiresReAuthentication : AccountDeletionEffect
 }

@@ -32,6 +32,7 @@ import androidx.compose.material.icons.filled.Code
 import androidx.compose.material.icons.filled.DarkMode
 import androidx.compose.material.icons.filled.EmojiEvents
 import androidx.compose.material.icons.filled.Handshake
+import androidx.compose.material.icons.filled.Link
 import androidx.compose.material.icons.filled.LocalFireDepartment
 import androidx.compose.material.icons.filled.MilitaryTech
 import androidx.compose.material.icons.filled.RocketLaunch
@@ -76,17 +77,23 @@ import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.nexus.designsystem.component.AnimatedStatCard
+import com.nexus.designsystem.component.MomentumChart
 import com.nexus.designsystem.component.NexusCard
 import com.nexus.designsystem.component.NexusIconButton
 import com.nexus.designsystem.component.SectionHeader
 import com.nexus.designsystem.component.SignalField
+import com.nexus.designsystem.component.feedback.EditorialErrorState
+import com.nexus.designsystem.component.feedback.EditorialSkeletonCard
+import com.nexus.designsystem.component.feedback.EditorialSkeletonLine
 import com.nexus.designsystem.component.hairline
 import com.nexus.designsystem.component.instrumentGrid
 import com.nexus.designsystem.component.sheen
+import com.nexus.designsystem.component.shimmer
 import com.nexus.designsystem.effect.RevealOnLoad
 import com.nexus.designsystem.theme.NexusColors
 import com.nexus.designsystem.theme.NexusGradients
 import com.nexus.designsystem.theme.NexusShapes
+import com.nexus.designsystem.theme.NexusSpacing
 import com.nexus.designsystem.theme.NexusTypography
 import com.nexus.designsystem.theme.nexus
 import com.nexus.domain.model.Achievement
@@ -200,36 +207,103 @@ fun ProfileScreen(
                     .padding(horizontal = 24.dp),
             ) {
                 Spacer(modifier = Modifier.height(4.dp))
-                RevealOnLoad {
-                    ProfileIdentity(
+                when {
+                    uiState.isLoading -> ProfileSkeleton()
+
+                    uiState.error != null -> EditorialErrorState(
+                        headline = stringResource(R.string.profile_unable_to_load),
+                        reason = stringResource(R.string.profile_error_reason),
+                        actionLabel = stringResource(R.string.profile_try_again),
+                        onAction = viewModel::retry,
+                        secondaryHint = uiState.error?.takeIf { it.isNotBlank() },
+                    )
+
+                    else -> ProfileSections(
+                        uiState = uiState,
+                        ratedSkills = ratedSkills,
                         displayName = displayName,
                         avatarInitial = avatarInitial,
-                        uiState = uiState,
+                        viewModel = viewModel,
+                        onAchievements = onAchievements,
                     )
                 }
+
+                // The toolkit is navigation, not data — a failed profile read
+                // must not strand the user on a page with no way forward.
                 Spacer(modifier = Modifier.height(18.dp))
-                ProfileStats(uiState = uiState)
-
-                val declaredSkills by viewModel.declaredSkills.collectAsStateWithLifecycle()
-                val skillSuggestions by viewModel.skillSuggestions.collectAsStateWithLifecycle()
-
-                ProfileSkillsSection(
-                    ratedSkills = ratedSkills,
-                    allSkills = uiState.skills,
-                    declared = declaredSkills,
-                    suggestions = skillSuggestions,
-                    onSaveSkills = viewModel::saveSkills,
-                )
-
-                ProfileAchievementsSection(
-                    achievements = uiState.achievements,
-                    onAchievements = onAchievements,
-                )
-
                 ProfileToolkitSection(toolkit = toolkit)
                 Spacer(modifier = Modifier.height(32.dp))
             }
         }
+    }
+}
+
+@Composable
+private fun ProfileSections(
+    uiState: ProfileUiState,
+    ratedSkills: List<Skill>,
+    displayName: String,
+    avatarInitial: String,
+    viewModel: ProfileViewModel,
+    onAchievements: () -> Unit,
+) {
+    RevealOnLoad {
+        ProfileIdentity(
+            displayName = displayName,
+            avatarInitial = avatarInitial,
+            uiState = uiState,
+        )
+    }
+    Spacer(modifier = Modifier.height(18.dp))
+    ProfileStats(uiState = uiState)
+
+    val platformStats by viewModel.platformStats.collectAsStateWithLifecycle()
+    ConnectedPlatformsSection(stats = platformStats)
+
+    val declaredSkills by viewModel.declaredSkills.collectAsStateWithLifecycle()
+    val skillSuggestions by viewModel.skillSuggestions.collectAsStateWithLifecycle()
+
+    ProfileSkillsSection(
+        ratedSkills = ratedSkills,
+        allSkills = uiState.skills,
+        declared = declaredSkills,
+        suggestions = skillSuggestions,
+        onSaveSkills = viewModel::saveSkills,
+    )
+
+    ProfileAchievementsSection(
+        achievements = uiState.achievements,
+        onAchievements = onAchievements,
+    )
+}
+
+@Composable
+private fun ProfileSkeleton() {
+    val loadingLabel = stringResource(R.string.profile_loading)
+    Column(
+        modifier = Modifier
+            .fillMaxWidth()
+            .semantics { contentDescription = loadingLabel },
+        verticalArrangement = Arrangement.spacedBy(NexusSpacing.md),
+    ) {
+        Row(
+            horizontalArrangement = Arrangement.spacedBy(NexusSpacing.md),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Box(
+                Modifier
+                    .size(76.dp)
+                    .clip(CircleShape)
+                    .background(MaterialTheme.colorScheme.onSurface.copy(alpha = 0.07f))
+                    .shimmer()
+            )
+            Column(verticalArrangement = Arrangement.spacedBy(NexusSpacing.xs)) {
+                EditorialSkeletonLine(width = 150.dp, height = 18.dp)
+                EditorialSkeletonLine(width = 104.dp, height = 12.dp)
+            }
+        }
+        EditorialSkeletonCard(lines = 1)
+        EditorialSkeletonCard(lines = 3)
     }
 }
 
@@ -612,6 +686,7 @@ private fun ProfileIdentity(
                 IdentitySpec(Icons.Default.Star, stringResource(R.string.profile_level, uiState.level))
                 IdentitySpec(Icons.Default.Code, stringResource(R.string.profile_xp, uiState.totalXP))
                 uiState.githubUsername?.let { IdentitySpec(Icons.Default.AccountCircle, "@$it") }
+                uiState.linkedinUrl?.let { IdentitySpec(Icons.Default.Link, stringResource(R.string.profile_linkedin_chip)) }
             }
         }
     }
@@ -623,16 +698,143 @@ private fun IdentitySpec(icon: ImageVector, value: String) {
         Icon(
             imageVector = icon,
             contentDescription = null,
-            tint = Color.White.copy(alpha = 0.62f),
+            tint = NexusColors.SignalInk.copy(alpha = 0.62f),
             modifier = Modifier.size(13.dp),
         )
         Spacer(modifier = Modifier.width(5.dp))
         Text(
             text = value,
             style = NexusTypography.TelemetryMicro,
-            color = Color.White.copy(alpha = 0.92f),
+            color = NexusColors.SignalInk.copy(alpha = 0.92f),
             maxLines = 1,
         )
+    }
+}
+
+/**
+ * The live numbers behind the handles connected in Settings. Cards appear
+ * as their data lands; a platform that fails stays quiet — never a fake
+ * zero. Codeforces gets the rating trend as a MomentumChart line.
+ */
+@Composable
+private fun ConnectedPlatformsSection(stats: PlatformStatsUiState) {
+    if (!stats.hasAny) return
+
+    SectionHeader(title = stringResource(R.string.profile_connections_title))
+    Spacer(modifier = Modifier.height(12.dp))
+
+    NexusCard(modifier = Modifier.fillMaxWidth()) {
+        stats.github?.let {
+            PlatformRow(
+                platform = stringResource(R.string.profile_platform_github),
+                handle = it.handle,
+                primary = stringResource(
+                    R.string.profile_github_stats,
+                    it.publicRepos,
+                    it.totalStars,
+                    it.followers,
+                ),
+                secondary = stringResource(
+                    R.string.profile_github_activity,
+                    it.recentCommits,
+                    it.streakDays,
+                ),
+            )
+        }
+        stats.leetcode?.let {
+            PlatformRow(
+                platform = stringResource(R.string.profile_platform_leetcode),
+                handle = it.handle,
+                primary = stringResource(
+                    R.string.profile_leetcode_stats,
+                    it.totalSolved,
+                    it.easySolved,
+                    it.mediumSolved,
+                    it.hardSolved,
+                ),
+                secondary = if (it.ranking > 0) {
+                    stringResource(R.string.profile_leetcode_rank, it.ranking)
+                } else {
+                    null
+                },
+            )
+        }
+        stats.codeforces?.let { cf ->
+            PlatformRow(
+                platform = stringResource(R.string.profile_platform_codeforces),
+                handle = cf.handle,
+                primary = stringResource(
+                    R.string.profile_codeforces_stats,
+                    cf.rating ?: 0,
+                    cf.maxRating ?: 0,
+                    cf.rank ?: "—",
+                ),
+                secondary = cf.lastDelta?.let { delta ->
+                    stringResource(R.string.profile_codeforces_delta, delta)
+                },
+            )
+            if (cf.trend.size >= 2) {
+                MomentumChart(
+                    values = cf.trend,
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(horizontal = 16.dp)
+                        .height(52.dp),
+                )
+                Text(
+                    text = stringResource(R.string.profile_codeforces_trend_caption, cf.contestsCounted),
+                    style = NexusTypography.TelemetryMicro,
+                    color = NexusColors.SignalInk.copy(alpha = 0.55f),
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(start = 16.dp, end = 16.dp, bottom = 14.dp),
+                )
+            }
+        }
+    }
+    Spacer(modifier = Modifier.height(18.dp))
+}
+
+@Composable
+private fun PlatformRow(
+    platform: String,
+    handle: String,
+    primary: String,
+    secondary: String?,
+) {
+    Column(
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(horizontal = 16.dp, vertical = 14.dp),
+    ) {
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Text(
+                text = platform,
+                style = MaterialTheme.typography.titleSmall,
+                fontWeight = FontWeight.SemiBold,
+            )
+            Spacer(modifier = Modifier.weight(1f))
+            Text(
+                text = "@$handle",
+                style = NexusTypography.TelemetryMicro,
+                color = NexusColors.SignalInk.copy(alpha = 0.62f),
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+            )
+        }
+        Spacer(modifier = Modifier.height(6.dp))
+        Text(
+            text = primary,
+            style = MaterialTheme.typography.bodySmall,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+        )
+        secondary?.let {
+            Text(
+                text = it,
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+        }
     }
 }
 

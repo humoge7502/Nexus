@@ -17,8 +17,6 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
-import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -36,14 +34,22 @@ import com.nexus.common.Constants
 import com.nexus.designsystem.component.InstrumentPlate
 import com.nexus.designsystem.component.MomentumChart
 import com.nexus.designsystem.component.ConstellationNode
+import com.nexus.designsystem.component.NexusIconButton
 import com.nexus.designsystem.component.NexusCard
 import com.nexus.designsystem.component.SkillConstellation
 import com.nexus.designsystem.component.SignalField
+import com.nexus.designsystem.component.feedback.EditorialErrorState
+import com.nexus.designsystem.component.feedback.EditorialSkeletonList
 import com.nexus.designsystem.component.editorial.CareerProgressionReveal
 import com.nexus.designsystem.component.editorial.ProgressionReading
+import com.nexus.designsystem.component.intelligence.IntelligenceInsight
 import com.nexus.designsystem.effect.RevealOnLoad
 import com.nexus.designsystem.theme.NexusColors
+import com.nexus.designsystem.theme.NexusReveal
 import com.nexus.designsystem.theme.NexusSpacing
+import com.nexus.designsystem.theme.NexusTypography
+import com.nexus.designsystem.theme.revealClock
+import com.nexus.designsystem.theme.revealFraction
 import java.util.Locale
 
 internal data class RadarAxis(val label: String, val value: Float)
@@ -75,35 +81,89 @@ fun GrowthScreen(
     // No cohort data yet, so the rank line stays absent rather than implied.
     val percentile: Int? = null
     val radarAxes = uiState.skillAxes.map { RadarAxis(it.label, it.value) }
-    val goals = (uiState.goals as? com.nexus.domain.model.UiState.Success)?.data.orEmpty()
+    val goals = when (val s = uiState.goals) {
+        is com.nexus.domain.model.UiState.Success -> s.data
+        else -> emptyList()
+    }
+    val goalsFault = (uiState.goals as? com.nexus.domain.model.UiState.Error)?.message
+    val metricsFault = uiState.metricsFault
+    // Every figure below is derived from the metrics pipeline. While it is in
+    // flight or has failed, those numbers are defaults — so they stay off
+    // screen instead of reporting a score of 0 as if it were a measurement.
+    val metricsRead = uiState.metricsLoaded && metricsFault == null
 
     Box(modifier = Modifier.fillMaxSize()) {
         SignalField(modifier = Modifier.fillMaxSize())
 
         LazyColumn(
             modifier = Modifier.fillMaxSize(),
-            contentPadding = PaddingValues(start = 24.dp, end = 24.dp, top = 12.dp, bottom = 24.dp),
+            contentPadding = PaddingValues(start = 24.dp, end = 24.dp, top = 12.dp, bottom = 116.dp),
             verticalArrangement = Arrangement.spacedBy(NexusSpacing.lg),
         ) {
             item(key = "header") {
                 GrowthHeader(showBackArrow = showBackArrow, onBack = onBack)
             }
             item(key = "score_card") {
-                RevealOnLoad(delayMillis = 40) {
-                    ScoreLedger(
-                        score = uiState.nexusScore,
-                        weeklyChange = weeklyChange,
-                        percentile = percentile,
-                        readings = readings,
-                    )
+                when {
+                    metricsFault != null -> RevealOnLoad(delayMillis = 40) {
+                        EditorialErrorState(
+                            headline = stringResource(R.string.growth_unable_to_measure),
+                            reason = stringResource(R.string.growth_metrics_error_reason),
+                            actionLabel = stringResource(R.string.growth_try_again),
+                            onAction = viewModel::retryMetrics,
+                            secondaryHint = metricsFault.takeIf { it.isNotBlank() },
+                        )
+                    }
+
+                    !metricsRead -> RevealOnLoad(delayMillis = 40) {
+                        EditorialSkeletonList(
+                            count = 1,
+                            loadingLabel = stringResource(R.string.growth_loading_metrics),
+                        )
+                    }
+
+                    else -> RevealOnLoad(delayMillis = 40) {
+                        ScoreLedger(
+                            score = uiState.nexusScore,
+                            weeklyChange = weeklyChange,
+                            percentile = percentile,
+                            readings = readings,
+                        )
+                    }
                 }
             }
-            item(key = "momentum") {
-                RevealOnLoad(delayMillis = 110) {
-                    MomentumCard(
-                        values = uiState.scoreMomentum,
-                        weeklyChange = uiState.scoreWeeklyChange,
-                    )
+            if (metricsRead) {
+                item(key = "momentum") {
+                    RevealOnLoad(delayMillis = 110) {
+                        MomentumCard(
+                            values = uiState.scoreMomentum,
+                            weeklyChange = uiState.scoreWeeklyChange,
+                        )
+                    }
+                }
+            }
+            item(key = "insights") {
+                if (uiState.keyInsights.isNotEmpty()) {
+                    RevealOnLoad(delayMillis = 130) {
+                        // The moodboard's Key Insights, fed by the real
+                        // on-device engine — one insight a day, honestly
+                        // sourced, never a fabricated percentage.
+                        Column(verticalArrangement = Arrangement.spacedBy(NexusSpacing.sm)) {
+                            Text(
+                                text = stringResource(R.string.growth_key_insights),
+                                style = NexusTypography.DataLabel,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.7f),
+                            )
+                            for (insight in uiState.keyInsights) {
+                                IntelligenceInsight(
+                                    headline = insight.title,
+                                    evidence = insight.body,
+                                    strength = insight.priority.name.uppercase(Locale.ROOT),
+                                    source = stringResource(R.string.growth_insight_source),
+                                )
+                            }
+                        }
+                    }
                 }
             }
             item(key = "radar") {
@@ -118,22 +178,36 @@ fun GrowthScreen(
                     SkillMapCard(axes = radarAxes)
                 }
             }
-            item(key = "streak") {
-                LearningStreak(
-                    currentStreak = uiState.currentStreak,
-                    longestStreak = uiState.longestStreak,
-                    thisMonthActive = uiState.thisMonthActive,
-                    weekActivity = uiState.weekActivity,
-                )
+            if (metricsRead) {
+                item(key = "streak") {
+                    LearningStreak(
+                        currentStreak = uiState.currentStreak,
+                        longestStreak = uiState.longestStreak,
+                        thisMonthActive = uiState.thisMonthActive,
+                        weekActivity = uiState.weekActivity,
+                    )
+                }
+                item(key = "stats") {
+                    QuickStatsRow(
+                        problemsSolved = uiState.dsaSolved,
+                        goalsCompleted = uiState.completedGoals,
+                        projects = uiState.projectsCount,
+                    )
+                }
             }
-            item(key = "stats") {
-                QuickStatsRow(
-                    problemsSolved = uiState.dsaSolved,
-                    goalsCompleted = uiState.completedGoals,
-                    projects = uiState.projectsCount,
-                )
+            item(key = "goals") {
+                if (goalsFault != null) {
+                    EditorialErrorState(
+                        headline = stringResource(R.string.growth_goals_unavailable),
+                        reason = stringResource(R.string.growth_goals_error_reason),
+                        actionLabel = stringResource(R.string.growth_try_again),
+                        onAction = viewModel::refresh,
+                        secondaryHint = goalsFault.takeIf { it.isNotBlank() },
+                    )
+                } else {
+                    GoalsPreview(goals = goals, onGoals = onGoals)
+                }
             }
-            item(key = "goals") { GoalsPreview(goals = goals, onGoals = onGoals) }
             item(key = "nexus_actions") { NexusActionsRow(onOracle = onOracle, onArena = onArena) }
             item(key = "challenge") {
                 TodaysChallenge(challenge = uiState.dailyChallenge, onStart = onDsaTracker)
@@ -149,13 +223,16 @@ private fun GrowthHeader(showBackArrow: Boolean, onBack: () -> Unit) {
         verticalAlignment = Alignment.CenterVertically,
     ) {
         if (showBackArrow) {
-            IconButton(onClick = onBack, modifier = Modifier.padding(end = 4.dp).size(32.dp)) {
-                Icon(
-                    Icons.AutoMirrored.Filled.ArrowBack,
-                    contentDescription = stringResource(R.string.cd_back),
-                    modifier = Modifier.size(20.dp),
-                )
-            }
+            // The same control the header in NexusTopBar uses. A raw IconButton
+            // pinned to 32dp is the smallest target in the app, and one-handed
+            // reach is the whole point of a back key.
+            NexusIconButton(
+                icon = Icons.AutoMirrored.Filled.ArrowBack,
+                contentDescription = stringResource(R.string.cd_back),
+                onClick = onBack,
+                tint = MaterialTheme.colorScheme.onBackground,
+                modifier = Modifier.padding(end = 4.dp),
+            )
         }
         Text(
             text = stringResource(R.string.growth_growth),
@@ -179,7 +256,14 @@ private fun ScoreLedger(
     percentile: Int?,
     readings: List<ProgressionReading>,
 ) {
-    InstrumentPlate(modifier = Modifier.fillMaxWidth()) {
+    // One clock for the whole ledger: the plate's frame is inked on and the
+    // score inside it sweeps on the same timeline, so the drawing and its
+    // contents arrive as one gesture.
+    val clock = revealClock()
+    InstrumentPlate(
+        modifier = Modifier.fillMaxWidth(),
+        reveal = revealFraction(clock, NexusReveal.Window.hero),
+    ) {
         Column(
             modifier = Modifier
                 .fillMaxWidth()
@@ -191,6 +275,7 @@ private fun ScoreLedger(
                 readings = readings,
                 weeklyChange = weeklyChange,
                 percentile = percentile,
+                clock = clock,
             )
             if (score == 0 && readings.isNotEmpty()) {
                 Spacer(Modifier.height(NexusSpacing.lg))
@@ -272,7 +357,20 @@ private fun MomentumCard(
             color = MaterialTheme.colorScheme.onSurfaceVariant,
             modifier = Modifier.padding(bottom = 12.dp),
         )
-        MomentumChart(values = values, modifier = Modifier.fillMaxWidth())
+        // Below two readings the chart can only draw its baseline, so a
+        // 120dp canvas reads as a large blank card. Collapse to a 56dp strip
+        // (MomentumChart honours the caller's height as the max) and let the
+        // Voice caption carry the rest. Growth is the only momentum surface
+        // that renders the chart while empty — EditorialMetric/Profile guard
+        // on size >= 2 already.
+        MomentumChart(
+            values = values,
+            modifier = if (values.size < 2) {
+                Modifier.fillMaxWidth().height(56.dp)
+            } else {
+                Modifier.fillMaxWidth()
+            },
+        )
         if (values.isEmpty()) {
             Spacer(Modifier.height(10.dp))
             // The instrument is empty because there is nothing to measure yet, not
@@ -280,7 +378,7 @@ private fun MomentumCard(
             // waiting panel and a broken one.
             Text(
                 text = stringResource(R.string.growth_momentum_empty),
-                style = MaterialTheme.typography.bodySmall,
+                style = NexusTypography.Voice,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
         } else {

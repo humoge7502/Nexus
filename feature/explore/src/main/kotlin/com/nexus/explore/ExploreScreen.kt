@@ -18,6 +18,7 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -36,17 +37,16 @@ import androidx.compose.material.icons.filled.Code
 import androidx.compose.material.icons.filled.Star
 import androidx.compose.material.icons.filled.MenuBook
 import androidx.compose.material.icons.filled.Science
-import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -54,15 +54,24 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import com.nexus.designsystem.component.EmptyState
+import com.nexus.designsystem.component.EmptyStateArt
 import com.nexus.designsystem.component.NexusCard
 import com.nexus.designsystem.component.NexusChip
 import com.nexus.designsystem.component.NexusIconButton
+import com.nexus.designsystem.component.NexusPullToRefresh
 import com.nexus.designsystem.component.SectionHeader
 import com.nexus.designsystem.component.SignalField
 import com.nexus.designsystem.component.SignalTag
 import com.nexus.designsystem.component.SignalTone
+import com.nexus.designsystem.component.feedback.EditorialErrorState
+import com.nexus.designsystem.component.feedback.EditorialSkeletonList
+import com.nexus.designsystem.component.feedback.EditorialStatusBand
+import com.nexus.designsystem.component.feedback.StatusTone
+import com.nexus.designsystem.component.opportunity.DeadlineIndicator
 import com.nexus.designsystem.component.pressScale
 import com.nexus.designsystem.effect.RevealOnLoad
+import com.nexus.designsystem.effect.nexusItemPlacement
 import com.nexus.designsystem.theme.NexusShapes
 import com.nexus.designsystem.theme.NexusSpacing
 import com.nexus.designsystem.theme.NexusTypography
@@ -72,6 +81,10 @@ import com.nexus.domain.model.Hackathon
 import com.nexus.domain.model.Internship
 import com.nexus.domain.model.Price
 import com.nexus.domain.model.UiState
+import com.nexus.domain.model.VerificationPolicy
+import com.nexus.domain.model.VerificationState
+import java.time.Instant
+import java.time.LocalDate
 
 data class ExploreCategory(
     val name: String,
@@ -122,7 +135,11 @@ fun ExploreScreen(
         else -> "For You — $category"
     }
 
-    Box(modifier = Modifier.fillMaxSize()) {
+    NexusPullToRefresh(
+        isRefreshing = isLoading,
+        onRefresh = viewModel::refresh,
+        modifier = Modifier.fillMaxSize(),
+    ) {
         SignalField(modifier = Modifier.fillMaxSize())
 
         LazyColumn(
@@ -175,6 +192,13 @@ fun ExploreScreen(
                     selected = uiState.selectedFilters,
                     onToggle = viewModel::toggleFilter,
                 )
+            }
+
+            item {
+                // The catalog's own status line — offline or aging sources —
+                // sits directly above the results it describes. A fresh,
+                // verified catalog says nothing: silence is the trust signal.
+                ExploreStatusBand(uiState = uiState)
             }
 
             exploreResults(
@@ -385,6 +409,55 @@ private fun LazyListScope.sectionHeader(title: String, count: Int) {    item {
     }
 }
 
+/**
+ * The catalog's status line, rendered only when the catalog has something to
+ * say. Fresh confirmed links are silence; the band appears when the reader
+ * should weigh a listing against the age of its source check.
+ */
+@Composable
+private fun ExploreStatusBand(uiState: ExploreUiState) {
+    val hasResults = uiState.filteredInternships.isNotEmpty() ||
+        uiState.filteredHackathons.isNotEmpty() ||
+        uiState.filteredCertifications.isNotEmpty()
+    if (!hasResults) return
+
+    val freshest = uiState.freshestVerifiedAt
+    val verification = remember(freshest) {
+        VerificationPolicy.stateOf(freshest, Instant.now())
+    }
+
+    val (label, detail, tone) = when {
+        !uiState.isOnline -> Triple(
+            "OFFLINE",
+            "Showing the cached catalog. Refresh when you reconnect.",
+            StatusTone.Fault,
+        )
+        verification == VerificationState.UNVERIFIED -> Triple(
+            "SOURCE CHECK",
+            "Pipeline verification pending. Deadlines come from the source.",
+            StatusTone.Neutral,
+        )
+        verification == VerificationState.EXPIRED -> Triple(
+            "SOURCE CHECK",
+            "Links last confirmed ${freshest?.toString()?.take(10)}. Deadlines may have moved.",
+            StatusTone.Fault,
+        )
+        verification == VerificationState.STALE -> Triple(
+            "SOURCE CHECK",
+            "Links last confirmed ${freshest?.toString()?.take(10)}.",
+            StatusTone.Neutral,
+        )
+        else -> return
+    }
+
+    EditorialStatusBand(
+        label = label,
+        detail = detail,
+        tone = tone,
+        modifier = Modifier.padding(horizontal = 24.dp, vertical = 4.dp),
+    )
+}
+
 private fun LazyListScope.internshipCards(
     internships: List<Internship>,
     matchPercents: Map<String, Int>,
@@ -392,14 +465,18 @@ private fun LazyListScope.internshipCards(
     onClick: (String) -> Unit,
 ) {
     items(internships, key = { "internship_${it.id}" }) { internship ->
-        ExploreOpportunityCard(
-            title = internship.title,
-            org = internship.company.name,
-            matchScore = matchPercents[internship.id],
-            missingSkills = skillGaps[internship.id].orEmpty(),
-            tags = internship.tags.take(3),
-            onClick = { onClick(internship.id) },
-        )
+        Box(modifier = nexusItemPlacement()) {
+            ExploreOpportunityCard(
+                title = internship.title,
+                org = internship.company.name,
+                matchScore = matchPercents[internship.id],
+                missingSkills = skillGaps[internship.id].orEmpty(),
+                tags = internship.tags.take(3),
+                verifiedAt = internship.verifiedAt,
+                deadline = internship.deadline,
+                onClick = { onClick(internship.id) },
+            )
+        }
     }
 }
 
@@ -408,7 +485,9 @@ private fun LazyListScope.hackathonCards(
     onClick: (String) -> Unit,
 ) {
     items(hackathons, key = { "hackathon_${it.id}" }) { hackathon ->
-        HackathonCard(hackathon = hackathon, onClick = { onClick(hackathon.id) })
+        Box(modifier = nexusItemPlacement()) {
+            HackathonCard(hackathon = hackathon, onClick = { onClick(hackathon.id) })
+        }
     }
 }
 
@@ -417,37 +496,32 @@ private fun LazyListScope.certificationCards(
     onClick: (String) -> Unit,
 ) {
     items(certifications, key = { "certification_${it.id}" }) { certification ->
-        CertificationCard(certification = certification, onClick = { onClick(certification.id) })
+        Box(modifier = nexusItemPlacement()) {
+            CertificationCard(certification = certification, onClick = { onClick(certification.id) })
+        }
     }
 }
 
 private fun LazyListScope.loadingRow() {
     item {
-        Row(
-            modifier = Modifier.fillMaxWidth().padding(24.dp),
-            verticalAlignment = Alignment.CenterVertically,
-        ) {
-            CircularProgressIndicator(modifier = Modifier.size(20.dp), strokeWidth = 2.dp)
-            Spacer(Modifier.width(12.dp))
-            Text(stringResource(R.string.explore_loading_opportunities),
-                style = MaterialTheme.typography.bodyMedium,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-            )
-        }
+        EditorialSkeletonList(
+            count = 3,
+            loadingLabel = stringResource(R.string.explore_loading_opportunities),
+            modifier = Modifier.padding(horizontal = 24.dp),
+        )
     }
 }
 
 private fun LazyListScope.errorRow(message: String, onRetry: () -> Unit) {
     item {
-        Column(modifier = Modifier.fillMaxWidth().padding(horizontal = 24.dp, vertical = 16.dp)) {
-            Text(
-                message,
-                style = MaterialTheme.typography.bodyMedium,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-            )
-            Spacer(modifier = Modifier.height(4.dp))
-            TextButton(onClick = onRetry) { Text(stringResource(R.string.explore_retry)) }
-        }
+        EditorialErrorState(
+            headline = stringResource(R.string.explore_unable_to_load),
+            reason = stringResource(R.string.explore_error_reason),
+            actionLabel = stringResource(R.string.explore_retry),
+            onAction = onRetry,
+            secondaryHint = message.takeIf { it.isNotBlank() },
+            modifier = Modifier.padding(horizontal = 24.dp, vertical = 16.dp),
+        )
     }
 }
 
@@ -457,21 +531,19 @@ private fun LazyListScope.emptyRow(
     onClear: () -> Unit,
 ) {
     item {
-        Column(modifier = Modifier.fillMaxWidth().padding(horizontal = 24.dp, vertical = 16.dp)) {
-            Text(
-                if (hasActiveSearch) {
-                    "Nothing in $category matches your search. Try a broader query or clear the filters."
-                } else {
-                    "No $category listings yet — this feed is refreshed as new opportunities open."
-                },
-                style = MaterialTheme.typography.bodyMedium,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-            )
-            if (hasActiveSearch) {
-                Spacer(modifier = Modifier.height(4.dp))
-                TextButton(onClick = onClear) { Text(stringResource(R.string.explore_clear_search_filters)) }
-            }
-        }
+        EmptyState(
+            art = EmptyStateArt.Radar,
+            title = stringResource(R.string.explore_nothing_yet),
+            description = if (hasActiveSearch) {
+                stringResource(R.string.explore_empty_after_search, category)
+            } else {
+                stringResource(R.string.explore_empty_feed, category)
+            },
+            voice = stringResource(R.string.explore_empty_voice, category),
+            actionLabel = if (hasActiveSearch) stringResource(R.string.explore_clear_search_filters) else null,
+            onAction = if (hasActiveSearch) onClear else null,
+            modifier = Modifier.padding(horizontal = 24.dp, vertical = 16.dp),
+        )
     }
 }
 
@@ -501,6 +573,11 @@ private fun CategoryChip(
     Row(
         modifier = Modifier
             .pressScale()
+            // A category is the primary way this page is filtered, and the chip
+            // was 40dp tall - the shortest target on the screen. The minimum is
+            // paid for here rather than in the padding so the whole box, not
+            // just the glyph row, answers the press.
+            .heightIn(min = 48.dp)
             .clip(shape)
             .background(bgColor)
             .border(NexusSpacing.hairline, borderColor, shape)
@@ -531,6 +608,12 @@ private fun ExploreOpportunityCard(
     matchScore: Int?,
     missingSkills: List<String>,
     tags: List<String>,
+    // Trust metadata: whether the pipeline's last check confirmed the link,
+    // and how long the door stays open. Rendered as the same mono telemetry
+    // the detail card uses — absent data stays absent; provenance renders on
+    // the detail screen, where the link actually lives.
+    verifiedAt: Instant? = null,
+    deadline: LocalDate? = null,
     onClick: () -> Unit,
 ) {
     NexusCard(
@@ -569,6 +652,29 @@ private fun ExploreOpportunityCard(
                     Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                         for (tag in tags.take(2)) {
                             SignalTag(text = tag, tone = SignalTone.Neutral)
+                        }
+                    }
+                }
+                Spacer(Modifier.height(4.dp))
+                // Trust line: the door's remaining time and whether the link
+                // behind it was last confirmed — the two facts that decide
+                // whether to act. A null deadline is rolling by the domain
+                // contract; an unverified link shows no badge, not a promise.
+                Row(
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                ) {
+                    DeadlineIndicator(deadline = deadline)
+                    if (verifiedAt != null) {
+                        Row(verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.spacedBy(NexusSpacing.xxs)) {
+                            SignalTag(text = "VERIFIED", tone = SignalTone.Signal)
+                            Text(
+                                text = verifiedAt.toString().take(10),
+                                style = NexusTypography.TelemetryMicro,
+                                color = MaterialTheme.nexus.positive.copy(alpha = 0.8f),
+                                maxLines = 1,
+                            )
                         }
                     }
                 }
