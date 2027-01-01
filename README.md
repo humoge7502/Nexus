@@ -17,8 +17,8 @@ brings internship discovery, certification tracking, DSA practice, applications,
 interview intelligence and an on-device placement-readiness model into one
 premium, Material You experience — online or offline.
 
-The project is **closed-beta ready**: signed release builds pass, 322 JVM tests
-and 40 on-device instrumentation tests are green, the Firebase backend runs
+The project is **closed-beta ready**: signed release builds pass, 436 JVM tests
+and 46 on-device instrumentation tests are green, the Firebase backend runs
 against the emulator suite, and startup plus scroll macrobenchmarks run against
 a real ART baseline profile shipped in the APK.
 
@@ -158,7 +158,7 @@ the backend is deployed.
 
 | Check | Command | Result |
 |---|---|---|
-| JVM tests | `./gradlew testDebugUnitTest :audit-core:test :audit-scanner:test :audit-rules:test :phase-analyzers:test :audit-reporting:test` | **428 unique tests / 64 suites, 0 failures** (380 Android debug + 48 pure-JVM audit) |
+| JVM tests | `./gradlew testDebugUnitTest :audit-core:test :audit-scanner:test :audit-rules:test :phase-analyzers:test :audit-reporting:test` | **436 tests / 65 suites, 0 failures** (388 Android debug + 48 pure-JVM audit) — re-measured 2027-01-01 |
 | Instrumentation | `./gradlew :core:database:connectedDebugAndroidTest` | **12/12 on AVD `NexusApi35`** |
 | Token cipher | `./gradlew :core:datastore:connectedDebugAndroidTest` | **4/4 on AVD `NexusApi35`** (Keystore AES-GCM roundtrip, fresh IV per call, legacy plaintext, tamper fail-closed) |
 | Compose UI tests | six `:feature:*:connectedDebugAndroidTest` suites | **28/28 on AVD `NexusApi35`** (Career Mirror 6, Cohort 5, Interview Log 3, Forecast 5, Tribe 7, Community 2) |
@@ -169,8 +169,17 @@ the backend is deployed.
 | Release build | `./gradlew :app:assembleRelease` | **signed, minified, verified with `apksigner`** |
 | Baseline profile | `./gradlew :app:generateBaselineProfile` | embedded as `assets/dexopt/baseline.prof` |
 | Secret scan | zip/string scan of the release APK | no upstream AI key material |
-| Production audit | `./gradlew runAudit` | **READY, 9.10/10** (Phase 3 Architecture 4.0 — six pre-existing oversized source files) |
+| Production audit | `./gradlew runAudit` | **READY, 8.95/10** (Phase 3 Architecture 3.0 — seven oversized source files) — re-measured 2027-01-01 |
 | Static analysis | `./scripts/detekt.sh` | **blocking, exit 0** against a reviewed baseline (`config/detekt/baseline.xml`) |
+
+Re-measured on 2027-01-01 from master `2976cf0` (JDK 21 daemon, JDK 17
+toolchain, Android SDK 36, Node 26, Python 3.12): the JVM suites
+(436 tests / 65 suites), backend `npm test` 28/28 with `tsc` clean, scraper
+pytest 9/9, ML dataset reproducibility (24,000 rows, sha256 `7625e344…`) and
+training smoke (holdout ROC-AUC 0.8614), detekt (exit 0) and the production
+audit above. The on-device, Firebase-emulator, release-build and macrobenchmark
+rows are the documented results of the last AVD `NexusApi35` run and were not
+re-run in this pass. Full commands and results: `docs/EXECUTION_LOG.md`.
 
 Full reports: [`docs/NEXUS_COMPREHENSIVE_ANALYSIS.md`](docs/NEXUS_COMPREHENSIVE_ANALYSIS.md),
 [`docs/NEXUS20_IMPLEMENTATION_STATUS.md`](docs/NEXUS20_IMPLEMENTATION_STATUS.md),

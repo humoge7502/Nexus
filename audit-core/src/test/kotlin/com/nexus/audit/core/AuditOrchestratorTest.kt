@@ -6,6 +6,7 @@ import kotlinx.coroutines.test.runTest
 import org.junit.Test
 import org.junit.Assert.*
 import java.io.File
+import java.nio.file.Files
 
 /**
  * Unit tests for AuditOrchestrator.
@@ -20,6 +21,12 @@ import java.io.File
  */
 class AuditOrchestratorTest {
     
+    // An EMPTY directory per test. Do not point these at java.io.tmpdir:
+    // buildAuditContext() scans the project root recursively for .kt/Gradle files,
+    // and a shared temp dir can hold tens of thousands of entries (minutes per
+    // scan, and runTest() then fails with UncompletedCoroutinesError).
+    private fun emptyProjectRoot(): File =
+        Files.createTempDirectory("nexus-audit-orchestrator").toFile().apply { deleteOnExit() }
     // Helper function to create a mock phase analyzer
     private fun createMockAnalyzer(
         phaseNum: Int,
@@ -61,9 +68,9 @@ class AuditOrchestratorTest {
         val orchestrator = AuditOrchestrator(analyzers)
         
         val config = AuditConfig(
-            projectRoot = File(System.getProperty("java.io.tmpdir")),
+            projectRoot = emptyProjectRoot(),
             enabledPhases = setOf(1, 2, 3),
-            reportOutputDir = File(System.getProperty("java.io.tmpdir"))
+            reportOutputDir = emptyProjectRoot()
         )
         
         // When: running full audit
@@ -96,8 +103,8 @@ class AuditOrchestratorTest {
         val orchestrator = AuditOrchestrator(analyzers)
         
         val config = AuditConfig(
-            projectRoot = File(System.getProperty("java.io.tmpdir")),
-            reportOutputDir = File(System.getProperty("java.io.tmpdir"))
+            projectRoot = emptyProjectRoot(),
+            reportOutputDir = emptyProjectRoot()
         )
         
         // When: running only phases 1, 3, 5
@@ -141,9 +148,9 @@ class AuditOrchestratorTest {
         val orchestrator = AuditOrchestrator(analyzers)
         
         val config = AuditConfig(
-            projectRoot = File(System.getProperty("java.io.tmpdir")),
+            projectRoot = emptyProjectRoot(),
             enabledPhases = setOf(1, 2),
-            reportOutputDir = File(System.getProperty("java.io.tmpdir"))
+            reportOutputDir = emptyProjectRoot()
         )
         
         // When: running audit

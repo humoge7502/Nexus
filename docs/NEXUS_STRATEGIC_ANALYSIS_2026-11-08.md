@@ -2,6 +2,16 @@
 
 **Date:** 2026-11-08 · **Scope:** full-project analysis across strategy, issues, enhancements, advanced features, additions, and testing · **Evidence:** every claim below was verified against the working tree this session (commit base `ff53ba5`, 8 commits ahead of origin, unpushed) or against the live PR #26 plan text. Historical claims from earlier documents are marked as such and were re-checked before inclusion.
 
+> **2027-01-01 re-verification addendum.** This report is a dated snapshot (2026-11-08).
+> Re-measured on master `2976cf0` on 2027-01-01: the JVM suites are **436 tests / 65 suites**
+> (388 Android debug + 48 pure-JVM audit, 0 failures) — the 428/64 figure in §6.1 is stale;
+> **detekt is now a real blocking gate** (`scripts/detekt.sh`, CI job "Static Analysis (detekt)",
+> 0 issues against `config/detekt/baseline.xml`) — the §6.1 claim that detekt has no task is
+> stale; the production audit is **READY 8.95/10** (Phase 3 = 3.0, seven oversized source
+> files), not 9.10; and a plain Gradle build works on this host once Android SDK 36 is
+> installed (Gradle 8.14.3, JDK 21 daemon, JDK 17 toolchain auto-provisioned) — the §6.2
+> relay recipe was not needed. Commands and results: `docs/EXECUTION_LOG.md`.
+
 ---
 
 ## Executive summary
