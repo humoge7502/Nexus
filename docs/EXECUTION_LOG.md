@@ -266,7 +266,9 @@ Verified after merging `origin/master` (incl. #25) into the branch (`eb06c92`):
   checks passed"), startup quality 10.0, **0 oversized files** (master: 8.95 / 3.0 / 7).
 - Full JVM suite → **436 tests / 65 suites, 0 failures**; `:feature:home` 9/9.
 - `./scripts/detekt.sh` exit 0 (0 issues); `:app:compileDebugKotlin` BUILD SUCCESSFUL.
-- PR #54 opened; CI run queued at session end.
+- PR #54 opened; CI run `53160416633` on `4347559` → **success, every job green**
+(incl. Unit & Integration Tests and Instrumentation Tests (API 35)); squash-merged as
+`2b64dac` — audit on master: READY 10.0/10, Phase 3 10.0.
 
 ### 3. Peer note
 

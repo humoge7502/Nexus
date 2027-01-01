@@ -80,5 +80,5 @@ Gradle 8.14.3 (daemon JDK 21, toolchain JDK 17), Node 26.15.1, Python 3.12.10.
 | L2-1 | PR #53 (Phase 0) merged | **VERIFIED** | squash `e75f5a7` on master. |
 | L2-2 | PR #26 (Sagitta transformation plan) merged | **VERIFIED** | marked ready; squash `dddcecb`. |
 | L2-3 | PR #25 (home masthead) relabelled + merged | **VERIFIED** | label `NEXUS / CAREER INTELLIGENCE` → `SAGITTA / CAREER INTELLIGENCE` (`b0a132b`, matches `auth_wordmark` / `onboarding_wordmark`); CI green incl. Instrumentation (API 35); squash `5d6c420`. |
-| L2-4 | PR #54 — B2-1 all seven oversized files split | **TESTED** (CI pending at session end) | see B2-1 row; branch `refactor/extract-home-readiness-card`; audit 10.0/10 local. |
+| L2-4 | PR #54 — B2-1 all seven oversized files split | **VERIFIED** | CI run `53160416633` on `4347559` → success (all jobs incl. Unit & Integration and Instrumentation Tests (API 35)); squash-merged as `2b64dac`. Audit on master: READY 10.0/10, Phase 3 10.0. |
 | H1-3 | Dependabot queue still open (no merges) | **NOT_STARTED** | owner decision pending. |
