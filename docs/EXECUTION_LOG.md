@@ -155,8 +155,7 @@ Phase 3 = 7 × MEDIUM "Oversized source file": `ProfileScreen.kt` 1076,
   the stale 428/64, "detekt has no task", 9.10, and the §6.2 relay recipe.
 - New: `docs/MASTER_MISSION.md`, `docs/EXECUTION_TRACKER.md`, `docs/EXECUTION_LOG.md`.
 
-**Commits this session:** C1 — test fixes + README + strategic-analysis addendum
-(+ new lane docs); C2 — execution record update. See `git log` on the lane branch.
+**Commits this session:** `c98fee9` (C1) — test fixes + README + strategic-analysis addendum + new lane docs; C2 — this execution-record update. Lane branch: `ops/phase0-baseline-2027-01-01`.
 
 **Not done this session (recorded in the tracker):** Firebase emulator suites
 (E0-14), emulator/device instrumentation (E0-15), release build + APK scan
