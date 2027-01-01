@@ -1,13 +1,19 @@
 name: Sagitta Platform & Web CI
 
+# Focused workflow for changes that touch only platform/, web/ or docs/.
+# The full NEXUS CI Pipeline (.github/workflows/ci.yml) also runs the same
+# platform, web and docs jobs on every push/PR, so this workflow is a fast
+# feedback path rather than the only gate.
+
 on:
   push:
-    branches: [master, main]
+    branches: [master, main, dev]
     paths:
       - 'platform/**'
       - 'web/**'
       - 'docs/**'
       - '.github/workflows/platform-web-ci.yml'
+      - '.github/scripts/check-required-docs.sh'
   pull_request:
     branches: [master, main]
     paths:
@@ -15,6 +21,15 @@ on:
       - 'web/**'
       - 'docs/**'
       - '.github/workflows/platform-web-ci.yml'
+      - '.github/scripts/check-required-docs.sh'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   platform-tests:
@@ -39,7 +54,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - name: Run web tests (helpers, static link/a11y audit, API contract)
+      - name: Run web tests (helpers, static link/a11y audit, API contract, in-process E2E)
         run: node --test web/tests/
 
   docs-check:
@@ -48,27 +63,5 @@ jobs:
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@v4
-      - name: Verify required docs exist
-        run: |
-          test -f docs/MASTER_SYSTEM_AUDIT.md
-          test -f docs/IMPLEMENTATION_GAP_ANALYSIS.md
-          test -f docs/PRODUCT_REQUIREMENTS.md
-          test -f docs/MASTER_ARCHITECTURE.md
-          test -f docs/MASTER_IMPLEMENTATION_PLAN.md
-          test -f docs/ACCEPTANCE_CRITERIA.md
-          test -f docs/AUTONOMOUS_EXECUTION_LOG.md
-          test -f docs/MASTER_IMPLEMENTATION_TRACKER.md
-          test -f docs/KNOWN_LIMITATIONS.md
-          test -f docs/VERIFICATION_EVIDENCE.md
-          test -f docs/acquisition/ACQUISITION_STRATEGY.md
-          test -f docs/acquisition/BUYER_MAP.md
-          test -f docs/acquisition/STRATEGIC_VALUE_ANALYSIS.md
-          test -f docs/acquisition/ACQUISITION_DATA_ROOM_INDEX.md
-          test -f docs/acquisition/IP_OWNERSHIP_AUDIT.md
-          test -f docs/acquisition/FINANCIAL_DUE_DILIGENCE.md
-          test -f docs/acquisition/TECHNICAL_DUE_DILIGENCE.md
-          test -f docs/acquisition/SECURITY_DUE_DILIGENCE.md
-          test -f docs/acquisition/PRIVACY_DUE_DILIGENCE.md
-          test -f docs/acquisition/INTEGRATION_PLAYBOOK.md
-          test -f docs/acquisition/ACQUISITION_PRESENTATION.md
-          echo "All required documentation files present."
+      - name: Verify required docs exist and are non-empty
+        run: bash .github/scripts/check-required-docs.sh

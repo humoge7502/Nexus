@@ -4,6 +4,32 @@
 
 ---
 
+## Session 2027-01-02 — GitHub Actions completion pass
+
+**Scope:** check whether implementation was finished, then wire `platform/`, `web/` and `docs/` into GitHub Actions. Branch `feat/sagitta-platform-web-expansion`.
+
+| # | Action | Result |
+|---|---|---|
+| A1 | `cd platform; npm test` | **21/21 pass**, exit 0, ~9.4 s |
+| A2 | `node --test web/tests/` | **24/24 pass**, exit 0, ~3.5 s |
+| A3 | `bash .github/scripts/check-required-docs.sh` | 36/36 required docs present, exit 0 |
+| A4 | YAML parse of all 5 `.github/workflows/*.yml` via PyYAML | All valid |
+| A5 | Added `platform`, `web`, `docs` jobs to `.github/workflows/ci.yml` | 15 jobs total; pre-existing 12 untouched |
+| A6 | Rewrote `.github/workflows/platform-web-ci.yml` | Path-filtered fast lane + `workflow_dispatch`, read-only permissions, concurrency group, shared docs script |
+| A7 | Added `.github/scripts/check-required-docs.sh` | Shared 36-file presence + non-empty check |
+| A8 | Updated `docs/MASTER_IMPLEMENTATION_TRACKER.md` (CI-01/CI-02 → IMPLEMENTED, counts) and `docs/KNOWN_LIMITATIONS.md` L6 | Reflects the new workflows; explicitly notes no GitHub Actions run observed yet |
+
+### Not done this session
+
+- Gradle builds/tests, Firebase emulators, ML retrain, browser checks — unchanged from prior sessions.
+- No GitHub-hosted workflow run yet; first run will occur on push/PR to `master` (this branch is not pushed as a PR).
+
+### Remaining non-CI work (project not fully complete)
+
+14 `NOT STARTED` and 10 `BLOCKED BY EXTERNAL DEPENDENCY` tracker rows remain (PL-16 email delivery, PL-17 shared-store rate limiter, PL-18 Postgres, PL-19 graph query API, W-05 browser a11y, X-01–X-06 integrations, CI-03 deploy pipeline).
+
+---
+
 ## Session 2027-01-01 — Review pass (corrections to the doc set)
 
 **Scope:** audit the previous documentation pass against the working tree, correct factual errors, re-run every suite it had cited but not executed. No source code modified.

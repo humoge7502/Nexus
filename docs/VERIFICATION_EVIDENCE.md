@@ -93,3 +93,33 @@ EXIT=0
 - `python ml/placement_readiness/generate_dataset.py` or `train.py`.
 - Any browser session against `web/`.
 - Any deployment, CI run, or network call to external providers.
+
+
+## 2027-01-02 — GitHub Actions workflow completion pass
+
+Branch `feat/sagitta-platform-web-expansion` (base `2afaa8f`). Scope: verify project completeness, then make CI validate every non-Android component.
+
+| Command | Observed |
+|---|---|
+| `cd platform && npm test` | **21 tests, 21 pass, 0 fail**, exit 0, ~9.4 s |
+| `node --test web/tests/` | **24 tests, 24 pass, 0 fail**, exit 0, ~3.5 s |
+| `bash .github/scripts/check-required-docs.sh` | `All 36 required documentation files present.`, exit 0 |
+| `python -c "import yaml; ..."` over `.github/workflows/*.yml` | All 5 workflow files parse as valid YAML |
+| `Select-String -Path platform/db/schema.sql -Pattern 'CREATE TABLE'` | 45 tables |
+| Route count in `platform/src/server.mjs` | 68 routes |
+| `git ls-remote --heads origin feat/sagitta-platform-web-expansion` | No remote branch existed before this pass |
+
+### Workflow changes made (this pass)
+
+- `.github/workflows/ci.yml`: added `platform` (Node 22, `working-directory: platform`, `npm test`), `web` (Node 22, `node --test web/tests/`) and `docs` (calls `.github/scripts/check-required-docs.sh`) jobs. All 12 pre-existing jobs (`backend`, `ml`, `scraper`, `firebase`, `lint`, `detekt`, `test`, `audit`, `instrumented`, `build`, `security`, `release-build`) retained unchanged; `release-build` still gates on `needs: [test, security]`.
+- `.github/workflows/platform-web-ci.yml`: rewritten — triggers broadened to `dev` and `workflow_dispatch`, `permissions: contents: read`, `concurrency` group added, docs check delegates to the shared script (now 36 files incl. `docs/security/` and `docs/privacy/`), duplicate inline `test -f` list removed.
+- `.github/scripts/check-required-docs.sh`: new shared presence+non-empty check (36 files) with non-zero exit on gap.
+
+### Not run in this pass (unchanged)
+
+- `./gradlew` anything, Firebase emulator suites, ML regeneration, browser checks.
+- No GitHub Actions run has executed yet; workflow changes are YAML-validated and script-tested locally only.
+
+### Project completeness verdict
+
+Implementation is **not** fully complete against the tracker: 14 `NOT STARTED` plus 10 `BLOCKED BY EXTERNAL DEPENDENCY` rows remain (`PL-16` email delivery, `PL-17` shared rate limiter, `PL-18` Postgres migration, `PL-19` graph query API, `W-05` browser DOM/a11y check, `X-01`–`X-06` integrations, `CI-03` deploy pipeline). CI coverage for the existing `platform/`, `web/` and `docs/` work was the remaining actionable item and was completed here.

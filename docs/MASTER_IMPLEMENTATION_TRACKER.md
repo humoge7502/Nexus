@@ -61,8 +61,8 @@
 | X-04 | Feed pipeline → `opportunities` import | **NOT STARTED** | — |
 | X-05 | Institution SSO/SAML | **NOT STARTED** | — |
 | X-06 | PDF placement reports | **NOT STARTED** | — |
-| CI-01 | CI job for `platform/` | **IN PROGRESS** | `.github/workflows/ci.yml` still has no platform job; an untracked peer-authored `platform-web-ci.yml` exists but has never run |
-| CI-02 | CI job for `web/` | **IN PROGRESS** | Same untracked `platform-web-ci.yml`; never executed |
+| CI-01 | CI job for `platform/` | **IMPLEMENTED** | `.github/workflows/ci.yml` job `platform` + `.github/workflows/platform-web-ci.yml` job `platform-tests`; `cd platform && npm test` → 21/21 locally, not yet executed on GitHub Actions |
+| CI-02 | CI job for `web/` | **IMPLEMENTED** | `.github/workflows/ci.yml` job `web` + `.github/workflows/platform-web-ci.yml` job `web-tests`; `node --test web/tests/` → 24/24 locally, not yet executed on GitHub Actions |
 | CI-03 | Deploy pipeline for platform | **NOT STARTED** | — |
 | CI-04 | Android Gradle suite on a capable runner | **BLOCKED BY EXTERNAL DEPENDENCY** | Not run here |
 | CM-01 | Pricing catalog (11 plans, configurable) | **TESTED** | `billing.mjs` + tests |
@@ -81,9 +81,9 @@
 | VERIFIED | 3 |
 | BLOCKED BY EXTERNAL DEPENDENCY | 10 |
 | TESTED | 19 |
-| IMPLEMENTED | 4 |
+| IMPLEMENTED | 6 |
 | NOT STARTED | 14 |
-| IN PROGRESS | 2 |
+| IN PROGRESS | 0 |
 | **Total rows** | **52** |
 
 Counts are a direct tally of the 52 `ID` rows above (`Select-String -Pattern '^\| [A-Z]+-\d+ \|'`). `VERIFIED` is reserved for pre-existing suites whose exact command output was recorded; the `platform/`/`web/` rows stay at `TESTED` because no CI, deployment or browser evidence exists.

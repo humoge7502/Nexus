@@ -11,7 +11,7 @@
 | L3 | **ML was not retrained.** `sklearn` is not installed locally. | `metrics.json` (ROC-AUC 0.8614, ECE 0.0164) is a stored artifact, not a fresh run. |
 | L4 | **No browser DOM, visual, responsive or accessibility verification** of `web/`. Only static HTML inspection and Node tests. | Layout, contrast, focus order, mobile breakpoints are unchecked. |
 | L5 | **No live network call** was made to any opportunity source, LeetCode, or AI provider. | Feed scrapers and AI contracts are tested against fixtures only. |
-| L6 | **No deployment of `platform/` or `web/`**, and no CI has ever executed their suites. `.github/workflows/ci.yml` does not reference them; an untracked `.github/workflows/platform-web-ci.yml` appeared mid-pass from a peer lane covering `platform`, `web` and doc presence, but it has **never been run**. | Green locally only — nothing proves the suites pass on a clean runner. |
+| L6 | **No deployment of `platform/` or `web/`**, and the GitHub Actions workflows have not yet been observed executing their suites on a GitHub-hosted runner. CI definitions now exist in `.github/workflows/ci.yml` (`platform`, `web`, `docs` jobs) and `.github/workflows/platform-web-ci.yml` (`platform-tests`, `web-tests`, `docs-check`), both invoking `.github/scripts/check-required-docs.sh`; the scripts pass locally, but no workflow run ID has been recorded. | Green locally and YAML-validated only — first remote run still pending. |
 
 ## Structural blockers
 

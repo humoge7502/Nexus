@@ -85,6 +85,40 @@ jobs:
           pip install --quiet -r requirements-dev.txt
           python -m pytest -q
 
+  platform:
+    name: Sagitta Platform Tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Run platform tests (zero-dependency SQLite API)
+        working-directory: platform
+        run: npm test
+
+  web:
+    name: Sagitta Web Tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Run web tests (helpers, static audit, API contract, in-process E2E)
+        run: node --test web/tests/
+
+  docs:
+    name: Required Documentation Presence
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify required docs exist
+        run: bash .github/scripts/check-required-docs.sh
+
   firebase:
     name: Firebase Emulator Suites
     runs-on: ubuntu-latest
