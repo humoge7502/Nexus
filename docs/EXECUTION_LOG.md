@@ -196,6 +196,24 @@ test fixes on Linux) — result recorded in the tracker/chat when it completes.
 **Not done this session (recorded in the tracker):** emulator/device
 instrumentation (E0-15), release build + APK scan (E0-16), merging anything.
 
+### 11. B2-1 first slice — extract the home readiness card (branch `refactor/extract-home-readiness-card`)
+
+Base `master` @ `2976cf0`; commit `06183f2`; branch pushed, no PR yet.
+
+- `feature/home/.../HomeScreen.kt` 604 → **434 lines**: `CareerReadinessCard` (124 lines)
+  and `SourceCheckBand` moved verbatim to `HomeReadinessCard.kt` (same package, now
+  `internal`); `HomeScreen.kt` imports it still needs and nothing else (no unused ones).
+  The detekt baseline entries for `HomeScreen.kt` (`LongMethod` on `HomeFeed`,
+  two `UnusedParameter`s on `HomeScreen`) stay valid because both functions are untouched.
+- Verified: `gradle :feature:home:testDebugUnitTest` → BUILD SUCCESSFUL, **9/9 tests**;
+  `gradle :app:compileDebugKotlin` → BUILD SUCCESSFUL (1 min 11 s);
+  `./scripts/detekt.sh` → exit 0, 0 issues; `runAudit` → **READY, 9.10/10**,
+  Phase 3 Architecture **4.0** (6 medium oversized-file findings: 1076 / 884 / 847 /
+  824 / 620 / 610 lines), startup quality 9.74.
+- Remaining oversized files for the next slices: `ProfileScreen.kt` (1076),
+  `EditorialConversation.kt` (884), `MainActivity.kt` (847), `ExploreScreen.kt` (824),
+  `GrowthCards.kt` (620), `AchievementsScreen.kt` (610).
+
 **Next highest-priority task:** confirm PR #53 CI green (Unit & Integration Tests),
 then E0-15 (create an API 35 AVD and run the device suites) or, if no emulator is
 feasible on this host, H1-3 follow-through (owner decision on the Dependabot queue)

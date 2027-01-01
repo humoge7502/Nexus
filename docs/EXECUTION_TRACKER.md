@@ -47,7 +47,7 @@ Gradle 8.14.3 (daemon JDK 21, toolchain JDK 17), Node 26.15.1, Python 3.12.10.
 
 | ID | Task | Status | Evidence |
 |---|---|---|---|
-| B2-1 | Split oversized source files (audit Phase 3, 7 files > 600 lines) to raise Architecture score | **NOT_STARTED** | Highest-leverage code item: audit 8.95 → each file split must keep tests + detekt green. Start with `HomeScreen.kt` (605) / `GrowthCards.kt` (620) / `AchievementsScreen.kt` (610). |
+| B2-1 | Split oversized source files (audit Phase 3, 7 files > 600 lines) to raise Architecture score | **IN_PROGRESS — 1 of 7 done** | Branch `refactor/extract-home-readiness-card` @ `06183f2`: `CareerReadinessCard` + `SourceCheckBand` extracted from `HomeScreen.kt` (604 → 434 lines) into `HomeReadinessCard.kt` (same package, `internal`). Verified on the branch: `:feature:home:testDebugUnitTest` **9/9**, `:app:compileDebugKotlin` BUILD SUCCESSFUL, detekt exit 0 (0 issues), `runAudit` → **READY 9.10/10**, Phase 3 **4.0**, 6 oversized files remain (ProfileScreen 1076, EditorialConversation 884, MainActivity 847, ExploreScreen 824, GrowthCards 620, AchievementsScreen 610). No PR opened yet. |
 | B2-2 | Crashlytics + consent copy + Timber release tree | **NOT_STARTED** | Crashlytics needs `google-services.json`/console (BLOCKED_OWNER for verification); Timber release tree is code-local. |
 | B2-3 | App Check (Play Integrity) in release | **BLOCKED_OWNER** | Console registration required. |
 | B2-4 | Restrict Firebase client API key by package + SHA-256 | **BLOCKED_OWNER** | Google Cloud Console. |
