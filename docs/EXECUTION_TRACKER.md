@@ -90,6 +90,6 @@ Gradle 8.14.3 (daemon JDK 21, toolchain JDK 17), Node 26.15.1, Python 3.12.10.
 | ID | Task | Status | Evidence |
 |---|---|---|---|
 | S3-1 | Static scans on the 2027-01-01 range | **VERIFIED** | gitleaks `2976cf0..HEAD` → 5 commits, no leaks; semgrep `p/kotlin` → 0 findings; bandit → 1 High (B324) + 27 Low (asserts in tests). `docs/AUDIT_2027-01-02_LOCAL_SCANS_AND_REVIEW.md`. |
-| S3-2 | Fix bandit High B324 (`stable_id` sha1) | **TESTED** (CI pending at session end) | PR #55, head `dab242b` (one file, 6+/1-): `usedforsecurity=False`, digest unchanged; pytest 9 passed; bandit High 0. |
+| S3-2 | Fix bandit High B324 (`stable_id` sha1) | **VERIFIED** | PR #55, head `dab242b` (one file, 6+/1-): `usedforsecurity=False`, digest unchanged; pytest 9 passed; bandit High 0; CI run `53189788543` → success (all jobs); squash-merged as `939b240`. |
 | S3-3 | Independent fresh-context reviewers (security + correctness) | **VERIFIED** | both returned `{"findings": []}`; no file:line to confirm. |
 | S3-4 | PR #55 rebased to a clean single commit | **VERIFIED** | peer commit `2afaa8f` had landed on the branch via the shared worktree → rebased `--onto master 2afaa8f` from a separate worktree, `--force-with-lease` (old head `2b8f43e` → `dab242b`); peer branch `feat/sagitta-platform-web-expansion` untouched. |
