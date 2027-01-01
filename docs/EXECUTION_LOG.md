@@ -157,10 +157,46 @@ Phase 3 = 7 × MEDIUM "Oversized source file": `ProfileScreen.kt` 1076,
 
 **Commits this session:** `c98fee9` (C1) — test fixes + README + strategic-analysis addendum + new lane docs; C2 — this execution-record update. Lane branch: `ops/phase0-baseline-2027-01-01`.
 
-**Not done this session (recorded in the tracker):** Firebase emulator suites
-(E0-14), emulator/device instrumentation (E0-15), release build + APK scan
-(E0-16), PR #25/#26 handling (H1-1, H1-2), Dependabot triage (H1-3).
+### 8. Firebase emulator suites — ✅ 13/13 rules, 10/10 emulator checks
 
-**Next highest-priority task:** H1-1/H1-2 — bring draft PR #25 and #26 up to
-date on master, verify, and put them to the owner for a merge/close decision;
-then E0-14 (Firebase emulator suites) and E0-15 if an emulator can be created.
+```
+cd backend/functions && npm run test:rules && npm run test:emulator
+```
+→ rules: `ℹ tests 13 · pass 13 · fail 0`, exit 0. Emulator integration:
+`ℹ tests 10 · pass 10 · fail 0`, exit 0. Both ran against the firebase-tools
+13.35.1 emulators on Node 26; matches the README row (E0-14 → VERIFIED).
+
+### 9. Draft PRs #25 / #26 refreshed; Dependabot queue triaged
+
+- **PR #25** (`design/nexus-career-command-center`): `origin/master` merged in
+  (merge `4043496`, no conflicts), pushed. Verified on the merged tree:
+  `gradle :feature:home:testDebugUnitTest` → **9/9 tests, 0 failures**
+  (BUILD SUCCESSFUL). Still a draft; `MERGEABLE`. Owner decides ready/merge/close.
+- **PR #26** (`codex/sagitta-transformation-roadmap-2026-11`): `origin/master`
+  merged in (merge `c84ee46`, no conflicts), pushed. Docs-only.
+- **Dependabot triage** (snapshot `open_prs_20270101.json`, 39 Dependabot PRs):
+  - **GREEN (2):** #45 cross-spawn 7.0.6→7.1.2; #49 node-forge 1.4.0→1.6.0.
+  - **NO CHECKS (14, all 2026-10-29, never ran CI):** #1, #2, #3, #7, #9, #10,
+    #11, #12, #13, #14, #15, #18, #19, #22.
+  - **CONFLICTING (2):** #5 actions/checkout, #8 actions/setup-java.
+  - **FAIL (21):** old CI runs — the Nov–Dec pushes fail Lint Check /
+    Production-Readiness Audit / Scraper / detekt; npm multi-bumps fail Backend
+    or Firebase Emulator. Each needs `gh pr update-branch` + CI, or closing.
+  - No merges/closures performed — owner decision (tracker H1-3).
+
+### 10. Lane branch + PR #53
+
+`ops/phase0-baseline-2027-01-01` pushed (C1 `c98fee9`, C2 `a8ee3f7`) and opened as
+**PR #53** (base `master`, not merged). GitHub CI on it: Backend Typecheck &
+Tests pass · Lint Check pass · Static Analysis (detekt) pass · ML Pipeline pass ·
+Scraper pass · Firebase Emulator Suites pass · Production-Readiness Audit pass ·
+Secret Scan pass · **Unit & Integration Tests** (the run that exercises the two
+test fixes on Linux) — result recorded in the tracker/chat when it completes.
+
+**Not done this session (recorded in the tracker):** emulator/device
+instrumentation (E0-15), release build + APK scan (E0-16), merging anything.
+
+**Next highest-priority task:** confirm PR #53 CI green (Unit & Integration Tests),
+then E0-15 (create an API 35 AVD and run the device suites) or, if no emulator is
+feasible on this host, H1-3 follow-through (owner decision on the Dependabot queue)
+and B2-1 (split oversized files to lift audit Phase 3).

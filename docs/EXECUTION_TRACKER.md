@@ -26,7 +26,7 @@ Gradle 8.14.3 (daemon JDK 21, toolchain JDK 17), Node 26.15.1, Python 3.12.10.
 | E0-11 | Fix environment-dependent test: `AuditOrchestratorTest` scanning `java.io.tmpdir` | **TESTED** | `buildAuditContext()` recursively scans `projectRoot`; the tests pointed it at `java.io.tmpdir`, which on this host holds 39,799+ entries (9,620 dirs still unscanned after 40 s) → `runTest` timeout (`UncompletedCoroutinesError`) and a 23-minute hang. Tests now use a fresh empty temp dir per test. `:audit-core:test` 16/16 in 51 s. Commit `c98fee9`. |
 | E0-12 | Reconcile README + strategic analysis with measured truth | **IMPLEMENTED** | `README.md`: opening 322/40 → 436/46; JVM row 428/64 → 436/65 (388+48), dated; audit row 9.10/4.0/six → 8.95/3.0/seven, dated; new "Re-measured on 2027-01-01 …" note listing commands and which rows were NOT re-run. `docs/NEXUS_STRATEGIC_ANALYSIS_2026-11-08.md`: dated addendum marking §6.1/§6.2 claims stale. Commit `c98fee9`. |
 | E0-13 | Write the lane's mission / tracker / log into the repo | **IMPLEMENTED** | `docs/MASTER_MISSION.md`, this file, `docs/EXECUTION_LOG.md`. |
-| E0-14 | Re-run Firebase emulator suites (`test:rules`, `test:emulator`) | **NOT_STARTED** | Needs firebase-tools emulator download; Node 26 vs engines 20. Try next if time allows. |
+| E0-14 | Re-run Firebase emulator suites (`test:rules`, `test:emulator`) | **VERIFIED** | `npm run test:rules` → **13/13 pass**, exit 0; `npm run test:emulator` → **10/10 pass**, exit 0 (firebase-tools 13.35.1 emulators on Node 26). `EXECUTION_LOG.md` §8. |
 | E0-15 | Re-run instrumentation / Compose UI / macrobenchmark suites on an emulator | **DEFERRED** | Needs an API 35 AVD + system image; not attempted this session. Device rows stay DOCUMENTED. |
 | E0-16 | Re-run release build (`assembleRelease`, signing, `apksigner`, secret scan) | **DEFERRED** | Needs the local upload keystore (not in this clone) — owner material. |
 
@@ -36,9 +36,9 @@ Gradle 8.14.3 (daemon JDK 21, toolchain JDK 17), Node 26.15.1, Python 3.12.10.
 
 | ID | Task | Status | Evidence |
 |---|---|---|---|
-| H1-1 | Draft PR #25 "Give the NEXUS home dashboard a branded editorial masthead" (Nov 3, +9 lines: `NexusWordmark` item in `HomeFeed` + 1 string) | **NOT_STARTED** | Draft, `MERGEABLE`, CI success at `7d4cdde`; branch is behind master (feed commits). Decide: rebase + verify, then owner marks ready / merges or closes. |
-| H1-2 | Draft PR #26 "docs: add Sagitta transformation engineering plan" (Nov 7, +412-line plan doc) | **NOT_STARTED** | Draft, `MERGEABLE`, CI success at `4cbb4c2`; behind master. This lane's mission is derived from it. |
-| H1-3 | Dependabot queue triage (30+ open PRs: npm `/backend/functions`, pip `/scripts/backend`, GitHub Actions, Gradle) | **NOT_STARTED** | Many fail CI (gradle bumps, some npm multi-bumps). Identify green + mergeable ones for the owner; leave decisions. |
+| H1-1 | Draft PR #25 "Give the NEXUS home dashboard a branded editorial masthead" (Nov 3, +9 lines: `NexusWordmark` item in `HomeFeed` + 1 string) | **TESTED** | `origin/master` merged into `design/nexus-career-command-center` (merge `4043496`, no conflicts) and pushed; `:feature:home:testDebugUnitTest` **9/9** on the merged tree. Still a draft, `MERGEABLE` — mark-ready / merge / close is the owner's call. |
+| H1-2 | Draft PR #26 "docs: add Sagitta transformation engineering plan" (Nov 7, +412-line plan doc) | **TESTED** | `origin/master` merged into `codex/sagitta-transformation-roadmap-2026-11` (merge `c84ee46`, no conflicts) and pushed; docs-only change so no build needed. Still a draft, `MERGEABLE` — owner's call. |
+| H1-3 | Dependabot queue triage (39 Dependabot PRs open) | **TESTED** (analysis) | Snapshot 2027-01-01: **2 GREEN** — #45 cross-spawn 7.0.6→7.1.2, #49 node-forge 1.4.0→1.6.0 (npm, `/backend/functions`); **14 NO CHECKS** (all created 2026-10-29, never ran CI: #1,2,3,7,9,10,11,12,13,14,15,18,19,22); **2 CONFLICTING** (#5 actions/checkout, #8 actions/setup-java); **the rest fail stale CI runs** (Lint Check / Production-Readiness Audit / Scraper / detekt on Nov–Dec pushes; npm multi-bumps fail Backend or Firebase Emulator). Merging is an owner decision. `EXECUTION_LOG.md` §9. |
 | H1-4 | Branch protection / repo settings (required checks, secret scanning, Dependabot security) | **BLOCKED_OWNER** | Settings change — owner action. |
 
 ---
