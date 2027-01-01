@@ -45,6 +45,7 @@ import com.nexus.domain.model.VerificationPolicy
 import com.nexus.domain.model.VerificationState
 import kotlin.math.roundToInt
 import com.nexus.designsystem.component.NexusIconButton
+import com.nexus.designsystem.component.NexusWordmark
 import com.nexus.designsystem.component.NexusPullToRefresh
 import com.nexus.designsystem.component.CareerIntelligenceOrbit
 import com.nexus.designsystem.component.OrbitDimension
@@ -122,6 +123,13 @@ private fun HomeFeed(
         contentPadding = PaddingValues(bottom = 24.dp),
         verticalArrangement = Arrangement.spacedBy(20.dp)
     ) {
+        item {
+            NexusWordmark(
+                label = stringResource(R.string.home_brand_label),
+                modifier = Modifier.padding(horizontal = 24.dp),
+            )
+        }
+
         item {
             GreetingSection(
                 userName = uiState.userName,
