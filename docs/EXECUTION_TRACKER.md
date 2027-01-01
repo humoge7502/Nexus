@@ -52,7 +52,7 @@ Gradle 8.14.3 (daemon JDK 21, toolchain JDK 17), Node 26.15.1, Python 3.12.10.
 | B2-2 | Crashlytics + consent copy + Timber release tree | **NOT_STARTED** | Crashlytics needs `google-services.json`/console (BLOCKED_OWNER for verification); Timber release tree is code-local. |
 | B2-3 | App Check (Play Integrity) in release | **BLOCKED_OWNER** | Console registration required. |
 | B2-4 | Restrict Firebase client API key by package + SHA-256 | **BLOCKED_OWNER** | Google Cloud Console. |
-| B2-5 | Paging 3 on long feeds | **DOCUMENTED as landed** | Strategic analysis (Nov 8) says Paging 3 landed on main feeds; verify against code before doing anything. |
+| B2-5 | Paging 3 on long feeds | **VERIFIED** (code check 2027-01-02) | paging-runtime/paging-compose deps in `feature:explore` + `feature:internships` (+ `feature:search`); `ExploreViewModel` builds `Pager(PagingConfig)` over `ExploreInternshipPagingSource`; `InternshipPagingSource` exists. No code change needed. |
 | B2-6 | Real consented cohort retraining | **BLOCKED_OWNER** | Needs real data + legal/privacy review. |
 | B2-7 | i18n (Hindi + regional) | **NOT_STARTED** | |
 | B2-8 | Reduced-motion + contrast + TalkBack audit | **DOCUMENTED** | Strategic analysis says an accessibility sweep ran Nov 8; re-verify before repeating. |
@@ -82,3 +82,14 @@ Gradle 8.14.3 (daemon JDK 21, toolchain JDK 17), Node 26.15.1, Python 3.12.10.
 | L2-3 | PR #25 (home masthead) relabelled + merged | **VERIFIED** | label `NEXUS / CAREER INTELLIGENCE` → `SAGITTA / CAREER INTELLIGENCE` (`b0a132b`, matches `auth_wordmark` / `onboarding_wordmark`); CI green incl. Instrumentation (API 35); squash `5d6c420`. |
 | L2-4 | PR #54 — B2-1 all seven oversized files split | **VERIFIED** | CI run `53160416633` on `4347559` → success (all jobs incl. Unit & Integration and Instrumentation Tests (API 35)); squash-merged as `2b64dac`. Audit on master: READY 10.0/10, Phase 3 10.0. |
 | H1-3 | Dependabot queue still open (no merges) | **NOT_STARTED** | owner decision pending. |
+
+---
+
+## Session 3 — 2027-01-02 (IST): local audit scans + independent review (startup-lifecycle Audit phase)
+
+| ID | Task | Status | Evidence |
+|---|---|---|---|
+| S3-1 | Static scans on the 2027-01-01 range | **VERIFIED** | gitleaks `2976cf0..HEAD` → 5 commits, no leaks; semgrep `p/kotlin` → 0 findings; bandit → 1 High (B324) + 27 Low (asserts in tests). `docs/AUDIT_2027-01-02_LOCAL_SCANS_AND_REVIEW.md`. |
+| S3-2 | Fix bandit High B324 (`stable_id` sha1) | **TESTED** (CI pending at session end) | PR #55, head `dab242b` (one file, 6+/1-): `usedforsecurity=False`, digest unchanged; pytest 9 passed; bandit High 0. |
+| S3-3 | Independent fresh-context reviewers (security + correctness) | **VERIFIED** | both returned `{"findings": []}`; no file:line to confirm. |
+| S3-4 | PR #55 rebased to a clean single commit | **VERIFIED** | peer commit `2afaa8f` had landed on the branch via the shared worktree → rebased `--onto master 2afaa8f` from a separate worktree, `--force-with-lease` (old head `2b8f43e` → `dab242b`); peer branch `feat/sagitta-platform-web-expansion` untouched. |

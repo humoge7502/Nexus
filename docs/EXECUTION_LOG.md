@@ -282,3 +282,25 @@ lane's edits.
 
 - PR #54 CI → squash-merge if green.
 - H1-3 Dependabot queue (owner decision); P2 backlog: i18n, portfolio export loop.
+
+---
+
+## Session 3 — 2027-01-02 (IST) · local audit scans + independent review (startup-lifecycle Audit)
+
+Scope: the 2027-01-01 range `2976cf0..3b8d330` + PR #55 branch.
+
+- `gitleaks git . --redact --no-banner --log-opts "2976cf0..HEAD"` → 5 commits, no leaks.
+- `semgrep scan --config p/kotlin --quiet <changed dirs>` → 0 findings (9 rules).
+- `bandit -r scripts/backend -q -f txt` → 1 High (B324 sha1 in `stable_id`) + 27 Low
+  (B101 asserts in `test_main.py`). Fixed with `usedforsecurity=False` (digest
+  unchanged) → bandit High 0, `pytest -q scripts/backend` 9 passed → PR #55.
+- Two fresh-context `delegate_task` reviewers (security, correctness) → both
+  `{"findings": []}`.
+- Shared-worktree race: peer commit `2afaa8f` (platform/, web/, docs — 101 files)
+  had become the parent of the bandit commit on `fix/bandit-sha1-stable-id`.
+  Rebased the branch onto master with `git rebase --onto master 2afaa8f` from a
+  separate `git worktree` (main tree untouched), `git branch -f` + `--force-with-lease`
+  push (`2b8f43e` → `dab242b`): PR #55 is again a one-file diff. Peer branch
+  `feat/sagitta-platform-web-expansion` (`a8a181f`) left as-is; no PR opened by the
+  peer yet.
+- Report: `docs/AUDIT_2027-01-02_LOCAL_SCANS_AND_REVIEW.md`.
