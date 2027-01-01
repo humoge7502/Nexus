@@ -48,7 +48,7 @@ Gradle 8.14.3 (daemon JDK 21, toolchain JDK 17), Node 26.15.1, Python 3.12.10.
 
 | ID | Task | Status | Evidence |
 |---|---|---|---|
-| B2-1 | Split oversized source files (audit Phase 3, 7 files > 600 lines) to raise Architecture score | **IN_PROGRESS — 1 of 7 done** | Branch `refactor/extract-home-readiness-card` @ `06183f2`: `CareerReadinessCard` + `SourceCheckBand` extracted from `HomeScreen.kt` (604 → 434 lines) into `HomeReadinessCard.kt` (same package, `internal`). Verified on the branch: `:feature:home:testDebugUnitTest` **9/9**, `:app:compileDebugKotlin` BUILD SUCCESSFUL, detekt exit 0 (0 issues), `runAudit` → **READY 9.10/10**, Phase 3 **4.0**, 6 oversized files remain (ProfileScreen 1076, EditorialConversation 884, MainActivity 847, ExploreScreen 824, GrowthCards 620, AchievementsScreen 610). No PR opened yet. |
+| B2-1 | Split oversized source files (audit Phase 3, 7 files > 600 lines) to raise Architecture score | **VERIFIED — 7 of 7 done** | PR #54 (branch `refactor/extract-home-readiness-card`): HomeScreen 604→468 (476 after #25) + HomeReadinessCard.kt; GrowthCards 619→530 + GrowthActionCards.kt; AchievementsScreen 609→550 + RecentUnlocks.kt; ExploreScreen 823→549 + ExploreCards.kt; MainActivity 846→579 + NexusNavGraph.kt; ProfileScreen 1075→549 + ProfileDetails.kt + ProfileSkillEditor.kt; EditorialConversation 883→520 + ResponseCards.kt. Verified after merging master (#25): `runAudit` **READY 10.0/10**, Phase 3 **10.0** (0 oversized files), JVM 436/65 0 failures, detekt 0 issues, `:app:compileDebugKotlin` OK. |
 | B2-2 | Crashlytics + consent copy + Timber release tree | **NOT_STARTED** | Crashlytics needs `google-services.json`/console (BLOCKED_OWNER for verification); Timber release tree is code-local. |
 | B2-3 | App Check (Play Integrity) in release | **BLOCKED_OWNER** | Console registration required. |
 | B2-4 | Restrict Firebase client API key by package + SHA-256 | **BLOCKED_OWNER** | Google Cloud Console. |
@@ -69,3 +69,16 @@ Gradle 8.14.3 (daemon JDK 21, toolchain JDK 17), Node 26.15.1, Python 3.12.10.
 | App Check / Crashlytics enablement / API-key restriction in consoles | `docs/LAUNCH_CHECKLIST.md`, §9 of the comprehensive analysis |
 | Physical-device performance baselines | NEXUS_COMPREHENSIVE_ANALYSIS §9 |
 | Legal/privacy review for real cohort data | NEXUS_COMPREHENSIVE_ANALYSIS §9 |
+
+
+---
+
+## Session 2 — 2027-01-01 evening (IST): PR backlog cleared, B2-1 finished
+
+| ID | Task | Status | Evidence |
+|---|---|---|---|
+| L2-1 | PR #53 (Phase 0) merged | **VERIFIED** | squash `e75f5a7` on master. |
+| L2-2 | PR #26 (Sagitta transformation plan) merged | **VERIFIED** | marked ready; squash `dddcecb`. |
+| L2-3 | PR #25 (home masthead) relabelled + merged | **VERIFIED** | label `NEXUS / CAREER INTELLIGENCE` → `SAGITTA / CAREER INTELLIGENCE` (`b0a132b`, matches `auth_wordmark` / `onboarding_wordmark`); CI green incl. Instrumentation (API 35); squash `5d6c420`. |
+| L2-4 | PR #54 — B2-1 all seven oversized files split | **TESTED** (CI pending at session end) | see B2-1 row; branch `refactor/extract-home-readiness-card`; audit 10.0/10 local. |
+| H1-3 | Dependabot queue still open (no merges) | **NOT_STARTED** | owner decision pending. |
