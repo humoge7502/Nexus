@@ -145,7 +145,12 @@ def extract_skills(description: str) -> List[str]:
 
 
 def stable_id(prefix: str, *parts: str) -> str:
-    digest = hashlib.sha1("\u0001".join(parts).encode("utf-8")).hexdigest()[:24]
+    # SHA-1 is a stable content fingerprint for deduplication, not a security
+    # primitive; usedforsecurity=False says so to scanners and to FIPS-mode
+    # OpenSSL without changing the digest (existing ids stay stable).
+    digest = hashlib.sha1(
+        "\u0001".join(parts).encode("utf-8"), usedforsecurity=False
+    ).hexdigest()[:24]
     return f"{prefix}_{digest}"
 
 
