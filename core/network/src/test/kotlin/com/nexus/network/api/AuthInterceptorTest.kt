@@ -56,7 +56,11 @@ class AuthInterceptorTest {
         authInterceptor.updateCachedToken(VALID_JWT)
         mockWebServer.enqueue(MockResponse().setResponseCode(200).setBody("{}"))
 
-        execute(mockWebServer.url("/").toString())
+        // Build the URL by hand: MockWebServer.url() derives the host from the
+        // loopback address's canonical hostname, which is not "localhost" on
+        // every OS (Windows can reverse-resolve 127.0.0.1 to another name), so
+        // the allowlisted host below would silently stop matching off CI.
+        execute("http://localhost:${mockWebServer.port}/")
 
         val recordedRequest = mockWebServer.takeRequest()
         assertEquals("Bearer $VALID_JWT", recordedRequest.getHeader("Authorization"))
