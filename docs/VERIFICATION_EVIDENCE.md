@@ -156,3 +156,15 @@ A reviewer pass inspected the first real GitHub Actions evidence for the `platfo
 ### Correction to the prior pass
 
 The prior pass's claim that the workflow changes were "verified" was limited to YAML parsing and a Node 26 local run; the `platform` and `web` CI jobs were in fact broken on the Node 22 the workflows pin, and the earlier `Sagitta Platform & Web CI` run `53179780572` on `fix/bandit-sha1-stable-id` had already failed for exactly this reason without it being noticed. The Node 22 claim in `docs/KNOWN_LIMITATIONS.md` L6 should be read together with this section.
+
+### Green remote run
+
+`gh workflow run platform-web-ci.yml --ref feat/sagitta-platform-web-expansion` produced **run 53197755053** on commit `58af56c`, conclusion **success** on a GitHub-hosted `ubuntu-26.04` runner with Node **v22.24.0**:
+
+| Job | Context | Outcome |
+|---|---|---|
+| `Platform API & Domain Tests` | `cd platform && npm test` → `node --test "test/*.test.mjs"` | pass (21 tests) |
+| `Web Apps & Static Audit Tests` | `node --test "web/tests/*.test.mjs"` | pass (24 tests) |
+| `Required Documentation Presence` | `bash .github/scripts/check-required-docs.sh` | pass (36 files) |
+
+This is the first GitHub Actions evidence for `platform/` and `web/`. Notes: the full `NEXUS CI Pipeline` (`ci.yml`) has not yet run these three jobs — `ci.yml` only triggers on `push` to `master`/`main`/`dev` or on pull requests into `master`/`main`, so the `platform`, `web` and `docs` jobs there execute when this branch is opened as a PR. The `hashFiles(...)` step guards were added to keep Dependabot PRs (whose base branch has no `platform/`, `web/` or `.github/scripts/`) from failing.

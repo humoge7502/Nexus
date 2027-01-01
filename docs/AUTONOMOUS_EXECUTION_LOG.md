@@ -115,3 +115,7 @@ Inspected the first real Actions evidence for the `platform`/`web` jobs and foun
 | `npm test` in `platform/` on Node 22.24.0 | 21 tests run | `Error: Cannot find module '.../platform/test'`, exit 1 (same run) | `platform/package.json` used `node --test test/` |
 
 Fixed by switching both to quoted globs (`node --test \"test/*.test.mjs\"`, `node --test \"web/tests/*.test.mjs\"`) in `platform/package.json`, `web/package.json` and both workflows, plus `if: hashFiles(...) != ''` step guards because `platform/`, `web/` and `.github/scripts/` exist only on this feature branch (Dependabot PRs into `master` would otherwise fail identically). Re-verified 21/21 and 24/24 under Node 22.24.0. No green remote run recorded yet.
+
+### Confirmed on GitHub Actions
+
+`gh workflow run platform-web-ci.yml --ref feat/sagitta-platform-web-expansion` → run **53197755053** on `58af56c`, **success** on ubuntu-26.04 / Node v22.24.0: `Platform API & Domain Tests` (21), `Web Apps & Static Audit Tests` (24), `Required Documentation Presence` (36) all passed. `ci.yml` still has not exercised these jobs — it only runs on push to `master`/`main`/`dev` or PRs into `master`/`main`.

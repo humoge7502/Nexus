@@ -61,8 +61,8 @@
 | X-04 | Feed pipeline → `opportunities` import | **NOT STARTED** | — |
 | X-05 | Institution SSO/SAML | **NOT STARTED** | — |
 | X-06 | PDF placement reports | **NOT STARTED** | — |
-| CI-01 | CI job for `platform/` | **IMPLEMENTED** | `.github/workflows/ci.yml` job `platform` + `.github/workflows/platform-web-ci.yml` job `platform-tests`, both guarded by `if: hashFiles('platform/package.json') != ''`; `platform/package.json` test script changed to `node --test "test/*.test.mjs"` (a bare `test/` directory fails on Node 22). Verified 21/21 under Node 22.24.0 locally; no green Actions run yet (run `53179780572` failed pre-fix) |
-| CI-02 | CI job for `web/` | **IMPLEMENTED** | `.github/workflows/ci.yml` job `web` + `.github/workflows/platform-web-ci.yml` job `web-tests`, both running `node --test "web/tests/*.test.mjs"` behind `if: hashFiles('web/package.json') != ''`; verified 24/24 under Node 22.24.0 locally; no green Actions run yet |
+| CI-01 | CI job for `platform/` | **TESTED** | `.github/workflows/ci.yml` job `platform` + `.github/workflows/platform-web-ci.yml` job `platform-tests`, both guarded by `if: hashFiles('platform/package.json') != ''`; `platform/package.json` test script is `node --test "test/*.test.mjs"`. Green on GitHub Actions: run `53197755053` job `Platform API & Domain Tests` succeeded on Node 22.24.0 (21/21 also verified locally) |
+| CI-02 | CI job for `web/` | **TESTED** | `.github/workflows/ci.yml` job `web` + `.github/workflows/platform-web-ci.yml` job `web-tests`, both running `node --test "web/tests/*.test.mjs"` behind `if: hashFiles('web/package.json') != ''`. Green on GitHub Actions: run `53197755053` job `Web Apps & Static Audit Tests` succeeded on Node 22.24.0 (24/24 also verified locally) |
 | CI-03 | Deploy pipeline for platform | **NOT STARTED** | — |
 | CI-04 | Android Gradle suite on a capable runner | **BLOCKED BY EXTERNAL DEPENDENCY** | Not run here |
 | CM-01 | Pricing catalog (11 plans, configurable) | **TESTED** | `billing.mjs` + tests |
@@ -80,10 +80,10 @@
 |---|---|
 | VERIFIED | 3 |
 | BLOCKED BY EXTERNAL DEPENDENCY | 10 |
-| TESTED | 19 |
-| IMPLEMENTED | 6 |
+| TESTED | 21 |
+| IMPLEMENTED | 4 |
 | NOT STARTED | 14 |
 | IN PROGRESS | 0 |
 | **Total rows** | **52** |
 
-Counts are a direct tally of the 52 `ID` rows above (`Select-String -Pattern '^\| [A-Z]+-\d+ \|'`). `VERIFIED` is reserved for pre-existing suites whose exact command output was recorded; the `platform/`/`web/` rows stay at `TESTED` because no CI, deployment or browser evidence exists.
+Counts are a direct tally of the 52 `ID` rows above (`Select-String -Pattern '^\| [A-Z]+-\d+ \|'`). `VERIFIED` is reserved for pre-existing suites whose exact command output was recorded; `CI-01`/`CI-02` sit at `TESTED` because GitHub Actions run `53197755053` is green but there is still no deployment or browser evidence.
