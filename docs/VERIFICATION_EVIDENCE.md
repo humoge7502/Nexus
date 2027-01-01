@@ -123,3 +123,36 @@ Branch `feat/sagitta-platform-web-expansion` (base `2afaa8f`). Scope: verify pro
 ### Project completeness verdict
 
 Implementation is **not** fully complete against the tracker: 14 `NOT STARTED` plus 10 `BLOCKED BY EXTERNAL DEPENDENCY` rows remain (`PL-16` email delivery, `PL-17` shared rate limiter, `PL-18` Postgres migration, `PL-19` graph query API, `W-05` browser DOM/a11y check, `X-01`–`X-06` integrations, `CI-03` deploy pipeline). CI coverage for the existing `platform/`, `web/` and `docs/` work was the remaining actionable item and was completed here.
+
+## 2027-01-02 — CI fix pass (Node 22 test-path regression)
+
+A reviewer pass inspected the first real GitHub Actions evidence for the `platform`/`web` jobs. The prior pass claimed the new jobs were "YAML-valid and locally green", which is true but insufficient: the local host runs Node **v26.15.1**, where `node --test <dir>` accepts a directory argument.
+
+| Input | Expected | Actual (before fix) | Root cause |
+|---|---|---|---|
+| `node --test web/tests/` on Node 22.24.0 | runs the 3 test files | `Error: Cannot find module '.../web/tests'`, `not ok 1 - web/tests`, exit 1 (run `53179780572`, job `Web Apps & Static Audit Tests`) | Node 22 treats a trailing-slash directory as a module path, not a test glob; directory arguments to `--test` only became valid in Node 23+ |
+| `npm test` in `platform/` on Node 22.24.0 | runs 21 tests | `Error: Cannot find module '.../platform/test'`, `not ok 1 - test`, exit 1 (same run, job `Platform API & Domain Tests`) | `platform/package.json` `"test": "node --test test/"` — same directory-argument assumption |
+
+### Fix
+
+- `platform/package.json` → `"test": "node --test \"test/*.test.mjs\""`
+- `web/package.json` → `"test": "node --test \"tests/*.test.mjs\""`
+- `.github/workflows/ci.yml` and `.github/workflows/platform-web-ci.yml` → `web` job/step now runs `node --test "web/tests/*.test.mjs"` (glob, quoted, identical behaviour on Node 22 and Node 26).
+- Added `if: hashFiles(...) != ''` step guards on the `platform`, `web` and `docs` steps in both workflows, because `platform/`, `web/` and `.github/scripts/` exist only on this feature branch — Dependabot PRs targeting `master` (where all three are absent) would otherwise fail with the same "Cannot find module" error.
+
+### Verification (Node 22.24.0, fetched via `npx -y node@22`)
+
+| Command | Observed |
+|---|---|
+| `cd platform && npx -y node@22 --test "test/*.test.mjs"` | **21 tests, 21 pass, 0 fail**, exit 0 |
+| `npx -y node@22 --test "web/tests/*.test.mjs"` | **24 tests, 24 pass, 0 fail**, exit 0 |
+| `cd platform && npx -y node@22 --test test/` | `Error: Cannot find module .../platform/test`, exit 1 — reproduces the CI failure |
+| `npx -y node@22 --test web/tests/` | `Error: Cannot find module .../web/tests`, exit 1 — reproduces the CI failure |
+| `node --test "web/tests/*.test.mjs"` (Node 26) | 24/24 pass, exit 0 — glob form is version-portable |
+| `npm --prefix web test` (Node 26) | 24/24 pass, exit 0 |
+| `python -c "import yaml; ..."` over `.github/workflows/*.yml` | all 5 files parse |
+| `bash .github/scripts/check-required-docs.sh` | `All 36 required documentation files present.`, exit 0 |
+
+### Correction to the prior pass
+
+The prior pass's claim that the workflow changes were "verified" was limited to YAML parsing and a Node 26 local run; the `platform` and `web` CI jobs were in fact broken on the Node 22 the workflows pin, and the earlier `Sagitta Platform & Web CI` run `53179780572` on `fix/bandit-sha1-stable-id` had already failed for exactly this reason without it being noticed. The Node 22 claim in `docs/KNOWN_LIMITATIONS.md` L6 should be read together with this section.

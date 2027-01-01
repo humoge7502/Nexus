@@ -61,8 +61,8 @@
 | X-04 | Feed pipeline → `opportunities` import | **NOT STARTED** | — |
 | X-05 | Institution SSO/SAML | **NOT STARTED** | — |
 | X-06 | PDF placement reports | **NOT STARTED** | — |
-| CI-01 | CI job for `platform/` | **IMPLEMENTED** | `.github/workflows/ci.yml` job `platform` + `.github/workflows/platform-web-ci.yml` job `platform-tests`; `cd platform && npm test` → 21/21 locally, not yet executed on GitHub Actions |
-| CI-02 | CI job for `web/` | **IMPLEMENTED** | `.github/workflows/ci.yml` job `web` + `.github/workflows/platform-web-ci.yml` job `web-tests`; `node --test web/tests/` → 24/24 locally, not yet executed on GitHub Actions |
+| CI-01 | CI job for `platform/` | **IMPLEMENTED** | `.github/workflows/ci.yml` job `platform` + `.github/workflows/platform-web-ci.yml` job `platform-tests`, both guarded by `if: hashFiles('platform/package.json') != ''`; `platform/package.json` test script changed to `node --test "test/*.test.mjs"` (a bare `test/` directory fails on Node 22). Verified 21/21 under Node 22.24.0 locally; no green Actions run yet (run `53179780572` failed pre-fix) |
+| CI-02 | CI job for `web/` | **IMPLEMENTED** | `.github/workflows/ci.yml` job `web` + `.github/workflows/platform-web-ci.yml` job `web-tests`, both running `node --test "web/tests/*.test.mjs"` behind `if: hashFiles('web/package.json') != ''`; verified 24/24 under Node 22.24.0 locally; no green Actions run yet |
 | CI-03 | Deploy pipeline for platform | **NOT STARTED** | — |
 | CI-04 | Android Gradle suite on a capable runner | **BLOCKED BY EXTERNAL DEPENDENCY** | Not run here |
 | CM-01 | Pricing catalog (11 plans, configurable) | **TESTED** | `billing.mjs` + tests |

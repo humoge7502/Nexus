@@ -8,7 +8,7 @@
 |---|---|---|
 | Shared platform API (SQLite) | `cd platform; node platform/src/server.mjs` (or `node platform/src/server.mjs` from repo root) | Implemented; listens on `:8787` by default |
 | Platform tests | `cd platform && npm test` | 19/19 pass |
-| Web tests | `node --test web/tests/` | 24/24 pass |
+| Web tests | `node --test "web/tests/*.test.mjs"` (quoted glob; a bare `web/tests/` directory fails on Node 22) | 24/24 pass |
 | Firebase Functions tests | `cd backend/functions && npm test` | 28/28 pass; `npx tsc --noEmit` exit 0 |
 | Feed pipeline tests | `cd feed-pipeline && node --test` | 24/24 pass |
 | Scraper tests | `cd scripts/backend && python -m pytest -q` | 9/9 pass |

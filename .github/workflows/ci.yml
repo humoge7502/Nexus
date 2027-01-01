@@ -96,6 +96,7 @@ jobs:
           node-version: '22'
       - name: Run platform tests (zero-dependency SQLite API)
         working-directory: platform
+        if: hashFiles('platform/package.json') != ''
         run: npm test
 
   web:
@@ -108,7 +109,8 @@ jobs:
         with:
           node-version: '22'
       - name: Run web tests (helpers, static audit, API contract, in-process E2E)
-        run: node --test web/tests/
+        if: hashFiles('web/package.json') != ''
+        run: node --test "web/tests/*.test.mjs"
 
   docs:
     name: Required Documentation Presence
@@ -117,6 +119,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Verify required docs exist
+        if: hashFiles('.github/scripts/check-required-docs.sh') != ''
         run: bash .github/scripts/check-required-docs.sh
 
   firebase:

@@ -104,3 +104,14 @@ Gradle/Android, instrumentation, macrobenchmark, Firebase emulator suites, ML re
 ## Prior sessions (referenced, not re-run)
 
 - `docs/EXECUTION_LOG.md` §1–§11 and `docs/EXECUTION_TRACKER.md` record the 2027-01-01 Phase 0 baseline re-measurements, PR #25/#26 refresh, Firebase emulator 13/13 and 10/10, CI run `53135066538`, and the home-readiness-card split on `refactor/extract-home-readiness-card`. Those claims belong to that lane; they were read, not re-verified in this session.
+
+## 2027-01-02 — CI fix pass (Node 22 test-path regression)
+
+Inspected the first real Actions evidence for the `platform`/`web` jobs and found them broken on the Node 22 they pin.
+
+| Input | Expected | Actual | Root cause |
+|---|---|---|---|
+| `node --test web/tests/` on Node 22.24.0 | 24 tests run | `Error: Cannot find module '.../web/tests'`, exit 1 (run `53179780572`) | Node 22 resolves a trailing-slash directory as a module path; directory args to `--test` are Node 23+ |
+| `npm test` in `platform/` on Node 22.24.0 | 21 tests run | `Error: Cannot find module '.../platform/test'`, exit 1 (same run) | `platform/package.json` used `node --test test/` |
+
+Fixed by switching both to quoted globs (`node --test \"test/*.test.mjs\"`, `node --test \"web/tests/*.test.mjs\"`) in `platform/package.json`, `web/package.json` and both workflows, plus `if: hashFiles(...) != ''` step guards because `platform/`, `web/` and `.github/scripts/` exist only on this feature branch (Dependabot PRs into `master` would otherwise fail identically). Re-verified 21/21 and 24/24 under Node 22.24.0. No green remote run recorded yet.
