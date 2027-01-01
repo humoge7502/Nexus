@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sagitta — Operator console</title>
+<meta name="description" content="Sagitta — Operator console — Sagitta evidence-backed readiness platform.">
+<link rel="stylesheet" href="../shared/design-system.css">
+<link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to main content</a>
+<header class="site-header"><div class="container nav">
+  <a class="brand" href="../public/index.html">Sagitta<span>.</span></a>
+  <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav">Menu</button>
+  <nav aria-label="Primary"><ul class="nav-links" id="primary-nav">
+    <li><a href="../public/index.html">Home</a></li>
+    <li><a href="#auth">Account</a></li>
+  </ul></nav>
+  <div class="row"><button class="btn btn-ghost btn-sm" type="button" data-theme-toggle aria-label="Toggle colour theme">Theme</button><button class="btn btn-secondary btn-sm" type="button" id="logout-btn">Sign out</button></div>
+</div></header>
+<main id="main" class="container stack" style="padding-top:24px">
+  <section id="auth-section" class="card stack">
+    <h1>Operator console</h1>
+    <p class="muted" id="register-hint">Platform owner sign-in only. Operator accounts are provisioned internally; there is no public self-registration for this console.</p>
+    <form id="login-form" novalidate>
+      <div class="field"><label for="login-email">Email</label><input id="login-email" name="email" type="email" required autocomplete="email"></div>
+      <div class="field"><label for="login-password">Password</label><input id="login-password" name="password" type="password" required autocomplete="current-password"></div>
+      <button class="btn btn-primary" type="submit">Sign in</button>
+    </form>
+    <form id="register-form" novalidate>
+      <div class="field"><label for="reg-name">Full name</label><input id="reg-name" name="fullName" required></div>
+      <div class="field"><label for="reg-email">Email</label><input id="reg-email" name="email" type="email" required></div>
+      <div class="field"><label for="reg-password">Password (min 8 characters)</label><input id="reg-password" name="password" type="password" required></div>
+      <button class="btn btn-secondary" type="submit">Create student account</button>
+    </form>
+    <div id="auth-status" role="status"></div>
+  </section>
+  <section id="workspace" hidden class="stack">
+    <div class="row between"><div><p class="eyebrow">Operator console</p><h2 id="whoami">—</h2></div><span id="tenant-badge" class="badge"></span></div>
+    <div class="tabs" role="tablist" aria-label="Workspace sections">
+      <button class="tab" role="tab" type="button" id="tab-analytics" aria-controls="panel-analytics" aria-selected="true" data-tab="analytics">Analytics</button>
+      <button class="tab" role="tab" type="button" id="tab-crm" aria-controls="panel-crm" aria-selected="false" data-tab="crm">Crm</button>
+      <button class="tab" role="tab" type="button" id="tab-verification" aria-controls="panel-verification" aria-selected="false" data-tab="verification">Verification</button>
+    </div>
+    <section id="panel-analytics" role="tabpanel" aria-labelledby="tab-analytics" class="stack" ><div id="view-analytics"><div class="state state-loading">Loading…</div></div></section>
+    <section id="panel-crm" role="tabpanel" aria-labelledby="tab-crm" class="stack" hidden><div id="view-crm"><div class="state state-loading">Loading…</div></div></section>
+    <section id="panel-verification" role="tabpanel" aria-labelledby="tab-verification" class="stack" hidden><div id="view-verification"><div class="state state-loading">Loading…</div></div></section>
+  </section>
+</main>
+<footer class="site-footer"><div class="container"><p>© Sagitta — readiness signals only; no placement guarantees.</p></div></footer>
+<script type="module" src="./app.js"></script>
+</body>
+</html>

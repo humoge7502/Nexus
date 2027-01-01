@@ -1,0 +1,15 @@
+{
+  "name": "sagitta-platform",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Sagitta shared backend foundation (zero-dependency Node ESM + node:sqlite)",
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "scripts": {
+    "test": "node --test test/",
+    "start": "node src/server.mjs"
+  },
+  "dependencies": {}
+}

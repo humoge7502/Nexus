@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sagitta — Student workspace</title>
+<meta name="description" content="Sagitta — Student workspace — Sagitta evidence-backed readiness platform.">
+<link rel="stylesheet" href="../shared/design-system.css">
+<link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to main content</a>
+<header class="site-header"><div class="container nav">
+  <a class="brand" href="../public/index.html">Sagitta<span>.</span></a>
+  <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav">Menu</button>
+  <nav aria-label="Primary"><ul class="nav-links" id="primary-nav">
+    <li><a href="../public/index.html">Home</a></li>
+    <li><a href="#auth">Account</a></li>
+  </ul></nav>
+  <div class="row"><button class="btn btn-ghost btn-sm" type="button" data-theme-toggle aria-label="Toggle colour theme">Theme</button><button class="btn btn-secondary btn-sm" type="button" id="logout-btn">Sign out</button></div>
+</div></header>
+<main id="main" class="container stack" style="padding-top:24px">
+  <section id="auth-section" class="card stack">
+    <h1>Student workspace</h1>
+    <p class="muted">Sign in to continue. No account? Create a student account below.</p>
+    <form id="login-form" novalidate>
+      <div class="field"><label for="login-email">Email</label><input id="login-email" name="email" type="email" required autocomplete="email"></div>
+      <div class="field"><label for="login-password">Password</label><input id="login-password" name="password" type="password" required autocomplete="current-password"></div>
+      <button class="btn btn-primary" type="submit">Sign in</button>
+    </form>
+    <form id="register-form" novalidate>
+      <div class="field"><label for="reg-name">Full name</label><input id="reg-name" name="fullName" required></div>
+      <div class="field"><label for="reg-email">Email</label><input id="reg-email" name="email" type="email" required></div>
+      <div class="field"><label for="reg-password">Password (min 8 characters)</label><input id="reg-password" name="password" type="password" required></div>
+      <button class="btn btn-secondary" type="submit">Create student account</button>
+    </form>
+    <div id="auth-status" role="status"></div>
+  </section>
+  <section id="workspace" hidden class="stack">
+    <div class="row between"><div><p class="eyebrow">Student workspace</p><h2 id="whoami">—</h2></div><span id="tenant-badge" class="badge"></span></div>
+    <div class="tabs" role="tablist" aria-label="Workspace sections">
+      <button class="tab" role="tab" type="button" id="tab-dashboard" aria-controls="panel-dashboard" aria-selected="true" data-tab="dashboard">Dashboard</button>
+      <button class="tab" role="tab" type="button" id="tab-evidence" aria-controls="panel-evidence" aria-selected="false" data-tab="evidence">Evidence</button>
+      <button class="tab" role="tab" type="button" id="tab-simulator" aria-controls="panel-simulator" aria-selected="false" data-tab="simulator">Simulator</button>
+      <button class="tab" role="tab" type="button" id="tab-assistant" aria-controls="panel-assistant" aria-selected="false" data-tab="assistant">Assistant</button>
+      <button class="tab" role="tab" type="button" id="tab-applications" aria-controls="panel-applications" aria-selected="false" data-tab="applications">Applications</button>
+      <button class="tab" role="tab" type="button" id="tab-opportunities" aria-controls="panel-opportunities" aria-selected="false" data-tab="opportunities">Opportunities</button>
+      <button class="tab" role="tab" type="button" id="tab-learning" aria-controls="panel-learning" aria-selected="false" data-tab="learning">Learning</button>
+      <button class="tab" role="tab" type="button" id="tab-plan" aria-controls="panel-plan" aria-selected="false" data-tab="plan">Plan</button>
+    </div>
+    <section id="panel-dashboard" role="tabpanel" aria-labelledby="tab-dashboard" class="stack" ><div id="view-dashboard"><div class="state state-loading">Loading…</div></div></section>
+    <section id="panel-evidence" role="tabpanel" aria-labelledby="tab-evidence" class="stack" hidden><div id="view-evidence"><div class="state state-loading">Loading…</div></div></section>
+    <section id="panel-simulator" role="tabpanel" aria-labelledby="tab-simulator" class="stack" hidden><div id="view-simulator"><div class="state state-loading">Loading…</div></div></section>
+    <section id="panel-assistant" role="tabpanel" aria-labelledby="tab-assistant" class="stack" hidden><div id="view-assistant"><div class="state state-loading">Loading…</div></div></section>
+    <section id="panel-applications" role="tabpanel" aria-labelledby="tab-applications" class="stack" hidden><div id="view-applications"><div class="state state-loading">Loading…</div></div></section>
+    <section id="panel-opportunities" role="tabpanel" aria-labelledby="tab-opportunities" class="stack" hidden><div id="view-opportunities"><div class="state state-loading">Loading…</div></div></section>
+    <section id="panel-learning" role="tabpanel" aria-labelledby="tab-learning" class="stack" hidden><div id="view-learning"><div class="state state-loading">Loading…</div></div></section>
+    <section id="panel-plan" role="tabpanel" aria-labelledby="tab-plan" class="stack" hidden><div id="view-plan"><div class="state state-loading">Loading…</div></div></section>
+  </section>
+</main>
+<footer class="site-footer"><div class="container"><p>© Sagitta — readiness signals only; no placement guarantees.</p></div></footer>
+<script type="module" src="./app.js"></script>
+</body>
+</html>

@@ -1,0 +1,74 @@
+name: Sagitta Platform & Web CI
+
+on:
+  push:
+    branches: [master, main]
+    paths:
+      - 'platform/**'
+      - 'web/**'
+      - 'docs/**'
+      - '.github/workflows/platform-web-ci.yml'
+  pull_request:
+    branches: [master, main]
+    paths:
+      - 'platform/**'
+      - 'web/**'
+      - 'docs/**'
+      - '.github/workflows/platform-web-ci.yml'
+
+jobs:
+  platform-tests:
+    name: Platform API & Domain Tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Run platform tests (zero-dependency SQLite API)
+        working-directory: platform
+        run: npm test
+
+  web-tests:
+    name: Web Apps & Static Audit Tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Run web tests (helpers, static link/a11y audit, API contract)
+        run: node --test web/tests/
+
+  docs-check:
+    name: Required Documentation Presence
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify required docs exist
+        run: |
+          test -f docs/MASTER_SYSTEM_AUDIT.md
+          test -f docs/IMPLEMENTATION_GAP_ANALYSIS.md
+          test -f docs/PRODUCT_REQUIREMENTS.md
+          test -f docs/MASTER_ARCHITECTURE.md
+          test -f docs/MASTER_IMPLEMENTATION_PLAN.md
+          test -f docs/ACCEPTANCE_CRITERIA.md
+          test -f docs/AUTONOMOUS_EXECUTION_LOG.md
+          test -f docs/MASTER_IMPLEMENTATION_TRACKER.md
+          test -f docs/KNOWN_LIMITATIONS.md
+          test -f docs/VERIFICATION_EVIDENCE.md
+          test -f docs/acquisition/ACQUISITION_STRATEGY.md
+          test -f docs/acquisition/BUYER_MAP.md
+          test -f docs/acquisition/STRATEGIC_VALUE_ANALYSIS.md
+          test -f docs/acquisition/ACQUISITION_DATA_ROOM_INDEX.md
+          test -f docs/acquisition/IP_OWNERSHIP_AUDIT.md
+          test -f docs/acquisition/FINANCIAL_DUE_DILIGENCE.md
+          test -f docs/acquisition/TECHNICAL_DUE_DILIGENCE.md
+          test -f docs/acquisition/SECURITY_DUE_DILIGENCE.md
+          test -f docs/acquisition/PRIVACY_DUE_DILIGENCE.md
+          test -f docs/acquisition/INTEGRATION_PLAYBOOK.md
+          test -f docs/acquisition/ACQUISITION_PRESENTATION.md
+          echo "All required documentation files present."

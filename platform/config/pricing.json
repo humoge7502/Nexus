@@ -1,0 +1,29 @@
+{
+  "version": "1.0.0",
+  "currency": "INR",
+  "minor_unit": "paise",
+  "supported_currencies": ["INR", "USD"],
+  "fx_reference": { "base": "INR", "rates": { "INR": 1, "USD": 0.012 } },
+  "student_tiers": {
+    "free": { "id": "student_free", "name": "Free", "amount_minor": 0, "interval": "month", "features": ["readiness_basic", "evidence_5", "opportunities_list"] },
+    "plus_monthly": { "id": "student_plus_monthly", "name": "Student Plus", "amount_minor": 14900, "interval": "month", "features": ["readiness_full", "evidence_unlimited", "ai_coach", "scenario_simulator"] },
+    "annual": { "id": "student_annual", "name": "Student Annual", "amount_minor": 99900, "interval": "year", "features": ["readiness_full", "evidence_unlimited", "ai_coach", "scenario_simulator", "priority_support"] },
+    "career_pro_annual": { "id": "career_pro_annual", "name": "Career Pro", "amount_minor": 199900, "interval": "year", "features": ["readiness_full", "evidence_unlimited", "ai_coach", "scenario_simulator", "interview_prep_pro", "employer_visibility_optin"] }
+  },
+  "institution_packages": {
+    "pilot": { "id": "inst_pilot", "name": "Pilot", "amount_minor": 7500000, "interval": "year", "seats": 250, "features": ["cohorts", "readiness_analytics", "interventions"] },
+    "campus": { "id": "inst_campus", "name": "Campus", "amount_minor": 25000000, "interval": "year", "seats": 2000, "features": ["cohorts", "readiness_analytics", "interventions", "placement_reports", "sso_ready"] },
+    "enterprise_campus": { "id": "inst_enterprise", "name": "Enterprise Campus", "amount_minor": 75000000, "interval": "year", "seats": 10000, "features": ["cohorts", "readiness_analytics", "interventions", "placement_reports", "sso_ready", "custom_scoring_models", "dedicated_support"] }
+  },
+  "employer_plans": {
+    "paid_role_listing": { "id": "emp_role_listing", "name": "Paid Role Listing", "amount_minor": 499900, "interval": "one_time", "features": ["verified_role_listing", "30_day_visibility"] },
+    "featured_role": { "id": "emp_featured_role", "name": "Featured Role", "amount_minor": 999900, "interval": "one_time", "features": ["verified_role_listing", "featured_placement", "60_day_visibility"] },
+    "annual_talent_dashboard": { "id": "emp_talent_dashboard", "name": "Annual Talent Dashboard", "amount_minor": 15000000, "interval": "year", "features": ["consent_aware_search", "pipeline_analytics", "shortlists"] },
+    "assessment_contract": { "id": "emp_assessment_contract", "name": "Assessment Contract", "amount_minor": 50000000, "interval": "year", "features": ["custom_assessments", "verified_evidence_pipeline", "outcome_reporting"] }
+  },
+  "usd_ready": {
+    "student_annual_usd_minor": 1999,
+    "employer_role_listing_usd_minor": 9900,
+    "note": "All amounts are stored in minor currency units (paise for INR, cents for USD)."
+  }
+}

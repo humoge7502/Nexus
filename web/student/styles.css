@@ -1,0 +1,5 @@
+/* student workspace overrides */
+#workspace .card h2 { margin-bottom: 8px; }
+.form-inline { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; align-items: end; }
+.list-reset { list-style: none; margin: 0; padding: 0; }
+.list-reset li { border-bottom: 1px solid var(--border); padding: 10px 0; display: flex; justify-content: space-between; gap: 12px; align-items: center; flex-wrap: wrap; }
