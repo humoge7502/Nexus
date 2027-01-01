@@ -227,3 +227,56 @@ Base `master` @ `2976cf0`; commit `06183f2`; branch pushed, no PR yet.
 then E0-15 (create an API 35 AVD and run the device suites) or, if no emulator is
 feasible on this host, H1-3 follow-through (owner decision on the Dependabot queue)
 and B2-1 (split oversized files to lift audit Phase 3).
+
+---
+
+## Session 2 — 2027-01-01 evening (IST) · PR backlog cleared, B2-1 finished
+
+**Start state:** master `dddcecb` (#53 + #26 merged); `refactor/extract-home-readiness-card` at `06183f2` (home split only); #25 draft at `b0a132b`.
+
+### 1. PR backlog
+
+- **PR #53** (Phase 0) → squash-merged as `e75f5a7`.
+- **PR #26** (transformation plan) → marked ready, squash-merged as `dddcecb`.
+- **PR #25** (home masthead) — one correction before merge: its masthead label read
+  `NEXUS / CAREER INTELLIGENCE` while every other user-facing wordmark reads `SAGITTA`
+  (`auth_wordmark`, `onboarding_wordmark`); changed to `SAGITTA / CAREER INTELLIGENCE`
+  in `b0a132b` (repo/code identifiers keep the Nexus name per DESIGN_DIRECTION.md).
+  CI green on `b0a132b` (all jobs incl. Instrumentation Tests (API 35)); marked ready,
+  squash-merged as `5d6c420`.
+
+### 2. B2-1 — all seven oversized source files split (PR #54)
+
+| File | Before | After | Extracted to (lines) |
+|---|---:|---:|---|
+| `feature/home/.../HomeScreen.kt` | 604 | 468 → 476 after #25 | `HomeReadinessCard.kt` (174) |
+| `feature/growth/.../GrowthCards.kt` | 619 | 530 | `GrowthActionCards.kt` (119) |
+| `feature/achievements/.../AchievementsScreen.kt` | 609 | 550 | `RecentUnlocks.kt` (95) |
+| `feature/explore/.../ExploreScreen.kt` | 823 | 549 | `ExploreCards.kt` (324) |
+| `app/.../MainActivity.kt` | 846 | 579 | `NexusNavGraph.kt` (317) |
+| `feature/profile/.../ProfileScreen.kt` | 1075 | 549 | `ProfileDetails.kt` (535) + `ProfileSkillEditor.kt` (96) |
+| `core/designsystem/.../EditorialConversation.kt` | 883 | 520 | `ResponseCards.kt` (416) |
+
+**Correction to §11 and tracker row B2-1:** the home split left `HomeScreen.kt` at
+**468** lines, not 434 (miscount in that entry). It is 476 after #25's 8-line
+masthead is merged. All other sizes in the table are `wc -l` verified.
+
+Verified after merging `origin/master` (incl. #25) into the branch (`eb06c92`):
+- `runAudit` → **READY 10.0/10**, Phase 3 Architecture **10.0** ("Layering and size
+  checks passed"), startup quality 10.0, **0 oversized files** (master: 8.95 / 3.0 / 7).
+- Full JVM suite → **436 tests / 65 suites, 0 failures**; `:feature:home` 9/9.
+- `./scripts/detekt.sh` exit 0 (0 issues); `:app:compileDebugKotlin` BUILD SUCCESSFUL.
+- PR #54 opened; CI run queued at session end.
+
+### 3. Peer note
+
+Antigravity's peer has extended beyond `platform/`: untracked `web/`,
+`.github/workflows/platform-web-ci.yml`, more `docs/*.md`, and an **uncommitted**
+`README.md` change ("Platform & Web Layer (2027)" section). Left unstaged by this
+lane; the README commit in this session was made from a blob carrying only this
+lane's edits.
+
+### 4. Next
+
+- PR #54 CI → squash-merge if green.
+- H1-3 Dependabot queue (owner decision); P2 backlog: i18n, portfolio export loop.

@@ -169,7 +169,7 @@ the backend is deployed.
 | Release build | `./gradlew :app:assembleRelease` | **signed, minified, verified with `apksigner`** |
 | Baseline profile | `./gradlew :app:generateBaselineProfile` | embedded as `assets/dexopt/baseline.prof` |
 | Secret scan | zip/string scan of the release APK | no upstream AI key material |
-| Production audit | `./gradlew runAudit` | **READY, 8.95/10** (Phase 3 Architecture 3.0 — seven oversized source files) — re-measured 2027-01-01 |
+| Production audit | `./gradlew runAudit` | **READY, 10.0/10** (all eight phases 10.0 — the seven oversized source files were split in #54) — re-measured 2027-01-01 |
 | Static analysis | `./scripts/detekt.sh` | **blocking, exit 0** against a reviewed baseline (`config/detekt/baseline.xml`) |
 
 Re-measured on 2027-01-01 from master `2976cf0` (JDK 21 daemon, JDK 17
@@ -177,7 +177,8 @@ toolchain, Android SDK 36, Node 26, Python 3.12): the JVM suites
 (436 tests / 65 suites), backend `npm test` 28/28 with `tsc` clean, scraper
 pytest 9/9, ML dataset reproducibility (24,000 rows, sha256 `7625e344…`) and
 training smoke (holdout ROC-AUC 0.8614), detekt (exit 0) and the production
-audit above. The on-device, Firebase-emulator, release-build and macrobenchmark
+audit above (after the oversized-file split in #54 the audit reads READY 10.0/10 —
+Phase 3 10.0, 0 oversized files). The on-device, Firebase-emulator, release-build and macrobenchmark
 rows are the documented results of the last AVD `NexusApi35` run and were not
 re-run in this pass. Full commands and results: `docs/EXECUTION_LOG.md`.
 
