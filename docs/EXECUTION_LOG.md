@@ -171,9 +171,12 @@ cd backend/functions && npm run test:rules && npm run test:emulator
 - **PR #25** (`design/nexus-career-command-center`): `origin/master` merged in
   (merge `4043496`, no conflicts), pushed. Verified on the merged tree:
   `gradle :feature:home:testDebugUnitTest` → **9/9 tests, 0 failures**
-  (BUILD SUCCESSFUL). Still a draft; `MERGEABLE`. Owner decides ready/merge/close.
+  (BUILD SUCCESSFUL); GitHub CI run `53133451907` → **success** (all jobs incl.
+  Unit & Integration Tests and Instrumentation Tests (API 35)). Still a draft;
+  `MERGEABLE`. Owner decides ready/merge/close.
 - **PR #26** (`codex/sagitta-transformation-roadmap-2026-11`): `origin/master`
-  merged in (merge `c84ee46`, no conflicts), pushed. Docs-only.
+  merged in (merge `c84ee46`, no conflicts), pushed. Docs-only; CI run
+  `53133521518` → **success** (all jobs).
 - **Dependabot triage** (snapshot `open_prs_20270101.json`, 39 Dependabot PRs):
   - **GREEN (2):** #45 cross-spawn 7.0.6→7.1.2; #49 node-forge 1.4.0→1.6.0.
   - **NO CHECKS (14, all 2026-10-29, never ran CI):** #1, #2, #3, #7, #9, #10,
@@ -186,12 +189,18 @@ cd backend/functions && npm run test:rules && npm run test:emulator
 
 ### 10. Lane branch + PR #53
 
-`ops/phase0-baseline-2027-01-01` pushed (C1 `c98fee9`, C2 `a8ee3f7`) and opened as
-**PR #53** (base `master`, not merged). GitHub CI on it: Backend Typecheck &
-Tests pass · Lint Check pass · Static Analysis (detekt) pass · ML Pipeline pass ·
-Scraper pass · Firebase Emulator Suites pass · Production-Readiness Audit pass ·
-Secret Scan pass · **Unit & Integration Tests** (the run that exercises the two
-test fixes on Linux) — result recorded in the tracker/chat when it completes.
+`ops/phase0-baseline-2027-01-01` pushed (C1 `c98fee9`, C2 `a8ee3f7`, C3 `47a18a8`)
+and opened as **PR #53** (base `master`, not merged). GitHub CI run `53135066538`
+on `47a18a8` → **success, every job green**: Backend Typecheck & Tests 1m19s ·
+Build Debug APK 7m28s · Firebase Emulator Suites 1m56s · **Instrumentation Tests
+(API 35) 18m01s** · Lint Check 6m59s · ML Pipeline Reproducibility 19s ·
+Production-Readiness Audit 2m07s · Scraper Security Tests 24s · Secret Scan 10s ·
+Static Analysis (detekt) 15s · **Unit & Integration Tests 7m03s** (the Linux run
+that exercises the two test fixes). Release Build Verification skipped on PRs (no
+signing secrets, by design). The Instrumentation Tests job also re-confirms the
+on-device suites on an API 35 emulator. C4 `556eaa7` and C5 (this update) are
+docs-only; pushing them restarts the PR CI run — the cited green run is the
+code-bearing commit `47a18a8`.
 
 **Not done this session (recorded in the tracker):** emulator/device
 instrumentation (E0-15), release build + APK scan (E0-16), merging anything.
