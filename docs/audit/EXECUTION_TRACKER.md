@@ -13,6 +13,8 @@
 | E-04 | JVM counts regenerated (437/65) + `count_jvm_tests.py` | NOT_STARTED | docs say 436; `TESTING.md` cites a missing script |
 | E-05 | restore 4 `master` doc facts; bring branch up to date with `master` | NOT_STARTED | branch is 6 ahead / 4 behind; README audit line reverted |
 | E-06 | feed-pipeline job in `ci.yml` (quoted glob) | NOT_STARTED | tests only run in the 6-hourly cron |
+| E-07 | `bandit -r scripts/backend` exits 1 (1 High B324 at `main.py:148`); `master` fixed it in `939b240` — merge + make bandit a CI gate | NOT_STARTED | S-09; `bandit` run 2027-01-02 |
+| E-08 | `gitleaks` allowlist for 2 false positives + CI gate | NOT_STARTED | S-10; `gitleaks` run 2027-01-02 |
 
 ## Phase 1 — platform security defaults
 
@@ -72,13 +74,14 @@
 
 | ID | Task | Status | Evidence |
 |---|---|---|---|
-| SA-01 | Baseline measured (6 suites + coverage + audit + detekt) | **VERIFIED** | `docs/audit/BASELINE.md` §2, raw logs `build/audit-baseline/` |
+| SA-01 | Baseline measured (6 suites + coverage + audit + detekt + bandit + gitleaks) | **VERIFIED** | `docs/audit/BASELINE.md` §2-§3, raw logs `build/audit-baseline/` and `build/audit-verify/` |
 | SA-02 | Architecture gap analysis | **VERIFIED** | `docs/audit/ARCHITECTURE_GAP_ANALYSIS.md` |
 | SA-03 | Security gap analysis | **VERIFIED** | `docs/audit/SECURITY_GAP_ANALYSIS.md` |
 | SA-04 | Testing gap analysis | **VERIFIED** | `docs/audit/TESTING_GAP_ANALYSIS.md` |
 | SA-05 | Product gap analysis | **VERIFIED** | `docs/audit/PRODUCT_GAP_ANALYSIS.md` |
 | SA-06 | Master execution plan | **VERIFIED** | `docs/audit/MASTER_EXECUTION_PLAN.md` |
 | SA-07 | Mission board files | **VERIFIED** | `MISSION_MASTER.md`, `AGENT_ASSIGNMENTS.md`, `BLOCKERS.md`, `docs/audit/EXECUTION_TRACKER.md`, `docs/audit/EXECUTION_LOG.md` |
+| SA-08 | Independent review pass: every baseline number re-run; ~14 doc errors corrected (bandit/gitleaks were never actually run — bandit is RED, gitleaks has 2 false-positive leaks; "no bash on host" was false; `nosniff`/`x-frame-options` already present; `hasEmployerSearchConsent` already reads the latest row; freshness band already per-item `verifiedAt`; detekt blame attribution wrong; `DEPLOYMENT.md` never reconciled; B2-5 cited to the wrong file; T-10 severity mismatch) | **VERIFIED** | `docs/audit/EXECUTION_LOG.md` review-pass table R1-R15 |
 
 ## GitHub state at audit time
 

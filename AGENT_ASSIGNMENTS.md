@@ -11,7 +11,7 @@ Each row is a work lane with a single owner role and the files it may touch. Ite
 | C — Platform API | Platform Node | `platform/**` | E-10, E-11, E-13, E-14, E-15, E-16, E-30, E-33, E-34, E-40 (code half), E-41 | `web/**`, `backend/**` |
 | D — Web apps | Web | `web/**` | E-21 (browser smoke), E-42 (pricing copy + mirror test), E-40 (banner) | `platform/**` |
 | E — Android breadth | Android | `feature/**/src/androidTest`, `core/**` | E-22 (5 Compose UI suites), E-31 (PlatformApi, depends E-30), E-35 (paging) | `backend/**` |
-| F — CI & tooling | CI | `.github/workflows/**`, `scripts/**`, `audit-*`, `phase-analyzers` | E-03, E-06, E-23, E-04 (`scripts/count_jvm_tests.py`) | application code |
+| F — CI & tooling | CI | `.github/workflows/**`, `scripts/**`, `audit-*`, `phase-analyzers` | E-03, E-06, E-23, E-04 (`scripts/count_jvm_tests.py`), E-07 (bandit CI gate), E-08 (gitleaks allowlist) | application code |
 | G — Docs & reconciliation | Docs | `README.md`, `TESTING.md`, `docs/**` | E-04 (doc counts), E-05 (restore `master` facts), P-04/P-05 docs | code (except doc-only strings) |
 | H — Owner / external | Owner | console, keys, accounts | O-01 … O-08 in `BLOCKERS.md` | — |
 

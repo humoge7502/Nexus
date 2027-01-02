@@ -13,7 +13,7 @@
 | AI coach (Blaze-free Worker) | Deployed (`sagitta-ai.workers.dev` per `LAUNCH_CHECKLIST.md` Step 3); server quota now per-isolate 40/day (`sagitta-ai/src/index.ts:56-72`) | source + doc |
 | Opportunity feed | Live: `feed/opportunities.json` refreshed by cron every 6 h; last refresh `2027-01-01T06:41:19Z`, 23 internships / 53 hackathons (`feed/meta.json`) | file |
 | `platform/` API | Runs locally only (`node platform/src/server.mjs`, port 8787); 22/22 tests; **not deployed** | `docs/KNOWN_LIMITATIONS.md` L6 |
-| `web/` sites + 4 consoles | Static, served locally only; 22/22? no — 24/24 tests; no browser verification | `web/tests/` |
+| `web/` sites + 4 consoles | Static, served locally only; **24/24** tests (3 files: static-HTML audit, route contract, in-process E2E); no browser verification | `web/tests/` |
 | Payments | Plan catalog + stub checkout; `checkout.<provider>.example` URLs; no provider keys | `platform/src/billing.mjs:22` |
 | Email | verify/reset are `{queued:true}` no-ops | `platform/src/server.mjs:63-64` |
 
@@ -56,7 +56,7 @@
 
 ## P-05 — Pricing fallback mirror is complete but the docs say it is 8/11
 - **Severity:** Medium (docs)
-- **Evidence:** `web/shared/render.js:5-19` contains all 11 plans (4+3+4) matching `platform/config/pricing.json` (`student=4 inst=3 emp=4`). `docs/ACCEPTANCE_CRITERIA.md` H2, `docs/MASTER_IMPLEMENTATION_PLAN.md` P2-6, `docs/MASTER_IMPLEMENTATION_TRACKER.md` W-06 and `docs/IMPLEMENTATION_GAP_ANALYSIS.md` G9 all say 8/11.
+- **Evidence:** `web/shared/render.js:2-20` contains all 11 plans (4+3+4) matching `platform/config/pricing.json` (`student=4 inst=3 emp=4`). `docs/ACCEPTANCE_CRITERIA.md` H2, `docs/MASTER_IMPLEMENTATION_PLAN.md` P2-6, `docs/MASTER_IMPLEMENTATION_TRACKER.md` W-06 and `docs/IMPLEMENTATION_GAP_ANALYSIS.md` G9 all say 8/11.
 - **Fix:** update the four docs to "11/11 present; mirror is a static duplicate, keep it in sync" and add a test that compares the two sets.
 - **Regression test:** `web/tests/web.test.mjs` — flatten the fallback keys and deep-equal against `pricing.json` plan ids.
 - **Owner:** web/docs.
@@ -79,10 +79,9 @@
 
 ## P-08 — The opportunity feed is real but small, and freshness is not user-visible beyond 48 h / 7 d
 - **Severity:** Medium
-- **Evidence:** `feed/meta.json` — 23 internships, 53 hackathons, `generatedAt 2027-01-01T06:41:19Z` (≈30 h old at audit time; still inside the 6 h cron expectation? no — the cron runs every 6 h, so a 30 h-old file means the last few cron runs produced no change or failed). `docs/DESIGN_DIRECTION.md` §9 specifies a Source-check band at >48 h / >7 d.
-- **Root cause for the 30 h age:** the cron commits only when the feed changes *(`feed-refresh.yml` "Feed unchanged; nothing to publish")*, so `generatedAt` legitimately lags. That is fine, but the band calculation must use `verifiedAt` per item, not `meta.generatedAt`.
-- **Proposed fix:** verify `HomeReadinessCard`/`SourceCheckBand` uses per-item `verifiedAt`; add a unit test with a 3-day-old and an 8-day-old item.
-- **Regression test:** `feature:home` test fixture with aged `verifiedAt`.
+- **Evidence:** `feed/meta.json` — 23 internships, 53 hackathons, `generatedAt 2027-01-01T06:41:19Z`. That is ~30 h before the audit clock, which looks like a missed 6 h cron but is not: `feed-refresh.yml` only commits when the feed content changes ("Feed unchanged; nothing to publish"), so `generatedAt` legitimately lags. **Correction to an earlier draft of this document:** the freshness band is already computed from per-item `verifiedAt`, not from `meta.generatedAt` — `feature/home/.../HomeScreen.kt:217-220` takes `todayOpportunities.mapNotNull { it.verifiedAt }.maxOrNull()` and passes it to `VerificationPolicy.stateOf`; bands are 48 h stale / 7 d expired (`core/domain/.../VerificationState.kt:40-51`, matching `docs/DESIGN_DIRECTION.md:231-232`). What is actually missing is a test, not an implementation change.
+- **Proposed fix:** add `VerificationPolicy` boundary tests (3-day-old to STALE, 8-day-old to EXPIRED). No production code change.
+- **Regression test:** JVM unit test on the pure `VerificationPolicy` object, not a Compose test.
 - **Owner:** home feature.
 - **Dependencies:** none.
 
@@ -99,15 +98,17 @@
 | Severity | Count | IDs |
 |---|---|---|
 | Critical | 2 | P-01, P-02 |
-| High | 3 | P-03, P-09, and §1 "platform/web undeployed" |
+| High | 2 | P-03, P-09 |
 | Medium | 4 | P-04, P-05, P-06, P-08 |
 | Low | 1 | P-07 |
+
+(`platform/` + `web/` being undeployed is captured once as B-10 in `BLOCKERS.md`; an earlier draft of this roll-up counted it as an untracked third High.)
 
 ## What is genuinely shippable today
 The Android app (signed release published, live AI Worker, live feed) and the `platform/` + `web/` demo (local only). The commercial loop (pay, email, SSO, deploy, real cohort data) is blocked on owner accounts, money and counsel — not on code.
 
 ## Smallest code-local product fixes, in order
 1. P-05 + P-04 — make the docs and the pricing page agree; both are one commit and one test.
-2. P-08 — confirm the freshness band reads per-item `verifiedAt`, with a test.
+2. P-08 — add the missing `VerificationPolicy` boundary test (implementation already correct).
 3. P-01 code half — provider adapter that fails closed with a visible banner.
 4. P-02 — identity bridge (shared prerequisite with architecture A-01).

@@ -26,7 +26,7 @@ Take the repository from its measured state (`feat/sagitta-platform-web-expansio
 
 ## Priority order
 
-1. **Phase 0** (E-01…E-06) — green gates and true numbers. ~1 day.
+1. **Phase 0** (E-01…E-08) — green gates and true numbers. ~1 day.
 2. **Phase 1** (E-10…E-16) — `platform/` security defaults. ~2 days.
 3. **Phase 2** (E-20…E-23) — tests that can fail. ~3 days.
 4. **Phase 3** (E-30…E-35) — identity bridge + graph + retention. ~1–2 weeks.

@@ -16,7 +16,7 @@
 | Gradle | `8.14.3` (`C:\Users\shubh\tools\gradle-8.14.3\bin\gradle.bat`; wrapper download still times out on this host) |
 | Python | `3.12.10`; **`sklearn` NOT installed** |
 | firebase-tools | `13.35.1` (via `npx`) |
-| `gh` | authenticated as `humoge7502`, scopes `repo`, `workflow` |
+| `gh` | **not available in the review pass** — `gh auth status` fails with `bad_refresh_token`, so the PR/issue/CI counts below are `DOCUMENTED` from the first pass, not re-verified. 39 `dependabot/*` remote branches do exist (`git branch -r`), which is consistent with the recorded 39 open PRs. |
 | Android SDK | `platforms;android-36`, `build-tools;36.0.0` (`local.properties` present, gitignored) |
 
 All raw logs from this session: `build/audit-baseline/` (gitignored).
@@ -35,7 +35,7 @@ All raw logs from this session: `build/audit-baseline/` (gitignored).
 | 6 | `web/` | `cd web && npm test` | **24 tests, 24 pass, 0 fail** (~15 s) |
 | 7 | Coverage gate | `gradle.bat coverageGate` | **exit 0** — domain 46.19 % (floor 40), data 33.04 % (25), network 28.14 % (28), aggregate **36.63 %** (30) |
 | 8 | Production audit | `gradle.bat :audit-cli:runProductionAudit` | **READY, launch 10.0/10, startup 10.0/10**, 6 INFO findings, 0 oversized files |
-| 9 | detekt | `java -jar detekt-cli-1.23.8-all.jar … --max-issues 0` | **FAILS — exit 2, 3 weighted issues** (see §3.1) |
+| 9 | detekt | `"C:\Program Files\Git\bin\bash.exe" -lc "./scripts/detekt.sh"` (Git Bash **is** present; an earlier draft wrongly said the host had no bash) — and the direct `java -jar` form with the script's `--excludes` | **FAILS — exit 2, 3 weighted issues** (see §3.1). Without `--excludes` the same jar reports 4,965 issues, which is noise from `build/kspCaches/**`. |
 | 10 | Un-included backend test | `node --test backend/functions/test/research.test.js` | **FAILS — 1 of 2 (`4 !== 2`)** (see §3.2) |
 
 Per-module JVM breakdown (from `build/test-results/**/TEST-*.xml`):
@@ -50,7 +50,7 @@ audit-reporting 1/4 · phase-analyzers 2/6
 ```
 
 **Not run in this session** (recorded as unverified, not as passing):
-`connectedDebugAndroidTest` (no AVD/device), `:app:assembleRelease` (no keystore), macrobenchmark, Firebase emulator suites (`test:rules`, `test:emulator`), ML retrain (`sklearn` absent), any browser/DOM test of `web/`.
+`connectedDebugAndroidTest` (no AVD/device), `:app:assembleRelease` (no keystore), macrobenchmark, Firebase emulator suites (`npm run test:rules` → `test/rules.emulator.js`, `npm run test:emulator` → `test/emulator.integration.js`; both scripts exist and `npx` is on PATH, so they are *runnable* and were simply not executed), ML retrain (`sklearn` absent), any browser/DOM test of `web/`.
 
 Instrumentation inventory (static count, for reference): 12 classes / **46 `@Test`** across `app`, `core:database`, `core:datastore`, and six feature modules.
 
@@ -60,7 +60,16 @@ Instrumentation inventory (static count, for reference): 12 classes / **46 `@Tes
 
 ### 3.1 `detekt` is currently RED — CI job `Static Analysis (detekt)` would fail
 
-`./scripts/detekt.sh` (blocking, `--max-issues 0`) reports 3 issues, all introduced by commit `495b2e0`:
+`./scripts/detekt.sh` (blocking, `--max-issues 0`) reports 3 issues. The script was run on this host through Git Bash; the equivalent PowerShell-safe form that reproduces the same three issues (and nothing else) is:
+
+```
+java -jar detekt-cli-1.23.8-all.jar --config config/detekt/detekt.yml --build-upon-default-config \
+  --input core,feature,app,audit-core,audit-scanner,audit-rules,audit-reporting,phase-analyzers,audit-cli,macrobenchmark \
+  --excludes '**/build/**,**/generated/**,**/resources/**' --parallel \
+  --baseline config/detekt/baseline.xml --max-issues 0
+```
+
+**The `--excludes` flags are load-bearing.** Dropping them (as an earlier draft of this document did) makes detekt scan `core/database/build/kspCaches/**` and report **4,965** weighted issues, which reproduces nothing. A detekt result is only authoritative with the exclude set in place.
 
 | File:line | Rule | Detail |
 |---|---|---|
@@ -68,7 +77,7 @@ Instrumentation inventory (static count, for reference): 12 classes / **46 `@Tes
 | `feature/ai/src/main/kotlin/com/nexus/ai/AIChatViewModel.kt:196` | `UnusedPrivateProperty` | `val convIdForMemory = …` assigned, never used (the very next comment explains memory admission is disabled) |
 | `feature/ai/src/main/kotlin/com/nexus/ai/SystemPromptBuilder.kt:59` | `MaxLineLength` | instruction line exceeds the configured max |
 
-Severity **HIGH** (blocks CI). Root cause: the agent-architecture-audit remediation commit removed the memory-write call sites but left the dependency and a stale local; the baseline at `config/detekt/baseline.xml` was not refreshed and the two new IDs are not present in it.
+Severity **HIGH** (blocks CI). Root cause: the two properties are **older than `495b2e0`** — `git blame` puts `careerMemoryManager` (`AIChatViewModel.kt:73`) and `convIdForMemory` (`AIChatViewModel.kt:196`) on `a04e61b` (2026-10-23). They were *used* until commit `495b2e0` deleted the only call site (`careerMemoryManager.extractAndStoreMemories(...)`) while leaving both declarations behind; `SystemPromptBuilder.kt:59` is a line added by `495b2e0` that exceeds the max length. So `495b2e0` converted two live symbols into dead ones and added one long line, and `config/detekt/baseline.xml` was not refreshed — it baselines a *different* `UnusedPrivateProperty` (`xpRepository`) but neither of these two.
 Proposed fix: delete the unused constructor parameter, the dead local, and wrap line 59. Regression test: `./scripts/detekt.sh` must exit 0 (already a CI gate). Owner: AI module. Dependencies: none.
 
 ### 3.2 `backend/functions/test/research.test.js` fails and is not in any script
@@ -105,7 +114,10 @@ Severity **MEDIUM**. Proposed fix: correct the assertion to the implementation's
 | `docs/ACCEPTANCE_CRITERIA.md` H2 / `docs/MASTER_IMPLEMENTATION_PLAN.md` P2-6: "static pricing mirror holds **8 of 11** plans" | `docs/` | **all 11 present** in `web/shared/render.js:5-19` (4 student + 3 institution + 4 employer = `platform/config/pricing.json`) |
 | `docs/KNOWN_LIMITATIONS.md` L15 "Worker AI quota is client-side only" | `docs/` | **stale** — `sagitta-ai/src/index.ts:56-72` now has a server-side per-isolate daily quota (40 req / 60 k tokens) |
 | `docs/EXECUTION_TRACKER.md` (working copy) "Dependabot PRs #43–#52" / "39 open" | untracked edit | **39 open PRs, all Dependabot**; non-Dependabot queue is empty — confirmed via `gh pr list` |
-| `docs/EXECUTION_LOG.md` B2-5 "Paging 3 **VERIFIED** (code check)" on `master`, downgraded to "DOCUMENTED as landed" on this branch | both | branch regression: `master`'s version is the newer, evidence-backed one |
+| `docs/EXECUTION_TRACKER.md` B2-5 "Paging 3 **VERIFIED** (code check 2027-01-02)" on `master`, downgraded to "DOCUMENTED as landed" on this branch | both | branch regression: `master`'s version is the newer, evidence-backed one. **Note:** the row lives in `EXECUTION_TRACKER.md`, not `EXECUTION_LOG.md` — an earlier draft of this document cited the wrong file. |
+| `DEPLOYMENT.md:3` "**Launch Readiness: 9.5/10** … 36 career hits, TF-IDF embeddings, Firebase Functions deployed with 6 endpoints, Room migrations registered (v1→v8), 7 automation scripts" | `DEPLOYMENT.md` | every clause is stale: audit says **10.0/10**; Room is **v11** (`NexusDatabase.kt:89`); `tfidf`/`TF-IDF` survives only as a legacy embedding-version string (`DEPLOYMENT.md:396`); the deployed-function count is not 6. **This file was named as an input to the audit and was not reconciled until the review pass.** |
+| `DEPLOYMENT.md:12-13` prerequisites "Gradle 8.9+", "Node.js 18+ (backend)" | `DEPLOYMENT.md` | host runs Gradle **8.14.3** and Node **26.15.1**; `backend/firebase.json` pins `nodejs20`. Stale floors, harmless but wrong. |
+| `README.md:205` "`web/public/` (13 marketing pages)" | `README.md` | **14** HTML pages on disk in `web/public/` |
 | `docs/AUDIT_2027-01-02_LOCAL_SCANS_AND_REVIEW.md` | **deleted on this branch**, present on `master` | branch lost a peer doc; must not be re-deleted |
 
 **Root cause of the drift:** two lanes share one checkout. The peer lane branched at `a8a181f` (before `9da690d`/`939b240`/`dc7d972`) and re-edited the same doc rows from an older snapshot. Nothing is fabricated; the branch simply carries an older truth for four files (`README.md`, `docs/EXECUTION_TRACKER.md`, `docs/VERIFICATION_EVIDENCE.md`, `docs/MASTER_IMPLEMENTATION_*`).
@@ -121,7 +133,8 @@ Severity **MEDIUM**. Proposed fix: correct the assertion to the implementation's
 | Latest CI | `NEXUS CI Pipeline` run `53195920706` on `dc7d972` → success; `Sagitta Platform & Web CI` run `53258337107` on `495b2e0` → success. **No CI run exists for `eb16044`.** |
 | Stashes | `stash@{0}` "On master: peer-master-docs-edits" — unreviewed peer work, left intact |
 | Working tree | clean except `docs/EXECUTION_TRACKER.md` (peer edit, deliberately not staged) |
-| Secret scan (local heuristic) | 0 hits for `sk-or-v1-*`, `AIza*`, private keys, `ghp_*` across tracked source |
+| Secret scan | `gitleaks detect --no-git --source . --redact` → **exit 1, 2 leaks in 93 MB**, both false positives (a `LinkedInPost` type name matching the `linkedin-client-secret` rule at `app/src/main/kotlin/com/nexus/app/Navigation.kt:29`; a synthetic JWT literal in `core/datastore/src/androidTest/.../TokenCipherTest.kt:14`) — see `SECURITY_GAP_ANALYSIS.md` S-10. An earlier draft reported "0 hits" from a hand-rolled regex sweep, which is not a real scan. |
+| Static analysis (Python) | `bandit -r scripts/backend` → **exit 1: 1 High, 27 Low, 0 Medium**. The High is `B324` SHA-1 at `scripts/backend/main.py:148` — **`master` already fixed this** (`939b240`); this branch predates the fix. See `SECURITY_GAP_ANALYSIS.md` S-09. |
 | `allowBackup` | `false` (`app/src/main/AndroidManifest.xml:11`) — SECURITY.md residual risk #1 is closed |
 | Cleartext | release/main config is TLS-only; cleartext only for `10.0.2.2`/`localhost`/`127.0.0.1` in the **debug** source set |
 | `runBlocking` in production | 1 legitimate site (`AuthTokenProvider.refreshBlocking`, audit-allowed) |

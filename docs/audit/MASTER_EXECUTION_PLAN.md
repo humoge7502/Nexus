@@ -15,8 +15,10 @@
 | E-04 | Add `scripts/count_jvm_tests.py` and regenerate every doc count (437/65); remove the 428/436 claims and the dead script reference in `TESTING.md` | Medium | docs | — | script `--min-total 437 --min-suites 65` exits 0 |
 | E-05 | Restore the four `master` doc facts this branch reverted (README audit line 10.0/10, tracker B2-5, `AUDIT_2027-01-02…`), rebase/merge `master` into the branch | High | docs | — | `git diff master -- README.md` shows no reverted row |
 | E-06 | Add `feed-pipeline` job to `ci.yml` with quoted glob | Medium | CI | — | 24/24 in `ci.yml` |
+| E-07 | `bandit -r scripts/backend` exits 1 on this branch — 1 High B324 at `scripts/backend/main.py:148`. `master` already fixed it in `939b240` (PR #55); merging `master` (E-05) brings the fix. Wire bandit into the `scraper` CI job so it cannot regress | High | CI/merge | E-05 | `bandit -r scripts/backend` exit 0 in CI |
+| E-08 | `gitleaks detect --no-git` exits 1 with 2 false positives (`Navigation.kt:29`, `TokenCipherTest.kt:14`). Add `.gitleaks.toml` allowlist, make it a CI gate | Low | CI | — | `gitleaks detect --no-git` exit 0 |
 
-**Exit:** detekt exit 0, backend 30/30, all five JVM test groups in CI, docs match measurement.
+**Exit:** detekt exit 0, backend 30/30, all five JVM test groups in CI, docs match measurement, `bandit` and `gitleaks` exit 0 in CI.
 
 ## Phase 1 — Close the cheap High/Medium security holes in `platform/` (~2 days)
 
@@ -76,7 +78,7 @@
 
 ## Sequencing rule
 
-`E-01…E-06` (make it green and true) → `E-10…E-16` (security) → `E-20…E-23` (tests that can fail) → `E-30…E-35` (bridge) → `E-40…E-43` (commercial). Owner-gated items are never faked.
+`E-01…E-08` (make it green and true) → `E-10…E-16` (security) → `E-20…E-23` (tests that can fail) → `E-30…E-35` (bridge) → `E-40…E-43` (commercial). Owner-gated items are never faked.
 
 ## Definition of done for every E-item
 

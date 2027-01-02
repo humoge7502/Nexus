@@ -58,7 +58,7 @@ Not run here (`BLOCKED` on this host): instrumentation (46 `@Test` across 12 cla
 ## T-05 — No device or emulator execution on this host
 - **Severity:** High
 - **Evidence:** no AVD installed; `connectedDebugAndroidTest`, `:macrobenchmark:connectedBenchmarkReleaseAndroidTest`, `assembleRelease` all skipped. 46 `@Test` methods exist in 12 androidTest classes; the CI job `Instrumentation Tests (API 35)` is the only execution path.
-- **Mitigation:** GitHub Actions run `53195920706` on `dc7d972` is green — but that is `master`, **not** `eb16044`.
+- **Mitigation:** GitHub Actions run `53195920706` on `dc7d972` is recorded green in the first pass — but that is `master`, **not** `eb16044`, and `gh` could not be re-queried in the review pass (`bad_refresh_token`), so this is `DOCUMENTED`.
 - **Fix:** open a PR from this branch so the `instrumented` job runs against it; record the run ID.
 - **Owner:** CI/platform. **Dependencies:** a PR (owner decision) or a local AVD.
 
@@ -90,8 +90,8 @@ Not run here (`BLOCKED` on this host): instrumentation (46 `@Test` across 12 cla
 - **Owner:** CI. **Dependencies:** none.
 
 ## T-10 — The production-audit toolkit is self-certifying
-- **Severity:** Medium
-- **Evidence:** `runProductionAudit` returns READY 10.0/10 with 6 INFO findings on this branch, while the measured truth in this audit includes a red detekt run, a failing backend test, a hard-coded `cors='*'`, and no identity bridge — none of which the 8 phases can see (`phase-analyzers` scans Kotlin only; `metadata.filesScanned = 345`, `lazyLists = 1`).
+- **Severity:** Low (an earlier draft listed Medium here and Low in the roll-up; the roll-up is correct)
+- **Evidence:** `runProductionAudit` returns READY 10.0/10 with 6 INFO findings on this branch (re-verified in the review pass: `build/audit/audit-report.json` → `launchReadinessScore 10.0`, all eight `phaseScores` 10.0, `phaseResults.1.metadata.filesScanned = "345"`, `phaseResults.3.metadata.oversizedFiles = "0"`), while the measured truth in this audit includes a red detekt run, a failing backend test, a hard-coded `cors='*'`, and no identity bridge — none of which the 8 phases can see (`phase-analyzers` scans Kotlin only).
 - **Root cause:** the audit's rules only understand Android Kotlin trees.
 - **Fix:** add two phases (or rules): one that shells out to detekt and one that asserts `platform/` + `web/` test suites pass when those directories exist. Do not change the score thresholds.
 - **Regression test:** deliberately break a platform test and confirm the audit flips to NOT_READY.

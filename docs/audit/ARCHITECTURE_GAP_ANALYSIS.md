@@ -42,7 +42,7 @@ Three backends implement overlapping concerns and **no identity or data path joi
 
 ## A-02 — Android never calls `platform/`; student data lives in two unconnected stores
 - **Severity:** Critical
-- **Evidence:** `core/network/src/main/kotlin/com/nexus/network/api/AuthInterceptor.kt:27` trusted-host allowlist contains only `api.nexusapp.in` / Firebase / cloud functions; no `platform` base URL exists anywhere in `core/network`. `platform/` tables (`evidence`, `applications`, `readiness_evaluations`) have no Android writer.
+- **Evidence:** `core/network/src/main/kotlin/com/nexus/network/api/AuthInterceptor.kt:27-34` trusted-host allowlist contains `api.nexus.app`, `api.nexusapp.in`, `localhost`, `127.0.0.1` and two `cloudfunctions.net` hosts; no `platform` base URL exists anywhere in `core/network`. `platform/` tables (`evidence`, `applications`, `readiness_evaluations`) have no Android writer.
 - **Root cause:** `platform/` was scoped to web only (`docs/MASTER_ARCHITECTURE.md` §2 "Boundary rule").
 - **Proposed fix:** after A-01, add a `PlatformApi` Retrofit service and a `PlatformTokenProvider` that exchanges the Firebase token once and caches the session; mirror writes from the existing Room repositories.
 - **Regression test:** `AuthInterceptorTest` addition — the platform host receives a Bearer session token, never the Firebase JWT; plus a fake-server round-trip test.
@@ -51,7 +51,7 @@ Three backends implement overlapping concerns and **no identity or data path joi
 
 ## A-03 — Two AI backends with drifting contracts
 - **Severity:** Medium
-- **Evidence:** `backend/functions/src/index.ts:18-26` (`proxyAI`, `streamAI`, `deepResearchFn`, `leetcodeStats`) and `sagitta-ai/src/index.ts:750-775` (the same four routes). `AIStreamClient.kt:70` now sends **no** model (server-owned allowlist), but `backend/functions/src/ai/research.ts:37` pins `openai/gpt-4o-mini` while the Worker's single allowlist entry is `nvidia/nemotron-3-ultra-550b-a55b:free` (`sagitta-ai/src/index.ts:43`).
+- **Evidence:** `backend/functions/src/index.ts:18-26` (`proxyAI`, `streamAI`, `deepResearchFn`, `leetcodeStats`) and `sagitta-ai/src/index.ts:766-777` (the same four routes). `AIStreamClient.kt:70,101-103` already sends no model unless a caller passes one (server-owned allowlist), but `backend/functions/src/ai/research.ts:37` pins `openai/gpt-4o-mini` while the Worker's single allowlist entry is `nvidia/nemotron-3-ultra-550b-a55b:free` (`sagitta-ai/src/index.ts:42-43`).
 - **Root cause:** the Worker was written as a Blaze-free twin and then evolved separately.
 - **Proposed fix:** pick one owner per route. Cheapest: make `deepResearchFn` available from the Worker with the same allowlist constant, and delete the duplicated prompt builders by importing a single shared module spec (or at minimum add a parity test asserting both files declare the same ALLOWED_MODELS set).
 - **Regression test:** one `node --test` file that reads both sources and asserts identical route lists and identical allowlists.
@@ -78,7 +78,7 @@ Three backends implement overlapping concerns and **no identity or data path joi
 
 ## A-06 — Shared intelligence graph is helpers only, no store or query layer
 - **Severity:** High
-- **Evidence:** `platform/src/graph.mjs` exports `normalise`, `normalisedHash`, `jaccard`, `findDuplicates`, `dataQualityChecks`, `buildProvenance`, `consentAwareFilter` — none are called by any route (grep shows the only import is `exportUserData` / `propagateUserDeletion` at `server.mjs:392-393`).
+- **Evidence:** `platform/src/graph.mjs` exports `normalise`, `normalisedHash`, `jaccard`, `findDuplicates`, `dataQualityChecks`, `buildProvenance`, `consentAwareFilter` — none of them are called by any route. The only two `graph.` symbols actually invoked are `exportUserData` (`server.mjs:392`) and `propagateUserDeletion` (`server.mjs:393`).
 - **Root cause:** scoped as P1-19 "NOT STARTED".
 - **Proposed fix:** add `GET /api/graph/dedupe` (admin-only) and enforce `buildProvenance` inside `evidence.createEvidence`; backfill an `opportunity_fingerprint` column.
 - **Regression test:** duplicate-title insert returns the existing id; provenance fields non-empty on create.
@@ -96,7 +96,7 @@ Three backends implement overlapping concerns and **no identity or data path joi
 
 ## A-08 — `checks` CI path for `platform/` and `web/` is guarded by `hashFiles`, so it silently skips
 - **Severity:** Medium
-- **Evidence:** `.github/workflows/ci.yml` (platform/web/docs jobs) and `platform-web-ci.yml` all carry `if: hashFiles('platform/package.json') != ''`.
+- **Evidence:** `.github/workflows/ci.yml` platform/web/docs jobs and `platform-web-ci.yml` lines 46, 59, 69 all carry `if: hashFiles(...) != ''`.
 - **Root cause:** guard added so Dependabot PRs into `master` (which lacks `platform/`) do not fail.
 - **Proposed fix:** keep the guard until `platform/` is merged, then drop it and add `platform`/`web` to a required-check list.
 - **Regression test:** CI run on a PR touching `platform/` must show the job as executed, not skipped.
@@ -105,7 +105,7 @@ Three backends implement overlapping concerns and **no identity or data path joi
 
 ## A-09 — Room is at v11 while every doc says v10
 - **Severity:** Medium
-- **Evidence:** `core/database/src/main/kotlin/com/nexus/database/NexusDatabase.kt:89` `version = 11`; `core/database/schemas/11.json` exists; `…/migration/MigrationRegistry.kt:13,27` registers `MIGRATION_10_11`. `README.md`, `docs/MASTER_ARCHITECTURE.md` say v10.
+- **Evidence:** `core/database/src/main/kotlin/com/nexus/database/NexusDatabase.kt:89` `version = 11`; `core/database/schemas/11.json` exists; `…/migration/MigrationRegistry.kt:13,27` registers `MIGRATION_10_11`. `README.md:49,73,108`, `docs/MASTER_ARCHITECTURE.md:9` say v10, and `DEPLOYMENT.md:3` says "Room migrations registered (v1→v8)" — three different claims.
 - **Root cause:** doc not updated with the schema bump.
 - **Proposed fix:** correct the docs; confirm `12.json` is **not** needed.
 - **Regression test:** none needed (doc fix); evaluate `MigrationTest` covers 1→11.
