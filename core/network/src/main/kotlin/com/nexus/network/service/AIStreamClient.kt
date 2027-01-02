@@ -67,7 +67,7 @@ class AIStreamClient @Inject constructor(
 
     suspend fun stream(
         messages: List<Map<String, String>>,
-        model: String = DEFAULT_MODEL,
+        model: String? = null,
         maxTokens: Int = DEFAULT_MAX_TOKENS,
     ): Flow<AIStreamEvent> {
         val token = try {
@@ -86,7 +86,7 @@ class AIStreamClient @Inject constructor(
         token: String,
         messages: List<Map<String, String>>,
         baseUrl: String,
-        model: String = DEFAULT_MODEL,
+        model: String? = null,
         maxTokens: Int = DEFAULT_MAX_TOKENS,
     ): Flow<AIStreamEvent> = callbackFlow {
         val payload = buildJsonObject {
@@ -98,7 +98,9 @@ class AIStreamClient @Inject constructor(
                     })
                 }
             })
-            put("model", model)
+            // Server owns model selection (single canonical allowlist per backend).
+            // Clients must not hard-code a model ID that can drift out of allowlist.
+            if (!model.isNullOrBlank()) put("model", model)
             put("max_tokens", maxTokens)
         }
 
@@ -242,7 +244,6 @@ class AIStreamClient @Inject constructor(
     }
 
     companion object {
-        const val DEFAULT_MODEL = "nvidia/nemotron-3-ultra-550b-a55b:free"
         const val DEFAULT_MAX_TOKENS = 1024
         const val PROXY_FUNCTION = "proxyAI"
         const val STREAM_FUNCTION = "streamAI"

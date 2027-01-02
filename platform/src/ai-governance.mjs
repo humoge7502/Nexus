@@ -84,7 +84,11 @@ export function buildCoachResponse(db, { message, promptVersion = 'coach:v1', co
     parts.push('You have no readiness evaluation yet — run one to see your dimension breakdown.');
   }
   parts.push(`You have ${context.evidenceCount} evidence item(s), ${context.verifiedEvidenceCount} verified.`);
-  if (context.sources.length) parts.push('Sources: ' + context.sources.slice(0, 3).map((s, i) => `[${i + 1}] ${s.label}`).join('; ') + '.');
+  // Emit numbered inline citations so verifyCitations can validate the reply.
+  if (context.sources.length) {
+    const top = context.sources.slice(0, 3);
+    parts.push('Sources: ' + top.map((s, i) => `[${i + 1}] ${s.label}`).join('; ') + '.');
+  }
   parts.push('No placement guarantees are possible.');
   return { refused: false, text: parts.join(' '), model: 'offline-coach', promptVersion, contextUsed: true, citations: context.sources.slice(0, 3), sources: context.sources.slice(0, 3) };
 }

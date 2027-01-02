@@ -190,21 +190,18 @@ userProfile = userProfile,
 fullResponse += chunk
 _uiState.update { it.copy(streamingText = fullResponse) }
 }
+// Keep the exact text that streamed to the user; validation warnings are
+// attached without silently mutating/truncating what was already rendered.
+val validated = aiResponseValidator.validate(fullResponse)
 val convIdForMemory = _uiState.value.currentConversationId ?: convId
-careerMemoryManager.extractAndStoreMemories(
-aiResponse = fullResponse,
-userMessage = text,
-conversationId = convIdForMemory,
-tool = "chat",
+// Memory admission is explicit user-approved only (see CareerMemoryManager).
+// Do not silently persist facts extracted from assistant output.
+val aiMessage = ChatMessage(
+id = "ai_${System.currentTimeMillis()}",
+text = validated.content,
+isUser = false,
+warnings = validated.warnings,
 )
-
-                val validated = aiResponseValidator.validate(fullResponse)
-                val aiMessage = ChatMessage(
-                    id = "ai_${System.currentTimeMillis()}",
-                    text = validated.content,
-                    isUser = false,
-                    warnings = validated.warnings,
-                )
                 _uiState.value = _uiState.value.copy(
                     messages = _uiState.value.messages + aiMessage,
                     isThinking = false,

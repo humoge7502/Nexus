@@ -100,11 +100,13 @@ class AIResponseValidatorTest {
     }
 
     @Test
-    fun `responses are capped at four thousand characters`() {
+    fun `responses are capped at four thousand characters with an explicit truncation warning`() {
         val long = "a".repeat(5000)
         val result = validator.validate(long)
 
         assertEquals(4000, result.content.length)
-        assertTrue(result.isClean)
+        assertFalse(result.isClean)
+        assertEquals(WarningType.OUTDATED_ADVICE, result.warnings.single().type)
+        assertEquals(WarningSeverity.INFO, result.highestSeverity)
     }
 }

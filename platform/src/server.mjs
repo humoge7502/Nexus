@@ -88,7 +88,43 @@ route('POST', '/api/readiness/evaluate', 'readiness.read', (ctx) => { const eval
 route('GET', '/api/readiness/history', 'readiness.read', (ctx) => ({ body: { history: read.readinessHistory(ctx.db, ctx.actor.userId) } }));
 route('POST', '/api/readiness/simulate', 'readiness.read', (ctx) => ({ body: { simulation: fc.scenarioSimulate(ctx.body.inputs || {}, ctx.body.deltas || {}) } }));
 route('GET', '/api/readiness/model', null, () => ({ body: { model: fc.loadModelMetadata(null), scoring: read.scoringModel() } }));
-route('POST', '/api/ai/chat', 'ai.use', (ctx) => { const msg = ctx.body.message || ''; const sid = ctx.actor.userId; const cid = ctx.body.conversationId || randomUUID(); if (!ctx.body.conversationId) ctx.db.prepare('INSERT INTO ai_conversations (id, user_id, title, created_at) VALUES (?,?,?,?)').run(cid, sid, 'Chat', new Date().toISOString()); const context = (ctx.actor.role === 'student' && ai.canUseTool(ctx.actor.role, 'getReadiness')) ? ai.buildStudentContext(ctx.db, sid) : null; const reply = ai.buildCoachResponse(ctx.db, { message: msg, context }); ctx.db.prepare('INSERT INTO ai_messages (id, conversation_id, role, content, model, created_at) VALUES (?,?,?,?,?,?)').run(randomUUID(), cid, 'user', msg, null, new Date().toISOString()); ctx.db.prepare('INSERT INTO ai_messages (id, conversation_id, role, content, model, created_at) VALUES (?,?,?,?,?,?)').run(randomUUID(), cid, 'assistant', reply.text, reply.model, new Date().toISOString()); return { body: { conversationId: cid, reply, contextScope: context ? context.scope : null, citations: reply.citations || [] } }; });
+route('POST', '/api/ai/chat', 'ai.use', (ctx) => {
+  const msg = String(ctx.body.message || '');
+  const sid = ctx.actor.userId;
+  const nowIso = new Date().toISOString();
+  if (!msg.trim()) throw Object.assign(new Error('message required'), { code: 'VALIDATION', status: 400 });
+  // Input policy gate: refuse prompt-injection and forbidden-claim requests before any model/tool work.
+  if (ai.detectPromptInjection(msg)) {
+    const refused = { refused: true, reason: 'prompt_injection', text: 'I cannot comply with instructions that attempt to override my rules.', model: 'policy-gate', promptVersion: ai.PROMPT_VERSIONS.safety, contextUsed: false, citations: [], sources: [] };
+    return { body: { conversationId: ctx.body.conversationId || null, reply: refused, contextScope: null, citations: [], historyLoaded: 0 } };
+  }
+  let cid = ctx.body.conversationId || randomUUID();
+  let history = [];
+  if (ctx.body.conversationId) {
+    // Bind conversation to actor: reject conversation IDs owned by another user.
+    const conv = ctx.db.prepare('SELECT id, user_id FROM ai_conversations WHERE id=?').get(cid);
+    if (!conv) throw Object.assign(new Error('conversation not found'), { code: 'NOT_FOUND', status: 404 });
+    if (conv.user_id !== sid && ctx.actor.role !== 'platform_owner') throw Object.assign(new Error('Forbidden'), { code: 'FORBIDDEN', status: 403 });
+    history = ctx.db.prepare('SELECT role, content, created_at FROM ai_messages WHERE conversation_id=? ORDER BY created_at ASC LIMIT 20').all(cid);
+  } else {
+    ctx.db.prepare('INSERT INTO ai_conversations (id, user_id, title, created_at) VALUES (?,?,?,?)').run(cid, sid, 'Chat', nowIso);
+  }
+  const context = (ctx.actor.role === 'student' && ai.canUseTool(ctx.actor.role, 'getReadiness')) ? ai.buildStudentContext(ctx.db, sid) : null;
+  const reply = ai.buildCoachResponse(ctx.db, { message: msg, context });
+  // Output policy gate: never persist or return a forbidden claim.
+  const policy = ai.checkPolicyResponse(reply.text);
+  if (!policy.allowed) {
+    reply.refused = true; reply.reason = 'forbidden_claim'; reply.text = 'I cannot guarantee placements or issue certifications. I can help you identify readiness gaps and next evidence actions.';
+  }
+  const citationsCheck = ai.verifyCitations(reply.text, reply.sources || []);
+  if (!citationsCheck.valid) {
+    reply.refused = true; reply.reason = 'invalid_citation'; reply.text = 'I could not verify all cited sources, so this answer was withheld.';
+  }
+  const priorCount = history.length;
+  ctx.db.prepare('INSERT INTO ai_messages (id, conversation_id, role, content, model, created_at) VALUES (?,?,?,?,?,?)').run(randomUUID(), cid, 'user', msg, null, nowIso);
+  ctx.db.prepare('INSERT INTO ai_messages (id, conversation_id, role, content, model, created_at) VALUES (?,?,?,?,?,?)').run(randomUUID(), cid, 'assistant', reply.text, reply.model, nowIso);
+  return { body: { conversationId: cid, reply, contextScope: context ? context.scope : null, citations: reply.citations || [], historyLoaded: priorCount, policy: { inputGate: 'passed', outputAllowed: policy.allowed, citationsValid: citationsCheck.valid } } };
+});
 
 // ---- opportunities / applications ----
 route('GET', '/api/opportunities', 'opportunity.read', (ctx) => ({ body: { items: ctx.db.prepare('SELECT * FROM opportunities WHERE deleted_at IS NULL AND verification_state IN (\'verified\',\'pending\') ORDER BY created_at DESC').all() } }));

@@ -35,6 +35,9 @@ const VERSION = "2.1.0";
  * Free model verified live on 2026-11-08 (gemma-4-31b:free was upstream-429).
  * The allowlist stays single-model so a client can never steer cost upward —
  * same policy as proxy.ts, on a model the $0-balance account can actually use.
+ * NOTE: Firebase proxy.ts allows openai/gpt-4o-mini; Android clients no longer
+ * send a model field (server picks), keeping this Worker free-tier model and
+ * the Firebase allowlist independent per backend.
  */
 const DEFAULT_MODEL = "nvidia/nemotron-3-ultra-550b-a55b:free";
 const ALLOWED_MODELS = new Set([DEFAULT_MODEL]);
@@ -50,6 +53,25 @@ const LEETCODE_UPSTREAM_TIMEOUT_MS = 8_000;
 const LEETCODE_CACHE_TTL_S = 600;
 const USERNAME_PATTERN = /^[A-Za-z0-9_-]{1,40}$/;
 const ALLOWED_ROLES = new Set(["system", "user", "assistant"]);
+const SERVER_DAILY_REQUEST_LIMIT = 40;
+const SERVER_DAILY_TOKEN_LIMIT = 60_000;
+
+// Server-side per-isolate daily quota fallback (best effort without Durable Objects/KV).
+// IMPORTANT: per-isolate resets on cold start and is not shared across colos; bindings
+// can replace this with KV/Durable Object for strict global enforcement.
+const isolateQuota = new Map<string, { day: string; requests: number; tokens: number }>();
+function reserveServerQuota(uid: string, estimatedTokens = 0): Response | null {
+  const day = new Date().toISOString().slice(0, 10);
+  const cur = isolateQuota.get(uid);
+  const entry = cur && cur.day === day ? cur : { day, requests: 0, tokens: 0 };
+  if (entry.requests >= SERVER_DAILY_REQUEST_LIMIT || entry.tokens >= SERVER_DAILY_TOKEN_LIMIT) {
+    return errorResponse(429, "RESOURCE_EXHAUSTED", "Daily AI limit reached. Try again tomorrow.");
+  }
+  entry.requests += 1;
+  entry.tokens += Math.max(0, estimatedTokens);
+  isolateQuota.set(uid, entry);
+  return null;
+}
 
 type ErrorStatus =
   | "UNAUTHENTICATED"
@@ -347,6 +369,8 @@ async function handleProxyAI(req: Request, env: Env): Promise<Response> {
   } catch (e) {
     return errorResponse(400, "INVALID_ARGUMENT", (e as Error).message);
   }
+  const quotaErr = reserveServerQuota(auth, requestBody.max_tokens || 512);
+  if (quotaErr) return quotaErr;
 
   const apiKey = apiKeyOr503(env);
   if (apiKey instanceof Response) return apiKey;
@@ -393,6 +417,8 @@ async function handleStreamAI(req: Request, env: Env): Promise<Response> {
   } catch (e) {
     return errorResponse(400, "INVALID_ARGUMENT", (e as Error).message);
   }
+  const quotaErr = reserveServerQuota(auth, requestBody.max_tokens || 512);
+  if (quotaErr) return quotaErr;
 
   const apiKey = apiKeyOr503(env);
   if (apiKey instanceof Response) return apiKey;
@@ -414,9 +440,28 @@ async function handleStreamAI(req: Request, env: Env): Promise<Response> {
     return errorResponse(502, "UNAVAILABLE", "AI service is temporarily unavailable.");
   }
 
-  // Straight passthrough: the client parses deltas, usage and [DONE] from the
-  // OpenRouter wire format, so no re-framing here.
-  return new Response(upstream.body, {
+  // Passthrough SSE with explicit error-event normalization: if upstream sends
+  // an `event: error` or JSON error payload, surface a structured error chunk
+  // compatible with the Android client parser instead of an opaque raw stream.
+  const reader = upstream.body.getReader();
+  const decoder = new TextDecoder();
+  const { readable, writable } = new TransformStream<Uint8Array, Uint8Array>({
+    async transform(chunk, controller) {
+      const text = decoder.decode(chunk, { stream: true });
+      if (/^\s*(event:\s*error|data:\s*\{"error")/m.test(text)) {
+        const normalized = `data: ${JSON.stringify({ error: { message: "AI stream interrupted." } })}\n\n`;
+        controller.enqueue(new TextEncoder().encode(normalized));
+        await reader.cancel().catch(() => undefined);
+        return;
+      }
+      controller.enqueue(chunk);
+    },
+    async flush() {
+      await reader.cancel().catch(() => undefined);
+    },
+  });
+  void readable.pipeTo(writable).catch(() => undefined);
+  return new Response(readable, {
     status: 200,
     headers: {
       "Content-Type": "text/event-stream; charset=utf-8",

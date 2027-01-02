@@ -168,3 +168,14 @@ The prior pass's claim that the workflow changes were "verified" was limited to 
 | `Required Documentation Presence` | `bash .github/scripts/check-required-docs.sh` | pass (36 files) |
 
 This is the first GitHub Actions evidence for `platform/` and `web/`. Notes: the full `NEXUS CI Pipeline` (`ci.yml`) has not yet run these three jobs â€” `ci.yml` only triggers on `push` to `master`/`main`/`dev` or on pull requests into `master`/`main`, so the `platform`, `web` and `docs` jobs there execute when this branch is opened as a PR. The `hashFiles(...)` step guards were added to keep Dependabot PRs (whose base branch has no `platform/`, `web/` or `.github/scripts/`) from failing.
+
+## Agent Architecture Audit Fix Pass — 2026-01-02
+
+| Suite | Command | Result |
+|---|---|---|
+| Platform | `cd platform && npm test` | **22/22 pass** (new ai_chat_guards.test.mjs) |
+| Backend Functions | `cd backend/functions && npm run build && npm test` | **28/28 pass** (incl. research.test.js) |
+| Web | `node --test web/tests/` | **24/24 pass** |
+| Targeted Kotlin | `./gradlew.bat :core:domain:testDebugUnitTest :core:data:testDebugUnitTest :core:network:testDebugUnitTest :feature:ai:testDebugUnitTest` | **BUILD SUCCESSFUL; 42 suites / 274 tests / 0 failures** |
+
+Fixes: Android no longer sends client-chosen model (server allowlist owns it); memory admission explicit user-approved only; AIResponseValidator emits truncation warning; platform AI chat enforces input/output policy gates, citation verification, bounded conversation history with actor ownership; research returns explicit degraded flag + validates source URLs; Worker adds per-isolate server quota + SSE error normalization.

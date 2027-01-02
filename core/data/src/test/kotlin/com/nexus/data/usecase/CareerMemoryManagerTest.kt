@@ -20,11 +20,21 @@ class CareerMemoryManagerTest {
   }
 
   @Test
-  fun `extracts GOAL memory from want to phrase`() = runTest {
+  fun `does not persist extracted memories without explicit user approval`() = runTest {
     manager.extractAndStoreMemories(
       aiResponse = "Great!",
       userMessage = "I want to work at Google as an SDE",
       conversationId = "c1", tool = "chat",
+    )
+    coVerify(exactly = 0) { mockDao.insert(any()) }
+  }
+
+  @Test
+  fun `extracts GOAL memory from want to phrase`() = runTest {
+    manager.extractAndStoreMemories(
+      aiResponse = "Great!",
+      userMessage = "I want to work at Google as an SDE",
+      conversationId = "c1", tool = "chat", userApproved = true,
     )
     coVerify { mockDao.insert(match { it.memoryType == "GOAL" }) }
   }
@@ -34,7 +44,7 @@ class CareerMemoryManagerTest {
     manager.extractAndStoreMemories(
       aiResponse = "Nice!",
       userMessage = "I am targeting Flipkart and Swiggy",
-      conversationId = "c1", tool = "chat",
+      conversationId = "c1", tool = "chat", userApproved = true,
     )
     coVerify { mockDao.insert(match { it.memoryType == "COMPANY_INTEREST" }) }
   }
@@ -44,7 +54,7 @@ class CareerMemoryManagerTest {
     manager.extractAndStoreMemories(
       aiResponse = "Let me help.",
       userMessage = "I am struggling with dynamic programming",
-      conversationId = "c1", tool = "chat",
+      conversationId = "c1", tool = "chat", userApproved = true,
     )
     coVerify { mockDao.insert(match { it.memoryType == "WEAKNESS" }) }
   }

@@ -9,6 +9,7 @@ import okhttp3.mockwebserver.MockResponse
 import okhttp3.mockwebserver.MockWebServer
 import org.junit.After
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Test
@@ -84,7 +85,8 @@ class AIStreamClientTest {
         assertEquals("text/event-stream", recorded.getHeader("Accept"))
         val body = recorded.body.readUtf8()
         assertTrue(body.contains("\"messages\""))
-        assertTrue(body.contains("\"model\":\"nvidia/nemotron-3-ultra-550b-a55b:free\""))
+        // Server owns model selection; client omits it so backend allowlist cannot drift.
+        assertFalse(body.contains("\"model\""))
         assertTrue(body.contains("\"max_tokens\":1024"))
         assertTrue(body.contains("Hi"))
     }

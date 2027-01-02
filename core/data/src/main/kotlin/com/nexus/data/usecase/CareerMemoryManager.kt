@@ -18,7 +18,12 @@ aiResponse: String,
 userMessage: String,
 conversationId: String,
 tool: String,
+userApproved: Boolean = false,
 ) {
+    // Memory admission is explicit: never silently persist facts extracted from
+    // chat turns into long-term memory. Callers must pass userApproved=true
+    // (e.g. after an explicit "remember this" confirmation in the UI).
+    if (!userApproved) return
 val memories = mutableListOf<CareerMemoryEntity>()
 
 goalPatterns.forEach { pattern ->
@@ -108,7 +113,12 @@ mapOf("count" to memories.size, "tool" to tool),
 }
 
 suspend fun buildLongitudinalContext(): String {
+    // Only user-approved memories (storeManualMemory or explicitly approved
+    // admission) are eligible; relevance-ranked, deduplicated, bounded.
 val topMemories = careerMemoryDao.getTopMemories(limit = 15)
+    .filter { it.isActive }
+    .distinctBy { it.memoryType.trim().uppercase() + "|" + it.content.trim().lowercase() }
+    .take(10)
 if (topMemories.isEmpty()) return ""
 val grouped = topMemories.groupBy { it.memoryType }
 val sb = StringBuilder()

@@ -119,3 +119,7 @@ Fixed by switching both to quoted globs (`node --test \"test/*.test.mjs\"`, `nod
 ### Confirmed on GitHub Actions
 
 `gh workflow run platform-web-ci.yml --ref feat/sagitta-platform-web-expansion` → run **53197755053** on `58af56c`, **success** on ubuntu-26.04 / Node v22.24.0: `Platform API & Domain Tests` (21), `Web Apps & Static Audit Tests` (24), `Required Documentation Presence` (36) all passed. `ci.yml` still has not exercised these jobs — it only runs on push to `master`/`main`/`dev` or PRs into `master`/`main`.
+
+## 2026-01-02 � Agent Architecture Audit remediation
+
+Implemented fixes for all 8 audit findings across Android, Firebase Functions, Worker, and platform. Tests: platform 22/22, backend 28/28, web 24/24, Kotlin targeted 274/274 (42 suites, 0 failures).

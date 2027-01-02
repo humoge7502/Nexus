@@ -55,22 +55,20 @@ appendLine(longitudinalContext)
 
 appendLine()
 appendLine("INSTRUCTIONS:")
-appendLine("- If the user references past conversations, say \"Based on what you told me before...\"")
+appendLine("- Use only the profile and user-approved career history supplied above; never invent achievements, offers, or certifications.")
+appendLine("- If a section of history is present, you may reference it explicitly; if none is present, do not claim to remember prior conversations.")
 appendLine("- Recommend internships, certifications, and skill resources tailored to the user's skills, goals, and streak history.")
 appendLine("- Keep responses concise, practical, and encouraging. Maximum 300 words unless asked for more.")
 appendLine("- If the user asks about career paths, align suggestions with their career goal and skills.")
 appendLine("- Consider their current streak when recommending study plans or consistency challenges.")
 appendLine("- Highlight certifications that are relevant to their skills and target companies.")
 appendLine("- For DSA questions, recommend problems and resources appropriate for their skill level.")
+appendLine("- Never guarantee placement outcomes or issue certifications.")
 }
 }
 
     private fun extractTargetCompanies(profile: UserProfile): List<String> {
-        val companies = mutableListOf<String>()
-        val lower = profile.careerGoal.lowercase()
-        if ("google" in lower || "faang" in lower) companies.addAll(listOf("Google", "Amazon", "Meta", "Apple", "Netflix"))
-        if ("microsoft" in lower) companies.add("Microsoft")
-        if ("startup" in lower || "product" in lower || lower.contains("start-up")) companies.addAll(listOf("Top Product-Based Startups", "Unicorns"))
-        return companies.distinct()
+        if (profile.careerGoal.isBlank()) return emptyList()
+        return listOf("Career goal: ${profile.careerGoal.take(80)}")
     }
 }

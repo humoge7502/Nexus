@@ -127,11 +127,23 @@ class AIResponseValidator @Inject constructor() {
             ))
         }
 
+        val truncated = response.length > MAX_CONTENT_CHARS
+        if (truncated) {
+            warnings.add(AIWarning(
+                type = WarningType.OUTDATED_ADVICE,
+                message = "Response was longer than $MAX_CONTENT_CHARS characters and was truncated.",
+                severity = WarningSeverity.INFO,
+            ))
+        }
         return ValidatedAIResponse(
-            content = response.take(4000),
+            content = if (truncated) response.take(MAX_CONTENT_CHARS) else response,
             warnings = warnings,
             isClean = warnings.isEmpty(),
             highestSeverity = warnings.maxByOrNull { it.severity.ordinal }?.severity ?: WarningSeverity.NONE,
         )
+    }
+
+    companion object {
+        const val MAX_CONTENT_CHARS = 4000
     }
 }

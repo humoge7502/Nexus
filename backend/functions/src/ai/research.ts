@@ -83,6 +83,43 @@ async function callModel(
   return { content: data.choices?.[0]?.message?.content ?? "" };
 }
 
+function isValidHttpUrl(value: unknown): value is string {
+  if (typeof value !== "string") return false;
+  try {
+    const parsed = new URL(value);
+    return parsed.protocol === "http:" || parsed.protocol === "https:";
+  } catch {
+    return false;
+  }
+}
+
+export function validateSources(raw: unknown): ResearchSource[] {
+  if (!Array.isArray(raw)) return [];
+  const out: ResearchSource[] = [];
+  for (const item of raw.slice(0, 6)) {
+    if (!item || typeof item !== "object") continue;
+    const s = item as Record<string, unknown>;
+    const title = typeof s.title === "string" ? s.title.trim().slice(0, 200) : "";
+    if (!title) continue;
+    const url = isValidHttpUrl(s.url) ? (s.url as string).trim() : undefined;
+    const snippet = typeof s.snippet === "string" ? s.snippet.trim().slice(0, 400) : undefined;
+    out.push(url ? { title, url, snippet } : { title, snippet });
+  }
+  return out;
+}
+
+export function parseResearchJson(text: string): Record<string, unknown> {
+  const stripped = text.replace(/```(?:json)?/gi, "");
+  const match = stripped.match(/\{[\s\S]*\}/);
+  if (!match) return { _parseError: "missing_json_object" };
+  try {
+    const parsed = JSON.parse(match[0]);
+    return parsed && typeof parsed === "object" ? (parsed as Record<string, unknown>) : { _parseError: "non_object_json" };
+  } catch {
+    return { _parseError: "invalid_json" };
+  }
+}
+
 function parseJsonBlock<T>(text: string, fallback: T): T {
   const match = text.match(/\{[\s\S]*\}/);
   if (!match) return fallback;
@@ -144,32 +181,46 @@ export const deepResearch = functions
         answer?: string;
         sources?: ResearchSource[];
         usedLiveSearch?: boolean;
+        _parseError?: string;
       }>(synthesis.content, {});
 
-      const followUps = await callModel(
-        [
-          {
-            role: "system",
-            content:
-              `Generate exactly ${followUpCount(depth)} short follow-up questions (each <=90 chars) that a ` +
-              "student would naturally ask next to go deeper on the topic. " +
-              'Respond ONLY as JSON: {"followUps": string[]}.',
-          },
-          { role: "user", content: question + "\n\nAnswer summary: " + (parsed.answer || "").slice(0, 800) },
-        ],
-        300
-      );
-      const parsedFollowUps = parseJsonBlock<{ followUps?: string[] }>(
-        followUps.content,
-        {}
-      );
+      // Fail explicitly on malformed structured output instead of silently
+      // returning an empty/fallback answer as if research succeeded.
+      const answer = typeof parsed.answer === "string" && parsed.answer.trim().length > 0 ? parsed.answer.trim() : null;
+      const sources = validateSources(parsed.sources);
+      let followUps: string[] = [];
+      if (!answer) {
+        console.warn(`deepResearch structured parse degraded uid=${uid} error=${parsed._parseError || "empty_answer"}`);
+      } else {
+        // Follow-ups are an explicit optional second pass; failure must not erase the answer.
+        try {
+          const followUpsRaw = await callModel(
+            [
+              {
+                role: "system",
+                content:
+                  `Generate exactly ${followUpCount(depth)} short follow-up questions (each <=90 chars) that a ` +
+                  "student would naturally ask next to go deeper on the topic. " +
+                  'Respond ONLY as JSON: {"followUps": string[]}.',
+              },
+              { role: "user", content: question + "\n\nAnswer summary: " + answer.slice(0, 800) },
+            ],
+            300
+          );
+          const parsedFollowUps = parseJsonBlock<{ followUps?: string[] }>(followUpsRaw.content, {});
+          followUps = (parsedFollowUps.followUps || []).filter((q): q is string => typeof q === "string").slice(0, followUpCount(depth));
+        } catch (e) {
+          console.warn(`deepResearch follow-up pass failed uid=${uid}:`, e);
+        }
+      }
 
-      const response: ResearchResponse = {
+      const response: ResearchResponse & { degraded?: boolean; error?: string } = {
         question,
-        answer: parsed.answer || "I couldn't complete this research right now. Try rephrasing.",
-        sources: (parsed.sources || []).slice(0, 6),
-        followUps: (parsedFollowUps.followUps || []).slice(0, followUpCount(depth)),
+        answer: answer || "I couldn't complete this research right now. Try rephrasing.",
+        sources,
+        followUps,
         usedLiveSearch: parsed.usedLiveSearch === true,
+        ...(answer ? {} : { degraded: true, error: parsed._parseError || "empty_answer" }),
       };
 
       await admin.firestore().collection("ai_proxy_logs").add({
