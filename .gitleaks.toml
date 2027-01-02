@@ -1,0 +1,14 @@
+title = "sagitta-gitleaks"
+
+[allowlist]
+description = "Known false positives in the repository"
+paths = [
+  '''core/app/src/main/kotlin/com/nexus/app/Navigation\.kt''',
+  '''core/datastore/src/androidTest/.*TokenCipherTest\.kt''',
+  '''app/src/main/kotlin/com/nexus/app/Navigation\.kt''',
+  '''core/datastore/src/androidTest/kotlin/com/nexus/datastore/TokenCipherTest\.kt''',
+]
+regexes = [
+  '''Navigation''',
+  '''eyJ[A-Za-z0-9_-]{10,}\.eyJ[A-Za-z0-9_-]{10,}\.SYNTHETIC''',
+]
