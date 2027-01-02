@@ -10,6 +10,7 @@ import * as bill from './billing.mjs';
 import * as an from './analytics.mjs';
 import * as crm from './crm.mjs';
 import * as graph from './graph.mjs';
+import * as fbAuth from './firebase-auth.mjs';
 
 const routes = [];
 const route = (method, path, perm, handler) => routes.push({ method, path, perm, handler });
@@ -64,6 +65,27 @@ route('POST', '/api/auth/login', null, (ctx) => {
 });
 route('POST', '/api/auth/logout', null, (ctx) => { const t = (ctx.req.headers.authorization || '').slice(7); return { body: { revoked: auth.revokeSession(ctx.db, t) } }; });
 route('GET', '/api/auth/me', null, (ctx) => { if (!ctx.actor) throw Object.assign(new Error('Not authenticated'), { code: 'UNAUTHENTICATED', status: 401 }); return { body: { actor: ctx.actor } }; });
+route('POST', '/api/auth/firebase-exchange', null, async (ctx) => {
+  const projectId = process.env.FIREBASE_PROJECT_ID;
+  if (!projectId) throw Object.assign(new Error('Firebase auth bridge is not configured'), { code: 'NOT_IMPLEMENTED', status: 501 });
+  const token = ctx.body.idToken || ctx.body.id_token || '';
+  let claims;
+  try {
+    claims = await fbAuth.verifyFirebaseIdToken(token, { projectId });
+  } catch (e) {
+    throw Object.assign(new Error('Invalid Firebase ID token: ' + e.message), { code: 'UNAUTHENTICATED', status: 401 });
+  }
+  const email = String(claims.email || `${claims.sub}@firebase.local`).toLowerCase();
+  const name = claims.name || claims.email || 'Firebase User';
+  let user = ctx.db.prepare('SELECT * FROM users WHERE email=?').get(email);
+  if (!user) {
+    const created = auth.registerUser(ctx.db, { email, password: randomUUID(), fullName: name, role: 'student' });
+    user = ctx.db.prepare('SELECT * FROM users WHERE id=?').get(created.id);
+  }
+  const session = auth.createSession(ctx.db, user.id);
+  audit(ctx.db, { actorId: user.id, actorRole: user.role, action: 'auth.firebase_exchange', entityType: 'user', entityId: user.id });
+  return { body: { token: session.token, user: { id: user.id, email: user.email, role: user.role, fullName: user.full_name, orgId: user.org_id } } };
+});
 route('POST', '/api/auth/verify-email-request', null, (ctx) => {
   if (!process.env.SMTP_URL && !process.env.EMAIL_PROVIDER_READY) {
     throw Object.assign(new Error('Email delivery is not configured'), { code: 'NOT_IMPLEMENTED', status: 501 });
@@ -151,6 +173,11 @@ route('POST', '/api/ai/chat', 'ai.use', (ctx) => {
 
 // ---- opportunities / applications ----
 route('GET', '/api/opportunities', 'opportunity.read', (ctx) => ({ body: { items: ctx.db.prepare('SELECT * FROM opportunities WHERE deleted_at IS NULL AND verification_state IN (\'verified\',\'pending\') ORDER BY created_at DESC').all() } }));
+route('GET', '/api/opportunities/duplicates', 'opportunity.read', (ctx) => {
+  const rows = ctx.db.prepare('SELECT id, title, source_url FROM opportunities WHERE deleted_at IS NULL').all();
+  const duplicates = graph.findDuplicates(rows, 0.8);
+  return { body: { duplicates: duplicates.map(([a, b]) => ({ a, b })) } };
+});
 route('GET', '/api/opportunities/:id', 'opportunity.read', (ctx) => { const o = ctx.db.prepare('SELECT * FROM opportunities WHERE id=? AND deleted_at IS NULL').get(ctx.params.id); if (!o) throw Object.assign(new Error('not found'), { code: 'NOT_FOUND', status: 404 }); return { body: { opportunity: o } }; });
 route('POST', '/api/opportunities/:id/save', 'opportunity.read', (ctx) => { ctx.db.prepare('INSERT OR IGNORE INTO saved_opportunities (user_id, opportunity_id, created_at) VALUES (?,?,?)').run(ctx.actor.userId, ctx.params.id, new Date().toISOString()); return { body: { saved: true } }; });
 route('POST', '/api/opportunities/:id/report', 'opportunity.read', (ctx) => { ctx.db.prepare('INSERT INTO opportunity_reports (id, user_id, opportunity_id, reason, created_at) VALUES (?,?,?,?,?)').run(randomUUID(), ctx.actor.userId, ctx.params.id, ctx.body.reason || 'not specified', new Date().toISOString()); return { status: 201, body: { reported: true } }; });
