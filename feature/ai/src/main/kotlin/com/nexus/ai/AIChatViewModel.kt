@@ -15,7 +15,6 @@ import com.nexus.domain.model.AiMessageRole
 import com.nexus.domain.repository.ISkillGraphRepository
 import com.nexus.domain.usecase.AIResponseValidator
 import com.nexus.domain.usecase.AIWarning
-import com.nexus.data.usecase.CareerMemoryManager
 import com.nexus.domain.usecase.ConversationMemoryManager
 import com.nexus.domain.usecase.WarningSeverity
 import dagger.hilt.android.lifecycle.HiltViewModel
@@ -70,7 +69,6 @@ private val xpRepository: UserXpRepository,
 private val analyticsTracker: AnalyticsTracker,
 private val memoryManager: ConversationMemoryManager,
 private val aiResponseValidator: AIResponseValidator,
-private val careerMemoryManager: CareerMemoryManager,
 private val skillGraphRepository: ISkillGraphRepository,
 ) : ViewModel() {
 
@@ -193,7 +191,6 @@ _uiState.update { it.copy(streamingText = fullResponse) }
 // Keep the exact text that streamed to the user; validation warnings are
 // attached without silently mutating/truncating what was already rendered.
 val validated = aiResponseValidator.validate(fullResponse)
-val convIdForMemory = _uiState.value.currentConversationId ?: convId
 // Memory admission is explicit user-approved only (see CareerMemoryManager).
 // Do not silently persist facts extracted from assistant output.
 val aiMessage = ChatMessage(

@@ -145,7 +145,10 @@ def extract_skills(description: str) -> List[str]:
 
 
 def stable_id(prefix: str, *parts: str) -> str:
-    digest = hashlib.sha1("\u0001".join(parts).encode("utf-8")).hexdigest()[:24]
+    # Non-cryptographic stable ID for deduplication (not a security primitive).
+    digest = hashlib.sha1(
+        "\u0001".join(parts).encode("utf-8"), usedforsecurity=False
+    ).hexdigest()[:24]
     return f"{prefix}_{digest}"
 
 

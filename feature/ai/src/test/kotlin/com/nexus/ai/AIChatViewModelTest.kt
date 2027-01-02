@@ -4,7 +4,6 @@ import com.nexus.analytics.AnalyticsTracker
 import com.nexus.common.AIRateLimiter
 import com.nexus.data.repository.AIConversationRepository
 import com.nexus.data.repository.UserXpRepository
-import com.nexus.data.usecase.CareerMemoryManager
 import com.nexus.datastore.UserPreferences
 import com.nexus.domain.repository.ISkillGraphRepository
 import com.nexus.domain.usecase.AIResponseValidator
@@ -39,7 +38,6 @@ class AIChatViewModelTest {
     private val analyticsTracker: AnalyticsTracker = mock()
     private val memoryManager: ConversationMemoryManager = mock()
     private val aiResponseValidator: AIResponseValidator = mock()
-    private val careerMemoryManager: CareerMemoryManager = mock()
     private val skillGraphRepository: ISkillGraphRepository = mock()
 
     @Before
@@ -66,7 +64,6 @@ class AIChatViewModelTest {
         analyticsTracker = analyticsTracker,
         memoryManager = memoryManager,
         aiResponseValidator = aiResponseValidator,
-        careerMemoryManager = careerMemoryManager,
         skillGraphRepository = skillGraphRepository,
     )
 

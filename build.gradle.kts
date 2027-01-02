@@ -79,9 +79,11 @@ abstract class CoverageGateTask : DefaultTask() {
 
         val failures = (modules + aggregate).filter { it.coverage < it.floor }
         if (failures.isNotEmpty()) {
+            val detail = failures.joinToString {
+                "${it.module} ${"%.2f".format(it.coverage * 100)}% < ${"%.0f".format(it.floor * 100)}%"
+            }
             throw GradleException(
-                "Coverage gate failed: " + failures.joinToString { "${it.module} ${"%.2f".format(it.coverage * 100)}% < ${"%.0f".format(it.floor * 100)}%" } +
-                    ". Run ./gradlew coverageGate for the per-module report.",
+                "Coverage gate failed: $detail. Run ./gradlew coverageGate for the per-module report.",
             )
         }
     }
