@@ -14,13 +14,17 @@ import * as graph from './graph.mjs';
 const routes = [];
 const route = (method, path, perm, handler) => routes.push({ method, path, perm, handler });
 
-function json(res, status, body, reqId, cors = '*') {
+function json(res, status, body, reqId, cors = '') {
   const payload = JSON.stringify(body);
-  res.writeHead(status, {
+  const headers = {
     'content-type': 'application/json; charset=utf-8', 'x-request-id': reqId,
     'x-content-type-options': 'nosniff', 'x-frame-options': 'DENY', 'referrer-policy': 'no-referrer',
-    'access-control-allow-origin': cors, 'access-control-allow-headers': 'content-type, authorization, x-request-id', 'access-control-allow-methods': 'GET,POST,PUT,PATCH,DELETE,OPTIONS',
-  });
+    'content-security-policy': "default-src 'none'; frame-ancestors 'none'; base-uri 'none'",
+    'access-control-allow-headers': 'content-type, authorization, x-request-id',
+    'access-control-allow-methods': 'GET,POST,PUT,PATCH,DELETE,OPTIONS',
+  };
+  if (cors) headers['access-control-allow-origin'] = cors;
+  res.writeHead(status, headers);
   res.end(payload);
 }
 
@@ -60,8 +64,18 @@ route('POST', '/api/auth/login', null, (ctx) => {
 });
 route('POST', '/api/auth/logout', null, (ctx) => { const t = (ctx.req.headers.authorization || '').slice(7); return { body: { revoked: auth.revokeSession(ctx.db, t) } }; });
 route('GET', '/api/auth/me', null, (ctx) => { if (!ctx.actor) throw Object.assign(new Error('Not authenticated'), { code: 'UNAUTHENTICATED', status: 401 }); return { body: { actor: ctx.actor } }; });
-route('POST', '/api/auth/verify-email-request', null, (ctx) => ({ body: { queued: true, email: ctx.body.email || null } }));
-route('POST', '/api/auth/password-reset-request', null, (ctx) => ({ body: { queued: true, email: ctx.body.email || null } }));
+route('POST', '/api/auth/verify-email-request', null, (ctx) => {
+  if (!process.env.SMTP_URL && !process.env.EMAIL_PROVIDER_READY) {
+    throw Object.assign(new Error('Email delivery is not configured'), { code: 'NOT_IMPLEMENTED', status: 501 });
+  }
+  return { body: { queued: true } };
+});
+route('POST', '/api/auth/password-reset-request', null, (ctx) => {
+  if (!process.env.SMTP_URL && !process.env.EMAIL_PROVIDER_READY) {
+    throw Object.assign(new Error('Email delivery is not configured'), { code: 'NOT_IMPLEMENTED', status: 501 });
+  }
+  return { body: { queued: true } };
+});
 
 // ---- student profile / evidence / readiness / ai ----
 route('GET', '/api/students/me/profile', 'profile.manage', (ctx) => ({ body: { profile: ctx.db.prepare('SELECT * FROM profiles WHERE user_id=?').get(ctx.actor.userId) || null } }));
@@ -73,8 +87,17 @@ route('PUT', '/api/students/me/profile', 'profile.manage', (ctx) => {
   return { body: { profile: ctx.db.prepare('SELECT * FROM profiles WHERE user_id=?').get(ctx.actor.userId) } };
 });
 route('POST', '/api/students/me/consents', 'profile.manage', (ctx) => {
-  const { purpose, granted } = ctx.body; const cid = randomUUID();
-  ctx.db.prepare('INSERT INTO consents (id, user_id, purpose, granted, policy_version, granted_at, created_at) VALUES (?,?,?,?,?,?,?)').run(cid, ctx.actor.userId, purpose, granted ? 1 : 0, 'v1', granted ? new Date().toISOString() : null, new Date().toISOString());
+  const { purpose, granted } = ctx.body;
+  if (!purpose || typeof purpose !== 'string') throw Object.assign(new Error('purpose required'), { code: 'VALIDATION', status: 400 });
+  // Upsert semantics: one row per (user, purpose) so the latest grant/withdrawal wins.
+  const ts = new Date().toISOString();
+  ctx.db.prepare('DELETE FROM consents WHERE user_id=? AND purpose=?').run(ctx.actor.userId, purpose);
+  const cid = randomUUID();
+  ctx.db.prepare('INSERT INTO consents (id, user_id, purpose, granted, policy_version, granted_at, created_at) VALUES (?,?,?,?,?,?,?)').run(cid, ctx.actor.userId, purpose, granted ? 1 : 0, 'v1', granted ? ts : null, ts);
+  if (purpose === 'employer_candidate_search' && !granted) {
+    // Withdrawal propagates to employer shortlists by nulling PII views (rows remain for audit).
+    ctx.db.prepare('UPDATE profiles SET visibility = ? WHERE user_id = ?').run('private', ctx.actor.userId);
+  }
   return { status: 201, body: { id: cid, purpose, granted: !!granted } };
 });
 route('GET', '/api/evidence', 'evidence.write', (ctx) => ({ body: { items: ctx.db.prepare('SELECT * FROM evidence WHERE user_id=? AND deleted_at IS NULL').all(ctx.actor.userId) } }));
@@ -280,7 +303,12 @@ route('POST', '/api/employers/shortlist', 'employer.shortlist', (ctx) => {
 route('GET', '/api/employers/shortlisted', 'employer.shortlist', (ctx) => {
   const orgId = ctx.actor.orgId;
   const rows = ctx.db.prepare(`SELECT s.*, u.full_name, u.email FROM employer_shortlists s JOIN users u ON u.id = s.user_id WHERE s.org_id = ? AND s.deleted_at IS NULL ORDER BY s.updated_at DESC`).all(orgId);
-  return { body: { items: rows } };
+  // Consent-aware view: redact PII for candidates who withdrew employer search consent.
+  const redacted = rows.map(r => {
+    const hasConsent = ev.hasEmployerSearchConsent(ctx.db, r.user_id);
+    return hasConsent ? r : { ...r, full_name: '[consent withdrawn]', email: null, consent_withdrawn: true };
+  });
+  return { body: { items: redacted } };
 });
 route('PATCH', '/api/employers/shortlisted/:id', 'employer.shortlist', (ctx) => {
   const row = ctx.db.prepare('SELECT * FROM employer_shortlists WHERE id=? AND deleted_at IS NULL').get(ctx.params.id);
@@ -392,39 +420,63 @@ route('GET', '/api/employers/profile', 'employer.candidates', (ctx) => {
 route('GET', '/api/data/export', 'data.export', (ctx) => ({ body: graph.exportUserData(ctx.db, ctx.actor.userId) }));
 route('DELETE', '/api/account', 'account.delete', (ctx) => ({ body: { deleted: graph.propagateUserDeletion(ctx.db, ctx.actor.userId) } }));
 
-export function createApp({ db = openDb(), cors = '*', rateLimit = { limit: 300, windowMs: 60000 } } = {}) {
-  const limiter = ai.createRateLimiter(rateLimit);
+export function createApp({ db = openDb(), cors, corsOrigins, rateLimit = { limit: 300, windowMs: 60000 } } = {}) {
+  const envOrigins = (process.env.ALLOWED_ORIGINS || '').split(',').map(s => s.trim()).filter(Boolean);
+  const configured = corsOrigins ?? envOrigins;
+  const resolvedCors = cors !== undefined ? cors : (configured.length ? configured.join(',') : (process.env.NODE_ENV === 'production' ? (() => { throw new Error('ALLOWED_ORIGINS must be set in production'); })() : ''));
+  const limiter = ai.createRateLimiter(rateLimit, db);
+  const loginFailures = new Map(); // email -> { count, until }
   return async function handler(req, res) {
     const reqId = req.headers['x-request-id'] || randomUUID();
     const url = new URL(req.url, 'http://localhost');
-    if (req.method === 'OPTIONS') { res.writeHead(204, { 'access-control-allow-origin': cors, 'access-control-allow-headers': 'content-type, authorization, x-request-id', 'access-control-allow-methods': 'GET,POST,PUT,PATCH,DELETE,OPTIONS' }); return res.end(); }
-    const ip = req.socket.remoteAddress || 'unknown';
-    if (!limiter.check(ip).allowed) return json(res, 429, { error: { code: 'RATE_LIMITED', message: 'Too many requests' } }, reqId, cors);
+    const origin = req.headers.origin || '';
+    const allowOrigin = resolvedCors ? (resolvedCors === '*' ? (process.env.NODE_ENV === 'production' ? '' : '*') : resolvedCors.split(',').map(s => s.trim()).includes(origin) ? origin : '') : '';
+    if (req.method === 'OPTIONS') { const h = { 'access-control-allow-headers': 'content-type, authorization, x-request-id', 'access-control-allow-methods': 'GET,POST,PUT,PATCH,DELETE,OPTIONS' }; if (allowOrigin) h['access-control-allow-origin'] = allowOrigin; res.writeHead(204, h); return res.end(); }
+    const ip = (req.headers['x-forwarded-for'] || '').split(',')[0].trim() || req.socket.remoteAddress || 'unknown';
+    if (!limiter.check(ip).allowed) return json(res, 429, { error: { code: 'RATE_LIMITED', message: 'Too many requests' } }, reqId, allowOrigin);
+    let body = {}; let rawBody = '';
     try {
-      let body = {}; let rawBody = '';
       if (!['GET', 'HEAD'].includes(req.method)) {
-        const chunks = []; for await (const c of req) chunks.push(c);
+        const maxBytes = url.pathname.includes('/import') ? 1024 * 1024 : 256 * 1024;
+        const chunks = []; let total = 0;
+        for await (const c of req) {
+          total += c.length;
+          if (total > maxBytes) return json(res, 413, { error: { code: 'PAYLOAD_TOO_LARGE', message: 'Request body exceeds limit' } }, reqId, allowOrigin);
+          chunks.push(c);
+        }
         rawBody = Buffer.concat(chunks).toString('utf8');
         try { body = rawBody ? JSON.parse(rawBody) : {}; }
-        catch { return json(res, 400, { error: { code: 'INVALID_JSON', message: 'Request body must be valid JSON' } }, reqId, cors); }
+        catch { return json(res, 400, { error: { code: 'INVALID_JSON', message: 'Request body must be valid JSON' } }, reqId, allowOrigin); }
       }
-      if (url.pathname === '/health') return json(res, 200, { status: 'ok', service: 'sagitta-platform' }, reqId, cors);
+      if (url.pathname === '/health') return json(res, 200, { status: 'ok', service: 'sagitta-platform' }, reqId, allowOrigin);
       if (req.method === 'POST' && url.pathname.startsWith('/api/billing/webhooks/')) {
         const provider = url.pathname.split('/').pop();
         const sig = req.headers['x-webhook-signature'] || '';
         const res2 = bill.processWebhook(db, { provider, eventId: req.headers['x-webhook-event-id'] || body.eventId, signature: sig, rawBody, event: body });
-        return json(res, 200, res2, reqId, cors);
+        return json(res, 200, res2, reqId, allowOrigin);
+      }
+      if (req.method === 'POST' && url.pathname === '/api/auth/login') {
+        const key = String(body.email || '').toLowerCase();
+        const fail = loginFailures.get(key);
+        if (fail && fail.until > Date.now()) return json(res, 429, { error: { code: 'RATE_LIMITED', message: 'Too many failed login attempts. Try again later.' } }, reqId, allowOrigin);
       }
       const actor = parseAuth(req, db);
-      if (url.pathname === '/api/opportunities' && !actor) return json(res, 401, { error: { code: 'UNAUTHENTICATED', message: 'Authentication required' } }, reqId, cors);
+      if (url.pathname === '/api/opportunities' && !actor) return json(res, 401, { error: { code: 'UNAUTHENTICATED', message: 'Authentication required' } }, reqId, allowOrigin);
       const m = matchRoute(req.method, url.pathname);
-      if (!m) return json(res, 404, { error: { code: 'NOT_FOUND', message: 'Route not found' } }, reqId, cors);
-      if (m.r.perm) { if (!actor) return json(res, 401, { error: { code: 'UNAUTHENTICATED', message: 'Authentication required' } }, reqId, cors); auth.requirePermission(actor.role, m.r.perm); }
+      if (!m) return json(res, 404, { error: { code: 'NOT_FOUND', message: 'Route not found' } }, reqId, allowOrigin);
+      if (m.r.perm) { if (!actor) return json(res, 401, { error: { code: 'UNAUTHENTICATED', message: 'Authentication required' } }, reqId, allowOrigin); auth.requirePermission(actor.role, m.r.perm); }
       const out = await m.r.handler({ req, db, actor, params: m.params, body, rawBody, url });
-      const status = out?.status || 200; json(res, status, out?.body ?? out, reqId, cors);
+      const status = out?.status || 200; json(res, status, out?.body ?? out, reqId, allowOrigin);
     } catch (err) {
+      if (req.method === 'POST' && url.pathname === '/api/auth/login' && (err.status === 401 || err.code === 'UNAUTHENTICATED')) {
+        const key = String(body.email || '').toLowerCase();
+        const cur = loginFailures.get(key) || { count: 0, until: 0 };
+        cur.count += 1;
+        if (cur.count >= 5) { cur.until = Date.now() + Math.min(60000 * 2 ** (cur.count - 5), 900000); }
+        loginFailures.set(key, cur);
+      }
       const status = err.status || 500; const code = err.code || 'INTERNAL'; if (status >= 500) console.error(JSON.stringify({ reqId, error: err.message }));
-      json(res, status, { error: { code, message: err.message } }, reqId, cors);
+      json(res, status, { error: { code, message: err.message } }, reqId, allowOrigin);
     }
   };
 }

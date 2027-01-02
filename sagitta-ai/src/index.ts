@@ -538,6 +538,8 @@ async function callModel(
 async function handleDeepResearch(req: Request, env: Env): Promise<Response> {
   const auth = await requireAuth(req, env);
   if (auth instanceof Response) return auth;
+  const quotaErr = reserveServerQuota(auth, 1024);
+  if (quotaErr) return quotaErr;
 
   let body: ResearchRequest;
   try {

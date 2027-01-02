@@ -151,6 +151,9 @@ CREATE TABLE IF NOT EXISTS invoices (
 CREATE TABLE IF NOT EXISTS webhook_events (
   id TEXT PRIMARY KEY, provider TEXT NOT NULL, event_id TEXT NOT NULL, payload_hash TEXT NOT NULL, received_at TEXT NOT NULL DEFAULT (datetime('now')), UNIQUE(provider, event_id)
 );
+CREATE TABLE IF NOT EXISTS rate_limits (
+  key TEXT PRIMARY KEY, bucket INTEGER NOT NULL, count INTEGER NOT NULL
+);
 CREATE TABLE IF NOT EXISTS interventions (
   id TEXT PRIMARY KEY, org_id TEXT NOT NULL REFERENCES organisations(id), user_id TEXT NOT NULL REFERENCES users(id), created_by TEXT NOT NULL REFERENCES users(id),
   title TEXT NOT NULL, description TEXT, status TEXT NOT NULL DEFAULT 'open' CHECK (status IN ('open','in_progress','completed','cancelled')),

@@ -26,10 +26,25 @@ export function validateStructuredOutput(text, schema) {
   } catch (e) { return { valid: false, errors: ['invalid_json'] }; }
 }
 
-export function createRateLimiter({ limit = 30, windowMs = 60000 } = {}) {
+export function createRateLimiter({ limit = 30, windowMs = 60000 } = {}, db = null) {
   const buckets = new Map();
+  function checkDb(key) {
+    const nowMs = Date.now();
+    const bucket = Math.floor(nowMs / windowMs);
+    const row = db.prepare('SELECT count, bucket FROM rate_limits WHERE key=?').get(key);
+    if (!row || row.bucket !== bucket) {
+      db.prepare('INSERT INTO rate_limits (key, bucket, count) VALUES (?,?,1) ON CONFLICT(key) DO UPDATE SET bucket=excluded.bucket, count=1').run(key, bucket);
+      return { allowed: true, remaining: limit - 1 };
+    }
+    const next = row.count + 1;
+    db.prepare('UPDATE rate_limits SET count=? WHERE key=?').run(next, key);
+    return next <= limit ? { allowed: true, remaining: limit - next } : { allowed: false, remaining: 0 };
+  }
   return {
     check(key) {
+      if (db) {
+        try { return checkDb(key); } catch { /* fall back to memory */ }
+      }
       const now = Date.now(); const b = buckets.get(key) || { count: 0, reset: now + windowMs };
       if (now > b.reset) { b.count = 0; b.reset = now + windowMs; }
       b.count++; buckets.set(key, b);
